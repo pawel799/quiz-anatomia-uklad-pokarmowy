@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Układ pokarmowy 3D – quiz anatomiczny</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E👅%3C/text%3E%3C/svg%3E">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header id="top">
+  <button id="menuBtn" class="iconbtn" aria-label="Menu">☰</button>
+  <h1>Układ pokarmowy 3D</h1>
+  <nav id="modes">
+    <button data-mode="learn" class="active">Nauka</button>
+    <button data-mode="type">Quiz: wpisz nazwę</button>
+    <button data-mode="point">Quiz: wskaż</button>
+  </nav>
+  <a href="credits.html" class="credits-link" target="_blank">Źródła i licencje</a>
+</header>
+<div id="layout">
+  <aside id="side">
+    <section>
+      <h2>Obszar</h2>
+      <div id="regions" class="chips">
+        <button data-region="all" class="active">Cały układ</button>
+        <button data-region="usta">Jama ustna</button>
+        <button data-region="gardlo">Gardło i przełyk</button>
+        <button data-region="brzuch">Żołądek i jelita</button>
+        <button data-region="watroba">Wątroba, trzustka, drogi żółciowe</button>
+      </div>
+    </section>
+    <section>
+      <h2>Widok</h2>
+      <div class="row"><button id="showAll">Pokaż domyślne</button><button id="resetCam">Wyśrodkuj</button></div>
+      <div class="row"><button id="isolateBtn" disabled>Izoluj zaznaczone</button><button id="hideBtn" disabled>Ukryj zaznaczone</button></div>
+      <label class="slider">Przezroczystość pozostałych <input type="range" id="fade" min="0" max="0.95" step="0.05" value="0.75"></label>
+    </section>
+    <section id="quizOpts">
+      <h2>Ustawienia quizu</h2>
+      <label><input type="checkbox" id="optTeeth" checked> zęby (32)</label>
+      <label><input type="checkbox" id="optMuscles" checked> mięśnie (języka, podniebienia, dna jamy ustnej, gardła, odbytu)</label>
+      <label><input type="checkbox" id="optPeri"> otrzewna (sieci, krezki)</label>
+      <label><input type="checkbox" id="optSeg"> wątroba: segmenty I–VIII zamiast płatów</label>
+      <label>Liczba pytań <select id="optCount"><option value="10">10</option><option value="20" selected>20</option><option value="40">40</option><option value="all">wszystkie</option></select></label>
+      <label><input type="checkbox" id="optFade" checked> w quizie wycisz pozostałe struktury</label>
+      <button id="startQuiz" class="primary">Start / nowy quiz</button>
+    </section>
+    <section>
+      <h2>Struktury <small id="count"></small></h2>
+      <input id="search" type="search" placeholder="Szukaj (nauka)…" autocomplete="off">
+      <div id="tree"></div>
+    </section>
+  </aside>
+  <main id="stage">
+    <canvas id="c"></canvas>
+    <div id="loading">Wczytywanie modeli 3D… <span id="lp"></span></div>
+    <div id="hover" class="tip hidden"></div>
+    <div id="info" class="panel hidden"></div>
+    <div id="quiz" class="panel hidden">
+      <div class="qhead"><span id="qprog"></span><span id="qscore"></span></div>
+      <div class="bar"><div id="qbar"></div></div>
+      <div id="qprompt"></div>
+      <form id="qform" autocomplete="off">
+        <input id="qinput" type="text" placeholder="Wpisz nazwę struktury…" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button type="submit" class="primary">Sprawdź</button>
+        <button type="button" id="qhint">Podpowiedź</button>
+      </form>
+      <div id="qfeedback"></div>
+      <div class="row"><button id="qnext" class="primary hidden">Dalej ➜</button><button id="qskip">Nie wiem – pokaż odpowiedź</button><button id="qfocus">Pokaż strukturę</button></div>
+    </div>
+    <div id="summary" class="panel hidden"></div>
+    <div id="help" class="hint">Obracanie: przeciągnij · Przybliżanie: kółko / dwa palce · Przesuwanie: prawy przycisk / dwa palce</div>
+  </main>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

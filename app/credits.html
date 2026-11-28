@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Źródła i licencje – Układ pokarmowy 3D</title>
+<style>body{font-family:system-ui,sans-serif;max-width:820px;margin:30px auto;padding:0 16px;line-height:1.55;background:#10141a;color:#e8ecf1}a{color:#8fb6ff}h1{font-size:24px}h2{font-size:18px;margin-top:28px}code{background:#232b36;padding:1px 5px;border-radius:4px}</style></head>
+<body>
+<h1>Źródła modeli i licencje</h1>
+<p>Modele 3D w tej aplikacji to rzeczywiste siatki anatomiczne z dwóch otwartych atlasów. Nie są modelowane ręcznie.
+Zostały przetworzone: połączone w jeden układ współrzędnych, uproszczone (decymacja), skompresowane (glTF + meshopt) i podzielone na części tam, gdzie atlas miał tylko cały narząd.</p>
+
+<h2>BodyParts3D</h2>
+<p><b>BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International.</b><br>
+(wcześniejsze wydania: CC BY-SA 2.1 Japan). Źródło: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html">dbarchive.biosciencedbc.jp/en/bodyparts3d</a>, zestawy <code>partof_BP3D_4.0_obj_99</code> i <code>isa_BP3D_4.0_obj_99</code>.
+Licencja: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Z BodyParts3D pochodzą: wargi, dziąsła, język i jego mięśnie, zęby (28; zęby mądrości modelowane), mięśnie dna jamy ustnej (żuchwowo-gnykowy, bródkowo-gnykowy), kości podniebienia twardego (podstawa modelu), żyła wrotna, ślinianki podżuchwowe i podjęzykowe, nagłośnia, mięśnie gardła i podniebienia, przełyk, dwunastnica, jelito czcze i kręte, okrężnica, jelito ślepe, wyrostek, odbytnica, taśmy okrężnicy, krezki, wątroba (z segmentów), pęcherzyk żółciowy, przewody wątrobowe i pęcherzykowy, trzustka, przewód trzustkowy, mięśnie odbytu.</p>
+
+<h2>Z-Anatomy</h2>
+<p>Modele z projektu <b>Z-Anatomy</b> (Gauthier Kervyn i współtwórcy; aplikacja PC: Lluís Vinent Juanico), pliki FBX z repozytorium
+<a href="https://github.com/LluisV/Z-Anatomy">github.com/LluisV/Z-Anatomy</a> (<code>VisceralSystem100.fbx</code>, <code>LymphoidOrgans100.fbx</code>, oraz <code>SkeletalSystem100.fbx</code> do dopasowania układu współrzędnych).
+Licencja: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Z-Anatomy opiera się częściowo na BodyParts3D.</p>
+<p>Z Z-Anatomy pochodzą: podniebienie miękkie, języczek, ślinianki przyuszne (z dodatkowymi) i ich przewody, przewody podżuchwowe, migdałki podniebienne, części gardła (nosowa, ustna, krtaniowa), żołądek (dzielony na części), sieć większa i mniejsza, przewód żółciowy wspólny, przewód trzustkowy dodatkowy. Punkty orientacyjne (etykiety) Z-Anatomy posłużyły też do wyznaczenia granic części żołądka i trzustki.</p>
+
+<h2>Licencja tej pracy</h2>
+<p>Przetworzone modele (<code>models/uklad_pokarmowy.glb</code>) to utwór zależny i są udostępniane na licencji <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> z zachowaniem powyższych uznań autorstwa.
+Zmiany: konwersja FBX/OBJ → glTF, dopasowanie Z-Anatomy do BodyParts3D (ICP), łączenie stron lewej i prawej w niektórych mięśniach, podział na części (żołądek, dwunastnica, okrężnica, jelito ślepe, kanał odbytu, płaty wątroby, pęcherzyk, trzustka, wargi), decymacja i kompresja.</p>
+
+<h2>Oprogramowanie</h2>
+<p><a href="https://threejs.org">three.js</a> (licencja MIT), meshoptimizer (MIT), glTF-Transform (MIT).</p>
+
+<h2>Ważne</h2>
+<p>Części oznaczone w aplikacji jako „granice przybliżone” zostały wyznaczone algorytmicznie (płaszczyzny i punkty orientacyjne), bo atlasy nie mają dla nich osobnych siatek. Służą do nauki położenia, a nie do dokładnego wyznaczania granic.</p>
+<p>Struktury modelowane (brak gotowych siatek w obu atlasach – zbudowane geometrycznie na podstawie sąsiednich narządów i punktów orientacyjnych): części języka (wierzchołek, trzon, nasada, okolica brodawek okolonych, migdałek językowy), mięśnie rylcowo-językowy i podniebienno-językowy, łuki podniebienno-językowe i podniebienno-gardłowe, podniebienie twarde (błona śluzowa), zęby mądrości (cztery trzecie zęby trzonowe), mięsień policzkowy, migdałek gardłowy, opuszka dwunastnicy, zgięcie dwunastniczo-czcze, brodawka większa i mniejsza dwunastnicy, bańka wątrobowo-trzustkowa, bańka odbytnicy, mięsień zwieracz wewnętrzny odbytu, więzadło sierpowate i obłe wątroby. Segmenty I–VIII wątroby pochodzą z BodyParts3D (segment I = płat ogoniasty).</p>
+<p><a href="index.html">← Wróć do aplikacji</a></p>
+</body></html>

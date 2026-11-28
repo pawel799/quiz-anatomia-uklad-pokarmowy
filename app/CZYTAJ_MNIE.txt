@@ -1,0 +1,23 @@
+UKŁAD POKARMOWY 3D – QUIZ ANATOMICZNY
+=====================================
+
+Najprościej: kliknij dwukrotnie plik  uklad_pokarmowy_offline.html
+(działa bez internetu i bez instalowania czegokolwiek; Chrome, Edge, Firefox, Safari).
+
+Wersja „serwerowa” (to samo, osobne pliki):
+  Windows:      URUCHOM-windows.bat (otwiera wersję jednoplikową)
+  macOS/Linux:  ./uruchom-mac-linux.sh
+  albo ręcznie: python -m http.server 8765   lub   npx serve .   i otwórz http://localhost:8765
+
+Tryby:
+  Nauka – kliknij strukturę, zobaczysz jej polską nazwę. Lista struktur po lewej (szukaj, pokaż/ukryj, półprzezroczystość grup 👁 ◐).
+  Quiz: wpisz nazwę – struktura świeci na żółto, wpisz nazwę (wielkość liter, brak ogonków, kolejność słów i drobne literówki nie szkodzą).
+  Quiz: wskaż – dostajesz nazwę, klikasz strukturę na modelu.
+  Obszar (u góry panelu) zawęża widok i quiz: jama ustna / gardło i przełyk / żołądek i jelita / wątroba, trzustka, drogi żółciowe.
+  Ustawienia quizu: zęby (32), mięśnie, otrzewna, wątroba – segmenty I–VIII zamiast płatów.
+  Struktury z dopiskiem „granice przybliżone” są wyznaczone/zamodelowane geometrycznie (patrz credits.html).
+  Na końcu quizu: wynik, lista błędów i przycisk „Powtórz błędy”.
+
+Sterowanie: przeciągnij = obrót, kółko / dwa palce = przybliżenie, prawy przycisk / dwa palce = przesuwanie.
+
+Modele: BodyParts3D (© DBCLS, CC BY 4.0) i Z-Anatomy (CC BY-SA 4.0) – szczegóły w credits.html.

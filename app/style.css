@@ -1,0 +1,71 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#10141a;color:#e8ecf1}
+button,select,input{font:inherit}
+button{background:#232b36;color:#e8ecf1;border:1px solid #3a4656;border-radius:8px;padding:6px 10px;cursor:pointer}
+button:hover:not(:disabled){background:#2d3846}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:#2f6fd6;border-color:#2f6fd6}
+button.primary:hover{background:#3b7ce6}
+.hidden{display:none!important}
+#top{height:52px;display:flex;align-items:center;gap:12px;padding:0 12px;background:#161c24;border-bottom:1px solid #2a3340}
+#top h1{font-size:17px;margin:0;white-space:nowrap}
+#modes{display:flex;gap:6px;margin-left:12px}
+#modes button.active{background:#2f6fd6;border-color:#2f6fd6}
+.credits-link{margin-left:auto;color:#8fb6ff;font-size:13px}
+.iconbtn{display:none;font-size:20px;padding:2px 10px}
+#layout{display:flex;height:calc(100% - 52px)}
+#side{width:330px;min-width:330px;overflow:auto;background:#141a21;border-right:1px solid #2a3340;padding:8px 12px 40px}
+#side h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#9fb0c4;margin:14px 0 8px}
+#side label{display:block;font-size:14px;margin:5px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font-size:13px;border-radius:16px}
+.chips button.active{background:#2f6fd6;border-color:#2f6fd6}
+.row{display:flex;gap:6px;margin:6px 0;flex-wrap:wrap}
+.slider input{width:100%}
+#search{width:100%;padding:6px 8px;border-radius:8px;border:1px solid #3a4656;background:#0f141a;color:#e8ecf1;margin-bottom:6px}
+.grp{margin:4px 0}
+.grp>.gh{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;padding:4px 0;cursor:pointer}
+.grp>.gh .tog{margin-left:auto;display:flex;gap:4px}
+.grp>.gh .tog button{padding:1px 6px;font-size:12px}
+.grp ul{list-style:none;margin:0;padding:0 0 0 10px}
+.grp li{display:flex;align-items:center;gap:6px;font-size:13px;padding:2px 4px;border-radius:6px;cursor:pointer}
+.grp li:hover{background:#1f2832}
+.grp li.sel{background:#2a3d5a}
+.grp li.off{opacity:.45}
+.sw{width:11px;height:11px;border-radius:3px;flex:none;border:1px solid #0005}
+.grp li input{margin:0}
+#stage{position:relative;flex:1;min-width:0}
+#c{width:100%;height:100%;display:block;touch-action:none}
+#loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;background:#10141a}
+.panel{position:absolute;background:#18202aee;border:1px solid #33404f;border-radius:12px;padding:12px 14px;box-shadow:0 6px 24px #0008;backdrop-filter:blur(4px)}
+#info{left:12px;top:12px;max-width:360px}
+#info h3{margin:0 0 4px;font-size:19px}
+#info .meta{font-size:12px;color:#9fb0c4}
+#quiz{left:50%;transform:translateX(-50%);bottom:14px;width:min(640px,calc(100% - 20px))}
+.qhead{display:flex;justify-content:space-between;font-size:13px;color:#9fb0c4}
+.bar{height:5px;background:#2a3340;border-radius:3px;margin:6px 0 10px}
+#qbar{height:100%;width:0;background:#3fbf6f;border-radius:3px;transition:width .3s}
+#qprompt{font-size:17px;margin-bottom:8px}
+#qprompt b{color:#ffd76a}
+#qform{display:flex;gap:6px;flex-wrap:wrap}
+#qinput{flex:1;min-width:180px;padding:8px 10px;border-radius:8px;border:1px solid #3a4656;background:#0f141a;color:#fff;font-size:16px}
+#qfeedback{min-height:24px;margin:8px 0 4px;font-size:15px}
+.ok{color:#5fe08f}.bad{color:#ff7a7a}.mid{color:#ffd76a}
+#summary{left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 20px));max-height:80%;overflow:auto}
+#summary h3{margin-top:0}
+#summary ul{padding-left:18px}
+.tip{position:absolute;pointer-events:none;background:#000c;color:#fff;padding:3px 8px;border-radius:6px;font-size:13px;white-space:nowrap}
+.hint{position:absolute;right:10px;bottom:8px;font-size:11px;color:#7f8fa3;pointer-events:none}
+.badge{display:inline-block;font-size:11px;background:#3a4656;border-radius:5px;padding:1px 6px;margin-left:4px;color:#cfd8e3}
+@media (max-width:860px){
+  .iconbtn{display:inline-block}
+  #top h1{display:none}
+  #modes{margin-left:0;overflow-x:auto}
+  #modes button{font-size:13px;padding:5px 8px;white-space:nowrap}
+  .credits-link{display:none}
+  #side{position:absolute;z-index:10;top:52px;bottom:0;left:0;transform:translateX(-100%);transition:transform .2s;width:86%;min-width:0}
+  #side.open{transform:none}
+  #info{right:8px;left:8px;max-width:none;top:8px}
+  #quiz{bottom:6px}
+  .hint{display:none}
+}

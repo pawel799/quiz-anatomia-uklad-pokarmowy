@@ -1,0 +1,13 @@
+node_modules/
+__pycache__/
+*.pyc
+venv*/
+.venv/
+*.pkl
+pipeline/partof/
+pipeline/isa/
+pipeline/za/
+pipeline/*.zip
+screens/
+.wrangler/
+.DS_Store
