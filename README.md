@@ -2,7 +2,7 @@
 
 Interaktywny quiz z anatomii całego układu pokarmowego na modelach 3D, z interfejsem i nazwami **wyłącznie po polsku**.
 
-**Wersja online:** _(link po wdrożeniu na Cloudflare)_
+**Wersja online:** https://quiz-anatomia-uklad-pokarmowy.pages.dev
 
 ## Co zawiera
 
