@@ -5,22 +5,33 @@ import { MeshoptDecoder } from './vendor/jsm/libs/meshopt_decoder.module.js';
 import { normalize, checkAnswer, buildIndex } from './answer.js';
 
 const $ = (s) => document.querySelector(s);
-const REGION_NAMES = { usta: 'Jama ustna', gardlo: 'Gardło i przełyk', brzuch: 'Żołądek i jelita', watroba: 'Wątroba, trzustka, drogi żółciowe' };
+const SYSTEMS = {
+  pokarmowy: {
+    title: 'Układ pokarmowy', json: 'data/pokarmowy.json', glb: 'models/pokarmowy.glb', layers: false,
+    regions: [['all', 'Cały układ'], ['usta', 'Jama ustna'], ['gardlo', 'Gardło i przełyk'], ['brzuch', 'Żołądek i jelita'], ['watroba', 'Wątroba, trzustka, drogi żółciowe']],
+  },
+  miesniowy: {
+    title: 'Układ mięśniowy', json: 'data/miesniowy.json', glb: 'models/miesniowy.glb', skeleton: 'models/szkielet.glb', layers: true,
+    regions: [['all', 'Całe ciało'], ['glowa', 'Głowa'], ['szyja', 'Szyja'], ['tulow', 'Klatka piersiowa i brzuch'], ['grzbiet', 'Grzbiet'], ['kg', 'Kończyna górna'], ['kd', 'Kończyna dolna']],
+  },
+};
+const LAYER_NAMES = { 1: 'warstwa powierzchowna', 2: 'warstwa środkowa', 3: 'warstwa głęboka' };
 
-// ---------- three.js setup ----------
+// ---------- three.js ----------
 const canvas = $('#c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x1a2029);
-const camera = new THREE.PerspectiveCamera(35, 1, 0.005, 20);
+const camera = new THREE.PerspectiveCamera(35, 1, 0.005, 30);
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpacePanning = true;
 scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 1.4));
 const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(0.6, 1, 1.2); camera.add(key);
 const fill = new THREE.DirectionalLight(0xffffff, 0.6); fill.position.set(-1, -0.3, -0.5); camera.add(fill);
 scene.add(camera);
-
+const clipZ = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e3), clipX = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1e3);
+renderer.clippingPlanes = [clipZ, clipX];
 function resize() {
   const r = canvas.parentElement.getBoundingClientRect();
   renderer.setSize(r.width, r.height, false);
@@ -29,91 +40,207 @@ function resize() {
 window.addEventListener('resize', resize);
 
 // ---------- state ----------
-let S = [];             // structures metadata
-const byId = {};        // id -> {meta, mesh, mat, center, radius, visible, semi}
-let mode = 'learn';
-let region = 'all';
-let selected = null;    // id
-let quiz = null;
-let nameIndex = null;
+const loaded = {};        // sys -> { S, byId, root, nameIndex, skel, box }
+let sys = null, S = [], byId = {}, nameIndex = null;
+let mode = 'learn', region = 'all', layerMin = 1;
+let selected = null, quiz = null;
+const undoStack = [];
 const fadeEl = $('#fade');
 
-function matFor(meta) {
-  return new THREE.MeshStandardMaterial({ color: new THREE.Color(meta.color), roughness: 0.55, metalness: 0.0, side: THREE.DoubleSide });
-}
-
-async function load() {
-  S = window.__EMBED ? window.__EMBED.structures : await (await fetch('data/structures.json')).json();
-  nameIndex = buildIndex(S);
+function makeMat(color) { return new THREE.MeshStandardMaterial({ color: new THREE.Color(color), roughness: 0.55, metalness: 0, side: THREE.DoubleSide }); }
+function gltfLoad(url, onProg) {
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
-  const gltf = await new Promise((res, rej) => loader.load(window.__EMBED ? window.__EMBED.glb : 'models/uklad_pokarmowy.glb', res,
-    (e) => { if (e.total) $('#lp').textContent = Math.round(100 * e.loaded / e.total) + '%'; }, rej));
-  const meshes = {};
-  gltf.scene.traverse((o) => { if (o.isMesh) { const id = (o.name || o.parent?.name); meshes[o.name] = o; } });
-  gltf.scene.updateMatrixWorld(true);
-  for (const meta of S) {
-    let mesh = meshes[meta.id] || gltf.scene.getObjectByName(meta.id);
-    if (mesh && !mesh.isMesh) { let m2 = null; mesh.traverse(o => { if (o.isMesh && !m2) m2 = o; }); mesh = m2; }
-    if (!mesh) { console.warn('brak siatki', meta.id); continue; }
-    mesh.geometry.computeVertexNormals();
-    const mat = matFor(meta); mesh.material = mat; mesh.userData.id = meta.id;
-    const box = new THREE.Box3().setFromObject(mesh); const sph = box.getBoundingSphere(new THREE.Sphere());
-    byId[meta.id] = { meta, mesh, mat, center: sph.center.clone(), radius: sph.radius, visible: !meta.hidden, semi: false };
+  return new Promise((res, rej) => loader.load(url, res, onProg, rej));
+}
+function embedded(key) { return window.__EMBED && window.__EMBED[key]; }
+
+async function loadSystem(name) {
+  if (loaded[name]) return loaded[name];
+  const cfg = SYSTEMS[name];
+  $('#loading').classList.remove('hidden'); $('#lp').textContent = '';
+  const meta = embedded(name) ? embedded(name).json : await (await fetch(cfg.json)).json();
+  const gltf = await gltfLoad(embedded(name) ? embedded(name).glb : cfg.glb, e => { if (e.total) $('#lp').textContent = Math.round(100 * e.loaded / e.total) + '%'; });
+  const root = gltf.scene; root.updateMatrixWorld(true);
+  const meshesByName = {};
+  root.traverse(o => { if (o.isMesh) meshesByName[o.name] = o; else if (o.children.length === 1 && o.children[0].isMesh) meshesByName[o.name] = o.children[0]; });
+  const bid = {};
+  for (const m of meta) {
+    const meshes = [];
+    for (const s of (m.sides || ['C'])) {
+      const mesh = meshesByName[s === 'C' ? m.id : `${m.id}__${s}`];
+      if (mesh) { mesh.userData = { id: m.id, side: s, on: !m.hidden }; meshes.push(mesh); }
+    }
+    if (!meshes.length) { console.warn('brak siatki', m.id); continue; }
+    const mat = makeMat(m.color);
+    for (const mesh of meshes) { mesh.geometry.computeVertexNormals(); mesh.material = mat; }
+    bid[m.id] = { meta: m, meshes, mat, semi: false };
   }
-  scene.add(gltf.scene);
-  S = S.filter(m => byId[m.id]);
-  buildTree(); applyVisuals(); resize(); frame(visibleIds()); $('#loading').classList.add('hidden');
-  window.__app = { byId, S, setMode, startQuiz, get quiz() { return quiz; }, pickAt, camera, controls, render: () => renderer.render(scene, camera), select, setRegion, nameIndex, checkAnswer, submitAnswer, clickStructure };
-  window.__ready = true;
+  const L = { S: meta.filter(m => bid[m.id]), byId: bid, root, nameIndex: null, skel: null };
+  L.nameIndex = buildIndex(L.S);
+  scene.add(root);
+  if (cfg.skeleton) {
+    try {
+      const sk = await gltfLoad(embedded('szkielet') || cfg.skeleton);
+      sk.scene.traverse(o => { if (o.isMesh) { o.material = new THREE.MeshStandardMaterial({ color: 0xe9e2cf, roughness: 0.8, transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide }); o.renderOrder = 1; o.geometry.computeVertexNormals(); } });
+      L.skel = sk.scene; scene.add(sk.scene);
+    } catch (e) { console.warn('szkielet', e); }
+  }
+  L.box = new THREE.Box3().setFromObject(root);
+  loaded[name] = L;
+  $('#loading').classList.add('hidden');
+  return L;
 }
 
-// ---------- visuals ----------
+async function setSystem(name) {
+  if (name === sys) return;
+  const L = await loadSystem(name);
+  sys = name; S = L.S; byId = L.byId; nameIndex = L.nameIndex;
+  for (const [k, v] of Object.entries(loaded)) { v.root.visible = k === name; if (v.skel) v.skel.visible = k === name && $('#optSkel').checked; }
+  document.querySelectorAll('#systems button').forEach(b => b.classList.toggle('active', b.dataset.sys === name));
+  const cfg = SYSTEMS[name];
+  $('#regions').innerHTML = cfg.regions.map(([k, t]) => `<button data-region="${k}"${k === 'all' ? ' class="active"' : ''}>${t}</button>`).join('');
+  document.querySelectorAll('#regions button').forEach(b => b.onclick = () => { setRegion(b.dataset.region); if (mode !== 'learn') startQuiz(); });
+  region = 'all'; layerMin = 1; $('#layer').value = '1';
+  $('#layerBox').classList.toggle('hidden', !cfg.layers);
+  $('#optPok').classList.toggle('hidden', name !== 'pokarmowy');
+  $('#clipZ').value = 0; $('#clipX').value = 0; updateClip();
+  undoStack.length = 0; selected = null; $('#info').classList.add('hidden');
+  document.title = `${cfg.title} 3D – quiz anatomiczny`;
+  buildTree(); applyVisuals(); resize(); frame(visibleIds(), false);
+  if (location.hash.slice(1) !== name) history.replaceState(null, '', '#' + name);
+  if (mode !== 'learn') startQuiz(); else { quiz = null; $('#quiz').classList.add('hidden'); $('#summary').classList.add('hidden'); }
+}
+
+// ---------- visibility ----------
 function inRegion(meta) { return region === 'all' || meta.region === region; }
-function visibleIds() { return S.filter(m => byId[m.id].visible && inRegion(m)).map(m => m.id); }
+function layerOk(meta) { return !SYSTEMS[sys].layers || !meta.layer || meta.layer >= layerMin; }
+function shown(meta) { return inRegion(meta) && layerOk(meta); }
+function entryOn(id) { return byId[id].meshes.some(m => m.userData.on); }
+function visibleIds() { return S.filter(m => entryOn(m.id) && shown(m)).map(m => m.id); }
+function meshShown(mesh) { const o = byId[mesh.userData.id]; return mesh.userData.on && shown(o.meta); }
 function applyVisuals() {
   const fade = parseFloat(fadeEl.value);
   const focusIds = new Set();
   if (quiz && quiz.current && mode === 'type') focusIds.add(quiz.current);
   if (quiz && quiz.reveal) focusIds.add(quiz.reveal);
   if (selected) focusIds.add(selected);
-  const fadeOthers = (mode === 'learn' && selected) || (mode === 'type' && quiz && $('#optFade').checked) || (quiz && quiz.reveal);
+  const fadeOthers = (mode === 'learn' && selected && $('#optDim').checked) || (mode === 'type' && quiz && quiz.current && $('#optFade').checked) || (quiz && quiz.reveal && mode === 'type');
   for (const m of S) {
     const o = byId[m.id];
-    o.mesh.visible = o.visible && inRegion(m);
-    let opacity = o.semi ? 0.3 : 1;
-    let emissive = 0x000000, ei = 0;
-    if (focusIds.has(m.id)) {
+    for (const mesh of o.meshes) mesh.visible = meshShown(mesh);
+    let opacity = o.semi ? 0.3 : 1, emissive = 0, ei = 0;
+    if (quiz && quiz.wrongClick === m.id) { emissive = 0xff2222; ei = 0.5; }
+    else if (focusIds.has(m.id)) {
       opacity = 1;
       if (quiz && quiz.current === m.id && mode === 'type') { emissive = 0xffc400; ei = 0.55; }
       else if (quiz && quiz.reveal === m.id) { emissive = 0x22ff66; ei = 0.5; }
-      else if (quiz && quiz.wrongClick === m.id) { emissive = 0xff2222; ei = 0.5; }
-      else { emissive = 0x3399ff; ei = 0.45; }
-    } else if (quiz && quiz.wrongClick === m.id) { emissive = 0xff2222; ei = 0.5; }
-    else if (fadeOthers && focusIds.size) opacity = Math.min(opacity, 1 - fade);
+      else { emissive = 0x3399ff; ei = 0.5; }
+    } else if (fadeOthers && focusIds.size) opacity = Math.min(opacity, 1 - fade);
     o.mat.emissive.setHex(emissive); o.mat.emissiveIntensity = ei;
     o.mat.opacity = opacity; o.mat.transparent = opacity < 1; o.mat.depthWrite = opacity >= 1;
-    o.mesh.renderOrder = opacity < 1 ? 2 : 0;
+    for (const mesh of o.meshes) mesh.renderOrder = opacity < 1 ? 2 : 0;
   }
-  updateTreeState();
+  const L = loaded[sys]; if (L && L.skel) L.skel.visible = $('#optSkel').checked;
+  updateTreeState(); updateHiddenList();
 }
 fadeEl.addEventListener('input', applyVisuals);
+$('#optDim').addEventListener('change', applyVisuals);
+$('#optSkel').addEventListener('change', applyVisuals);
+$('#layer').addEventListener('change', e => { layerMin = parseInt(e.target.value); if (selected && !shown(byId[selected].meta)) select(null); applyVisuals(); if (mode !== 'learn') startQuiz(); });
 
+// ---------- undo-able visibility changes ----------
+function setOn(meshes, val, label) {
+  const changes = [];
+  for (const mesh of meshes) if (mesh.userData.on !== val) { changes.push([mesh, mesh.userData.on]); mesh.userData.on = val; }
+  if (changes.length) { undoStack.push({ changes, label }); if (undoStack.length > 200) undoStack.shift(); }
+  $('#undoBtn').disabled = !undoStack.length;
+  return changes.length;
+}
+function undo() {
+  const u = undoStack.pop(); if (!u) return;
+  for (const [mesh, prev] of u.changes) mesh.userData.on = prev;
+  $('#undoBtn').disabled = !undoStack.length;
+  toast('Cofnięto: ' + u.label); applyVisuals();
+}
+function allMeshes() { return S.flatMap(m => byId[m.id].meshes); }
+function hideEntry(id) {
+  if (!id) return;
+  setOn(byId[id].meshes, false, 'ukrycie – ' + byId[id].meta.name);
+  if (selected === id) select(null); else applyVisuals();
+  toast('Ukryto: ' + byId[id].meta.name + ' (Ctrl+Z – cofnij)');
+}
+function hideMesh(mesh) {
+  const o = byId[mesh.userData.id];
+  setOn([mesh], false, 'ukrycie – ' + o.meta.name);
+  if (selected === o.meta.id && !entryOn(o.meta.id)) select(null); else applyVisuals();
+  toast('Ukryto: ' + o.meta.name + sideLabel(mesh) + ' (Ctrl+Z – cofnij)');
+}
+function sideLabel(mesh) { return mesh.userData.side === 'L' ? ' (lewy)' : mesh.userData.side === 'R' ? ' (prawy)' : ''; }
+function showOnly(id) {
+  const keep = new Set(byId[id].meshes);
+  const changes = [];
+  for (const mesh of allMeshes()) { const v = keep.has(mesh); if (mesh.userData.on !== v) { changes.push([mesh, mesh.userData.on]); mesh.userData.on = v; } }
+  if (changes.length) undoStack.push({ changes, label: 'pokaż tylko – ' + byId[id].meta.name });
+  $('#undoBtn').disabled = !undoStack.length;
+  if (!shown(byId[id].meta)) { region = 'all'; markRegion(); if (!layerOk(byId[id].meta)) { layerMin = 1; $('#layer').value = '1'; } }
+  applyVisuals(); focusOn(id);
+}
+function showAllDefault() {
+  const changes = [];
+  for (const m of S) for (const mesh of byId[m.id].meshes) { const v = !m.hidden; if (mesh.userData.on !== v) { changes.push([mesh, mesh.userData.on]); mesh.userData.on = v; } byId[m.id].semi = false; }
+  if (changes.length) undoStack.push({ changes, label: 'pokaż wszystko' });
+  $('#undoBtn').disabled = !undoStack.length;
+  layerMin = 1; $('#layer').value = '1'; $('#clipZ').value = 0; $('#clipX').value = 0; updateClip();
+  applyVisuals(); frame(visibleIds());
+}
+let toastT = null;
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.remove('hidden'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.add('hidden'), 2200); }
+
+function updateHiddenList() {
+  const items = S.filter(m => !m.hidden && byId[m.id].meshes.some(x => !x.userData.on));
+  $('#hiddenCount').textContent = `(${items.length})`; $('#restoreAll').disabled = !items.length;
+  const ul = $('#hiddenList');
+  ul.innerHTML = items.map(m => `<li data-id="${m.id}"><span>${mode === 'learn' ? m.name : '•••'}${byId[m.id].meshes.some(x => x.userData.on) ? ' <small>(jedna strona)</small>' : ''}</span><button class="small" title="Przywróć">↺</button></li>`).join('');
+  ul.querySelectorAll('li').forEach(li => li.querySelector('button').onclick = () => { const id = li.dataset.id; setOn(byId[id].meshes, true, 'przywrócenie – ' + byId[id].meta.name); applyVisuals(); });
+}
+$('#restoreAll').onclick = () => { setOn(S.filter(m => !m.hidden).flatMap(m => byId[m.id].meshes), true, 'przywrócenie wszystkich'); applyVisuals(); };
+$('#undoBtn').onclick = undo;
+$('#showAll').onclick = showAllDefault;
+$('#resetCam').onclick = () => frame(visibleIds());
+
+// ---------- przekrój ----------
+function updateClip() {
+  const L = loaded[sys]; if (!L) return;
+  const b = L.box, tz = parseInt($('#clipZ').value) / 100, tx = parseInt($('#clipX').value) / 100;
+  clipZ.normal.set(0, 0, -1); clipZ.constant = tz <= 0 ? 1e3 : b.max.z - tz * (b.max.z - b.min.z);
+  if (tx === 0) { clipX.normal.set(-1, 0, 0); clipX.constant = 1e3; }
+  else if (tx > 0) { clipX.normal.set(-1, 0, 0); clipX.constant = b.max.x - tx * (b.max.x - b.min.x); }      // od lewej strony ciała (+X)
+  else { clipX.normal.set(1, 0, 0); clipX.constant = -(b.min.x - tx * (b.max.x - b.min.x)); }              // od prawej strony ciała (−X)
+}
+$('#clipZ').addEventListener('input', updateClip);
+$('#clipX').addEventListener('input', updateClip);
+function unclipped(p) { return clipZ.distanceToPoint(p) >= 0 && clipX.distanceToPoint(p) >= 0; }
+
+// ---------- camera ----------
+function boxOf(ids) {
+  const box = new THREE.Box3();
+  for (const id of ids) for (const mesh of byId[id].meshes) if (mesh.visible || ids.length === 1) box.expandByObject(mesh);
+  return box;
+}
 function frame(ids, anim = true) {
   if (!ids.length) return;
-  const box = new THREE.Box3();
-  ids.forEach(id => box.expandByObject(byId[id].mesh));
+  const box = boxOf(ids); if (box.isEmpty()) return;
   const center = box.getCenter(new THREE.Vector3());
   const dir = new THREE.Vector3().subVectors(camera.position, controls.target);
   if (dir.lengthSq() < 1e-8) dir.set(0, 0, 1);
   dir.normalize();
-  // fit the box corners in the current view direction
   const up = camera.up.clone(), right = new THREE.Vector3().crossVectors(up, dir).normalize(); const u2 = new THREE.Vector3().crossVectors(dir, right).normalize();
   let w = 0, h = 0, d = 0;
   for (let k = 0; k < 8; k++) {
     const p = new THREE.Vector3(k & 1 ? box.max.x : box.min.x, k & 2 ? box.max.y : box.min.y, k & 4 ? box.max.z : box.min.z).sub(center);
     w = Math.max(w, Math.abs(p.dot(right))); h = Math.max(h, Math.abs(p.dot(u2))); d = Math.max(d, Math.abs(p.dot(dir)));
   }
-  const pad = ids.length === 1 ? 2.2 : 1.12;
+  const pad = ids.length === 1 ? 1.9 : 1.1;
   w = Math.max(w, 0.02) * pad; h = Math.max(h, 0.02) * pad;
   const vf = THREE.MathUtils.degToRad(camera.fov / 2), hf = Math.atan(Math.tan(vf) * camera.aspect);
   const dist = Math.max(h / Math.tan(vf), w / Math.tan(hf)) + d;
@@ -121,32 +248,36 @@ function frame(ids, anim = true) {
 }
 let fly = null;
 function flyTo(target, pos, anim = true) {
-  if (!anim) { controls.target.copy(target); camera.position.copy(pos); controls.update(); return; }
+  if (!anim) { fly = null; controls.target.copy(target); camera.position.copy(pos); controls.update(); return; }
   fly = { t0: performance.now(), dur: 550, fromT: controls.target.clone(), toT: target.clone(), fromP: camera.position.clone(), toP: pos.clone() };
 }
 function focusOn(id) { frame([id]); }
 
-// ---------- picking ----------
+// ---------- picking: tylko widoczne, nieprzezroczyste, nieprzecięte; szkielet tła nigdy ----------
 const ray = new THREE.Raycaster();
-function pickAt(clientX, clientY) {
+function pickMeshAt(clientX, clientY) {
   const r = canvas.getBoundingClientRect();
   const p = new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(p, camera);
-  const cands = S.filter(m => byId[m.id].mesh.visible).map(m => byId[m.id].mesh);
-  const hits = ray.intersectObjects(cands, false);
-  // prefer opaque hits; skip strongly faded ones unless nothing else
-  const h = hits.find(h => h.object.material.opacity > 0.35) || hits[0];
-  return h ? h.object.userData.id : null;
+  const cands = [];
+  for (const m of S) { const o = byId[m.id]; if (o.mat.opacity < 0.5) continue; for (const mesh of o.meshes) if (mesh.visible) cands.push(mesh); }
+  const hits = ray.intersectObjects(cands, false).filter(h => unclipped(h.point));
+  return hits.length ? hits[0].object : null;
 }
-let down = null;
-canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
-canvas.addEventListener('pointerup', e => {
-  if (!down) return; const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y); down = null;
-  if (moved > 6) return;
-  const id = pickAt(e.clientX, e.clientY);
-  clickStructure(id);
+function pickAt(x, y) { const m = pickMeshAt(x, y); return m ? m.userData.id : null; }
+
+// klik / dwuklik / przytrzymanie
+let down = null, clickTimer = null, lastUp = null, pressTimer = null;
+canvas.addEventListener('pointerdown', e => {
+  down = { x: e.clientX, y: e.clientY, t: performance.now(), type: e.pointerType };
+  clearTimeout(pressTimer);
+  if (e.pointerType !== 'mouse') pressTimer = setTimeout(() => {
+    if (!down) return; const mesh = pickMeshAt(down.x, down.y); down = null;
+    if (mesh) { hideMesh(mesh); if (navigator.vibrate) navigator.vibrate(30); }
+  }, 600);
 });
 canvas.addEventListener('pointermove', e => {
+  if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8) clearTimeout(pressTimer);
   const tip = $('#hover');
   if (e.pointerType !== 'mouse' || mode !== 'learn' || down) { tip.classList.add('hidden'); return; }
   const id = pickAt(e.clientX, e.clientY);
@@ -155,39 +286,69 @@ canvas.addEventListener('pointermove', e => {
   tip.textContent = byId[id].meta.name; tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 10) + 'px';
   tip.classList.remove('hidden');
 });
+canvas.addEventListener('pointerup', e => {
+  clearTimeout(pressTimer);
+  if (!down) return; const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y); down = null;
+  if (moved > 6) return;
+  const now = performance.now(), x = e.clientX, y = e.clientY;
+  if (lastUp && now - lastUp.t < 320 && Math.hypot(x - lastUp.x, y - lastUp.y) < 12) {  // dwuklik = ukryj
+    clearTimeout(clickTimer); lastUp = null;
+    const mesh = pickMeshAt(x, y); if (mesh) hideMesh(mesh);
+    return;
+  }
+  lastUp = { t: now, x, y };
+  if (e.shiftKey) { const mesh = pickMeshAt(x, y); if (mesh) hideMesh(mesh); return; }
+  const id = pickAt(x, y);
+  // w nauce zaznaczamy od razu; w quizie „wskaż” czekamy, czy to nie dwuklik
+  if (mode === 'point' && quiz && quiz.current && !quiz.answered) { clearTimeout(clickTimer); clickTimer = setTimeout(() => clickStructure(id), 330); }
+  else clickStructure(id);
+});
 canvas.addEventListener('pointerleave', () => $('#hover').classList.add('hidden'));
+canvas.addEventListener('contextmenu', e => e.preventDefault());
 
 function clickStructure(id) {
-  if (mode === 'learn') { select(id); }
-  else if (mode === 'point' && quiz && quiz.current && !quiz.answered) { answerPoint(id); }
-  else if (mode === 'type' && id && quiz && quiz.answered) { /* after answer allow inspect */ showInfo(id); }
+  if (mode === 'learn') select(id);
+  else if (mode === 'point' && quiz && quiz.current && !quiz.answered) answerPoint(id);
+  else if (id && quiz && quiz.answered) showInfo(id);
 }
 
-// ---------- learn mode ----------
+// ---------- learn ----------
 function select(id) {
   selected = id || null;
-  $('#isolateBtn').disabled = $('#hideBtn').disabled = !selected;
   if (selected) showInfo(selected); else $('#info').classList.add('hidden');
   applyVisuals();
 }
+function regionName(m) { return (SYSTEMS[sys].regions.find(r => r[0] === m.region) || [0, ''])[1]; }
 function showInfo(id) {
-  const m = byId[id].meta;
-  const info = $('#info');
+  const o = byId[id], m = o.meta, info = $('#info');
   const syn = m.syn.filter(s => normalize(s) !== normalize(m.name)).slice(0, 4);
+  const extra = [m.group, regionName(m)];
+  if (m.layer && SYSTEMS[sys].layers) extra.push(LAYER_NAMES[m.layer]);
   info.innerHTML = `<h3>${m.name}</h3>
-    <div class="meta">${m.group} · ${REGION_NAMES[m.region]}${m.approx ? ' <span class="badge" title="Granice tej części wyznaczono algorytmicznie na podstawie punktów orientacyjnych – są przybliżone">granice przybliżone</span>' : ''}</div>
+    <div class="meta">${extra.filter(Boolean).join(' · ')}${m.approx ? ' <span class="badge" title="Granice wyznaczone lub zamodelowane geometrycznie – przybliżone">granice przybliżone</span>' : ''}</div>
     ${syn.length ? `<div style="margin-top:6px;font-size:13px">Też: ${syn.join(', ')}</div>` : ''}
-    <div class="row" style="margin-top:8px"><button id="iFocus">Przybliż</button><button id="iSemi">${byId[id].semi ? 'Nieprzezroczysta' : 'Półprzezroczysta'}</button><button id="iHide">Ukryj</button><button id="iClose">✕</button></div>`;
+    ${(m.parents || []).length ? `<div style="font-size:13px;color:#9fb0c4">Część: ${m.parents.join(', ')}</div>` : ''}
+    <div class="row" style="margin-top:8px">
+      <button id="iHide" title="H">Ukryj (H)</button><button id="iOnly">Pokaż tylko to</button><button id="iUndo" ${undoStack.length ? '' : 'disabled'} title="Ctrl+Z">↶ Cofnij</button><button id="iAll">Pokaż wszystko</button>
+    </div>
+    <div class="row"><button id="iFocus">Przybliż</button><button id="iSemi">${o.semi ? 'Nieprzezroczysta' : 'Półprzezroczysta'}</button><button id="iClose">✕</button></div>`;
   info.classList.remove('hidden');
+  $('#iHide').onclick = () => hideEntry(id);
+  $('#iOnly').onclick = () => showOnly(id);
+  $('#iUndo').onclick = () => { undo(); if (selected) showInfo(selected); };
+  $('#iAll').onclick = () => { showAllDefault(); if (selected) showInfo(selected); };
   $('#iFocus').onclick = () => focusOn(id);
-  $('#iSemi').onclick = () => { byId[id].semi = !byId[id].semi; showInfo(id); applyVisuals(); };
-  $('#iHide').onclick = () => { byId[id].visible = false; select(null); };
+  $('#iSemi').onclick = () => { o.semi = !o.semi; showInfo(id); applyVisuals(); };
   $('#iClose').onclick = () => { if (mode === 'learn') select(null); else info.classList.add('hidden'); };
 }
-$('#isolateBtn').onclick = () => { if (!selected) return; for (const m of S) byId[m.id].visible = m.id === selected; applyVisuals(); focusOn(selected); };
-$('#hideBtn').onclick = () => { if (!selected) return; byId[selected].visible = false; select(null); };
-$('#showAll').onclick = () => { for (const m of S) { byId[m.id].visible = !m.hidden; byId[m.id].semi = false; } applyVisuals(); frame(visibleIds()); };
-$('#resetCam').onclick = () => frame(visibleIds());
+document.addEventListener('keydown', e => {
+  const typing = document.activeElement && ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName) && document.activeElement.type !== 'range' && document.activeElement.type !== 'checkbox';
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); undo(); if (selected && mode === 'learn') showInfo(selected); return; }
+  if (typing) return;
+  if ((e.key === 'h' || e.key === 'H') && selected) { e.preventDefault(); hideEntry(selected); }
+  if (e.key === 'Escape' && mode === 'learn') select(null);
+  if (e.key === 'Enter' && quiz && quiz.answered && !$('#qnext').classList.contains('hidden')) { e.preventDefault(); nextQuestion(); }
+});
 
 // ---------- tree ----------
 function buildTree() {
@@ -195,19 +356,25 @@ function buildTree() {
   const groups = [];
   for (const m of S) { let g = groups.find(g => g.name === m.group); if (!g) groups.push(g = { name: m.group, items: [] }); g.items.push(m); }
   for (const g of groups) {
-    const div = document.createElement('div'); div.className = 'grp'; div.dataset.group = g.name;
+    const div = document.createElement('div'); div.className = 'grp';
     div.innerHTML = `<div class="gh"><span class="caret">▸</span> ${g.name} <small>(${g.items.length})</small><span class="tog"><button data-a="vis" title="Pokaż/ukryj grupę">👁</button><button data-a="semi" title="Półprzezroczysta grupa">◐</button></span></div><ul class="hidden"></ul>`;
     const ul = div.querySelector('ul');
     for (const m of g.items) {
       const li = document.createElement('li'); li.dataset.id = m.id;
       li.innerHTML = `<input type="checkbox"><span class="sw" style="background:${m.color}"></span><span class="nm">${m.name}</span>`;
-      li.querySelector('input').addEventListener('click', e => { e.stopPropagation(); byId[m.id].visible = e.target.checked; applyVisuals(); });
-      li.addEventListener('click', () => { if (mode !== 'learn') return; if (!byId[m.id].visible) byId[m.id].visible = true; if (!inRegion(m)) setRegion('all'); select(m.id); focusOn(m.id); closeSide(); });
+      li.querySelector('input').addEventListener('click', e => { e.stopPropagation(); setOn(byId[m.id].meshes, e.target.checked, (e.target.checked ? 'pokazanie – ' : 'ukrycie – ') + m.name); applyVisuals(); });
+      li.addEventListener('click', () => {
+        if (mode !== 'learn') return;
+        if (!entryOn(m.id)) setOn(byId[m.id].meshes, true, 'pokazanie – ' + m.name);
+        if (!inRegion(m)) { region = 'all'; markRegion(); }
+        if (!layerOk(m)) { layerMin = 1; $('#layer').value = '1'; }
+        select(m.id); focusOn(m.id); closeSide();
+      });
       ul.appendChild(li);
     }
     div.querySelector('.gh').addEventListener('click', e => {
       const a = e.target.dataset.a;
-      if (a === 'vis') { const any = g.items.some(m => byId[m.id].visible); g.items.forEach(m => byId[m.id].visible = !any); applyVisuals(); return; }
+      if (a === 'vis') { const any = g.items.some(m => entryOn(m.id)); setOn(g.items.flatMap(m => byId[m.id].meshes), !any, (any ? 'ukrycie grupy – ' : 'pokazanie grupy – ') + g.name); applyVisuals(); return; }
       if (a === 'semi') { const any = g.items.some(m => byId[m.id].semi); g.items.forEach(m => byId[m.id].semi = !any); applyVisuals(); return; }
       ul.classList.toggle('hidden'); div.querySelector('.caret').textContent = ul.classList.contains('hidden') ? '▸' : '▾';
     });
@@ -217,11 +384,11 @@ function buildTree() {
 function updateTreeState() {
   const learn = mode === 'learn';
   document.querySelectorAll('#tree li').forEach(li => {
-    const o = byId[li.dataset.id];
-    li.querySelector('input').checked = o.visible;
-    li.classList.toggle('off', !inRegion(o.meta));
+    const o = byId[li.dataset.id]; if (!o) return;
+    li.querySelector('input').checked = entryOn(li.dataset.id);
+    li.classList.toggle('off', !shown(o.meta));
     li.classList.toggle('sel', li.dataset.id === selected);
-    li.querySelector('.nm').style.visibility = learn ? 'visible' : 'hidden';  // no spoilers during quiz
+    li.querySelector('.nm').style.visibility = learn ? 'visible' : 'hidden';
   });
   $('#count').textContent = `(${S.length})`;
 }
@@ -230,18 +397,18 @@ $('#search').addEventListener('input', e => {
   document.querySelectorAll('#tree .grp').forEach(g => {
     let any = false;
     g.querySelectorAll('li').forEach(li => { const m = byId[li.dataset.id].meta; const hit = !q || normalize(m.name).includes(q) || m.syn.some(s => normalize(s).includes(q)); li.classList.toggle('hidden', !hit); any = any || hit; });
-    g.classList.toggle('hidden', !any); if (q) { g.querySelector('ul').classList.remove('hidden'); }
+    g.classList.toggle('hidden', !any); if (q) g.querySelector('ul').classList.remove('hidden');
   });
 });
 
-// ---------- regions & modes ----------
+// ---------- regions, systems, modes ----------
+function markRegion() { document.querySelectorAll('#regions button').forEach(b => b.classList.toggle('active', b.dataset.region === region)); }
 function setRegion(r) {
-  region = r;
-  document.querySelectorAll('#regions button').forEach(b => b.classList.toggle('active', b.dataset.region === r));
-  if (selected && !inRegion(byId[selected].meta)) select(null);
+  region = r; markRegion();
+  if (selected && !shown(byId[selected].meta)) select(null);
   applyVisuals(); frame(visibleIds());
 }
-document.querySelectorAll('#regions button').forEach(b => b.onclick = () => { setRegion(b.dataset.region); if (mode !== 'learn') startQuiz(); });
+document.querySelectorAll('#systems button').forEach(b => b.onclick = () => { closeSide(); setSystem(b.dataset.sys).catch(err); });
 function setMode(m) {
   mode = m;
   document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
@@ -259,26 +426,27 @@ function closeSide() { $('#side').classList.remove('open'); }
 // ---------- quiz ----------
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function quizPool() {
-  return S.filter(m => inRegion(m)
-    && ($('#optTeeth').checked || m.group !== 'Zęby')
-    && ($('#optMuscles').checked || !m.muscle)
-    && ($('#optPeri').checked || m.group !== 'Otrzewna')
-    && ($('#optSeg').checked ? m.alt !== 'lobe' : m.alt !== 'seg'));
+  return S.filter(m => shown(m) && (sys !== 'pokarmowy' || (
+    ($('#optMuscles').checked || !m.muscle) && ($('#optPeri').checked || m.group !== 'Otrzewna') &&
+    ($('#optSeg').checked ? m.alt !== 'lobe' : m.alt !== 'seg'))));
 }
 function startQuiz(ids) {
-  if (mode === 'learn') return;
-  let pool = ids ? ids.slice() : shuffle(quizPool().map(m => m.id));
+  if (mode === 'learn' || !sys) return;
+  const poolAll = quizPool();
+  let pool = ids ? ids.slice() : shuffle(poolAll.map(m => m.id));
   const n = $('#optCount').value;
   if (!ids && n !== 'all') pool = pool.slice(0, parseInt(n));
-  // make sure everything needed for the quiz is visible
-  const poolSet = new Set(quizPool().map(m => m.id));
-  for (const m of S) if (poolSet.has(m.id) || (ids && ids.includes(m.id))) byId[m.id].visible = true;
-  for (const m of S) if (mode === 'point' && m.group === 'Otrzewna' && !poolSet.has(m.id)) byId[m.id].visible = false;
-  for (const m of S) if (m.alt && !poolSet.has(m.id) && !(ids && ids.includes(m.id))) byId[m.id].visible = false;
+  const poolSet = new Set(poolAll.map(m => m.id)); if (ids) ids.forEach(i => poolSet.add(i));
+  for (const m of S) {
+    const meshes = byId[m.id].meshes;
+    if (poolSet.has(m.id)) meshes.forEach(x => x.userData.on = true);
+    if (sys === 'pokarmowy' && ((mode === 'point' && m.group === 'Otrzewna') || m.alt) && !poolSet.has(m.id)) meshes.forEach(x => x.userData.on = false);
+    byId[m.id].semi = false;
+  }
+  undoStack.length = 0; $('#undoBtn').disabled = true;
   quiz = { list: pool, i: -1, score: 0, done: 0, mistakes: [], current: null, answered: false, reveal: null, wrongClick: null, hintLevel: 0 };
   $('#summary').classList.add('hidden'); $('#quiz').classList.remove('hidden');
   $('#qform').classList.toggle('hidden', mode !== 'type');
-  $('#qskip').classList.remove('hidden');
   frame(visibleIds(), false);
   nextQuestion();
 }
@@ -287,19 +455,18 @@ function nextQuestion() {
   $('#info').classList.add('hidden');
   if (quiz.i >= quiz.list.length) return finishQuiz();
   quiz.current = quiz.list[quiz.i];
-  const m = byId[quiz.current].meta;
+  const o = byId[quiz.current], m = o.meta;
+  if (!entryOn(m.id)) o.meshes.forEach(x => x.userData.on = true);
   $('#qfeedback').innerHTML = ''; $('#qnext').classList.add('hidden'); $('#qskip').classList.remove('hidden');
   if (mode === 'type') {
     $('#qprompt').innerHTML = 'Jak nazywa się <b>podświetlona</b> struktura?';
-    $('#qinput').value = ''; $('#qinput').disabled = false;
-    $('#qform').classList.remove('hidden');
+    $('#qinput').value = ''; $('#qinput').disabled = false; $('#qform').classList.remove('hidden');
     focusOn(quiz.current);
     setTimeout(() => $('#qinput').focus({ preventScroll: true }), 50);
     $('#qfocus').textContent = 'Pokaż strukturę';
   } else {
-    $('#qprompt').innerHTML = `Wskaż (kliknij): <b>${m.name}</b>`;
+    $('#qprompt').innerHTML = `Wskaż (kliknij): <b>${m.name}</b> <small class="mid">— zasłonięte? dwuklik ukrywa wierzchnią strukturę</small>`;
     $('#qfocus').textContent = 'Cały widok';
-    $('#qskip').classList.remove('hidden');
     frame(visibleIds());
   }
   $('#qhint').classList.toggle('hidden', mode !== 'type');
@@ -311,10 +478,9 @@ function updateQuizHead() {
   $('#qbar').style.width = (100 * quiz.done / quiz.list.length) + '%';
 }
 function submitAnswer(text) {
-  if (!quiz || quiz.answered || mode !== 'type') return null;
+  if (!quiz || quiz.answered || mode !== 'type' || !text.trim()) return null;
   const res = checkAnswer(text, quiz.current, nameIndex);
   const m = byId[quiz.current].meta;
-  if (!text.trim()) return null;
   quiz.answered = true; quiz.done++;
   const fb = $('#qfeedback');
   if (res.correct) {
@@ -334,30 +500,27 @@ $('#qhint').onclick = () => {
   if (!quiz || quiz.answered) return;
   const nm = byId[quiz.current].meta.name; quiz.hintLevel++;
   const n = Math.min(nm.length, quiz.hintLevel * 3);
-  $('#qfeedback').innerHTML = `<span class="mid">Podpowiedź: ${nm.slice(0, n)}${nm.slice(n).replace(/[^\s-]/g, '·')}</span>`;
+  $('#qfeedback').innerHTML = `<span class="mid">Podpowiedź: ${nm.slice(0, n)}${nm.slice(n).replace(/[^\s-–]/g, '·')}</span>`;
 };
 $('#qskip').onclick = () => {
   if (!quiz || quiz.answered || !quiz.current) return;
   quiz.answered = true; quiz.done++; quiz.mistakes.push({ id: quiz.current, given: '(nie wiem)' });
   const m = byId[quiz.current].meta;
   $('#qfeedback').innerHTML = `<span class="mid">To jest: <b>${m.name}</b></span>`;
-  if (mode === 'point') { quiz.reveal = quiz.current; focusOn(quiz.current); applyVisuals(); }
+  if (mode === 'point') { quiz.reveal = quiz.current; byId[quiz.current].meshes.forEach(x => x.userData.on = true); focusOn(quiz.current); }
+  applyVisuals();
   $('#qinput').disabled = true; $('#qnext').classList.remove('hidden'); $('#qskip').classList.add('hidden'); updateQuizHead();
 };
 $('#qnext').onclick = () => nextQuestion();
 $('#qfocus').onclick = () => { if (!quiz) return; if (mode === 'type' && quiz.current) focusOn(quiz.current); else frame(visibleIds()); };
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && quiz && quiz.answered && !$('#qnext').classList.contains('hidden') && document.activeElement !== $('#qinput')) { e.preventDefault(); nextQuestion(); } });
-
 function answerPoint(id) {
-  if (!id) return;
+  if (!id || !quiz || quiz.answered) return;
   quiz.answered = true; quiz.done++;
   const target = quiz.current, m = byId[target].meta;
-  if (id === target) {
-    quiz.score++; quiz.reveal = target;
-    $('#qfeedback').innerHTML = `<span class="ok">✔ Dobrze!</span> To jest ${m.name}.`;
-  } else {
+  if (id === target) { quiz.score++; quiz.reveal = target; $('#qfeedback').innerHTML = `<span class="ok">✔ Dobrze!</span> To jest ${m.name}.`; }
+  else {
     quiz.mistakes.push({ id: target, given: byId[id].meta.name });
-    quiz.wrongClick = id; quiz.reveal = target;
+    quiz.wrongClick = id; quiz.reveal = target; byId[target].meshes.forEach(x => x.userData.on = true);
     $('#qfeedback').innerHTML = `<span class="bad">✘ Źle.</span> Kliknięto: <b>${byId[id].meta.name}</b> (czerwony). Prawidłowo: <b>${m.name}</b> (zielony).`;
     frame([id, target]);
   }
@@ -378,18 +541,43 @@ function finishQuiz() {
 }
 function escapeHtml(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
-// ---------- loop ----------
+// ---------- loop & start ----------
 function tick(now) {
   if (fly) {
     const t = Math.min(1, (now - fly.t0) / fly.dur), k = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     controls.target.lerpVectors(fly.fromT, fly.toT, k); camera.position.lerpVectors(fly.fromP, fly.toP, k);
     if (t >= 1) fly = null;
   }
-  if (quiz && quiz.current && mode === 'type' && !quiz.answered) {
-    byId[quiz.current].mat.emissiveIntensity = 0.35 + 0.3 * Math.sin(now / 220);
-  }
+  if (quiz && quiz.current && mode === 'type' && !quiz.answered) byId[quiz.current].mat.emissiveIntensity = 0.35 + 0.3 * Math.sin(now / 220);
   controls.update(); renderer.render(scene, camera); requestAnimationFrame(tick);
 }
+function err(e) { $('#loading').classList.remove('hidden'); $('#loading').textContent = 'Błąd wczytywania: ' + e.message; console.error(e); }
 camera.position.set(0, 0, 2.2);
 requestAnimationFrame(tick);
-load().catch(e => { $('#loading').textContent = 'Błąd wczytywania: ' + e.message; console.error(e); });
+resize();
+const startSys = SYSTEMS[location.hash.slice(1)] ? location.hash.slice(1) : 'pokarmowy';
+setSystem(startSys).then(() => {
+  window.__app = {
+    get byId() { return byId; }, get S() { return S; }, get sys() { return sys; }, get quiz() { return quiz; }, get selected() { return selected; },
+    setSystem, setMode, startQuiz, pickAt, pickMeshAt, camera, controls, render: () => renderer.render(scene, camera), select, setRegion,
+    get nameIndex() { return nameIndex; }, checkAnswer, submitAnswer, clickStructure, hideEntry, hideMesh, showOnly, showAllDefault, undo, focusOn, frame,
+    entryOn, visibleIds, setLayer: v => { $('#layer').value = String(v); $('#layer').dispatchEvent(new Event('change')); },
+    setClip: (z, x) => { $('#clipZ').value = z; $('#clipX').value = x; updateClip(); },
+    get undoDepth() { return undoStack.length; },
+    screenOf: (id, side) => {   // punkt ekranu na siatce struktury (do testów)
+      const o = byId[id]; const mesh = o.meshes.find(m => !side || m.userData.side === side) || o.meshes[0];
+      const g = mesh.geometry, pos = g.attributes.position, idx = g.index, c = new THREE.Box3().setFromObject(mesh).getCenter(new THREE.Vector3());
+      let best = null, bd = Infinity; const v = new THREE.Vector3(), a = new THREE.Vector3(), toCam = camera.position.clone().sub(c).normalize();
+      const nt = idx ? idx.count / 3 : pos.count / 3, at = k => idx ? idx.getX(k) : k;
+      for (let t = 0; t < nt; t += 2) {
+        v.set(0, 0, 0); for (let k = 0; k < 3; k++) v.add(a.fromBufferAttribute(pos, at(3 * t + k)));
+        v.multiplyScalar(1 / 3).applyMatrix4(mesh.matrixWorld);
+        const d = v.distanceTo(c) - 0.3 * v.clone().sub(c).dot(toCam); if (d < bd) { bd = d; best = v.clone(); }
+      }
+      best.project(camera); const r = canvas.getBoundingClientRect();
+      return { x: r.left + (best.x + 1) / 2 * r.width, y: r.top + (1 - best.y) / 2 * r.height };
+    },
+    view: (az) => { const t = controls.target.clone(), d = camera.position.distanceTo(t); camera.position.set(t.x + d * Math.sin(az), t.y, t.z + d * Math.cos(az)); controls.update(); },
+  };
+  window.__ready = true;
+}).catch(err);

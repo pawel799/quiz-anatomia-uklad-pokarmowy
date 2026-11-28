@@ -1,23 +1,36 @@
-UKŁAD POKARMOWY 3D – QUIZ ANATOMICZNY
-=====================================
+ANATOMIA 3D – QUIZ: UKŁAD POKARMOWY I MIĘŚNIOWY
+================================================
 
 Najprościej: kliknij dwukrotnie plik  uklad_pokarmowy_offline.html
-(działa bez internetu i bez instalowania czegokolwiek; Chrome, Edge, Firefox, Safari).
+(jeden plik z oboma układami; działa bez internetu; Chrome, Edge, Firefox, Safari).
 
-Wersja „serwerowa” (to samo, osobne pliki):
+Wersja „serwerowa” (to samo, osobne pliki, modele ładowane dopiero przy wyborze układu):
   Windows:      URUCHOM-windows.bat (otwiera wersję jednoplikową)
   macOS/Linux:  ./uruchom-mac-linux.sh
   albo ręcznie: python -m http.server 8765   lub   npx serve .   i otwórz http://localhost:8765
 
+U góry wybierasz układ: „Układ pokarmowy” albo „Układ mięśniowy”.
+
 Tryby:
-  Nauka – kliknij strukturę, zobaczysz jej polską nazwę. Lista struktur po lewej (szukaj, pokaż/ukryj, półprzezroczystość grup 👁 ◐).
-  Quiz: wpisz nazwę – struktura świeci na żółto, wpisz nazwę (wielkość liter, brak ogonków, kolejność słów i drobne literówki nie szkodzą).
+  Nauka – kliknij strukturę, zobaczysz jej polską nazwę i przyciski.
+  Quiz: wpisz nazwę – struktura świeci na żółto, wpisz nazwę (wielkość liter, brak ogonków, kolejność słów
+    i drobne literówki nie szkodzą; strona „lewy/prawy” przy mięśniach jest opcjonalna).
   Quiz: wskaż – dostajesz nazwę, klikasz strukturę na modelu.
-  Obszar (u góry panelu) zawęża widok i quiz: jama ustna / gardło i przełyk / żołądek i jelita / wątroba, trzustka, drogi żółciowe.
-  Ustawienia quizu: zęby (32), mięśnie, otrzewna, wątroba – segmenty I–VIII zamiast płatów.
-  Struktury z dopiskiem „granice przybliżone” są wyznaczone/zamodelowane geometrycznie (patrz credits.html).
-  Na końcu quizu: wynik, lista błędów i przycisk „Powtórz błędy”.
+  Obszar zawęża widok i quiz (np. głowa / szyja / klatka piersiowa i brzuch / grzbiet / kończyna górna / dolna).
 
-Sterowanie: przeciągnij = obrót, kółko / dwa palce = przybliżenie, prawy przycisk / dwa palce = przesuwanie.
+ODKRYWANIE GŁĘBSZYCH STRUKTUR (warstwy):
+  klik                        – zaznacz strukturę (nazwa + przyciski)
+  dwuklik / przytrzymanie palcem / Shift+klik – ukryj kliknięty element (tę stronę ciała) i zajrzyj głębiej
+  H                           – ukryj zaznaczoną strukturę (obie strony)
+  „Pokaż tylko to”            – zostaw na ekranie tylko zaznaczoną strukturę
+  Ctrl+Z / „Cofnij”           – przywróć ostatnio ukryte
+  „Pokaż wszystko”            – wszystko z powrotem (też warstwy i przekroje)
+  Warstwa mięśni              – pokaż tylko warstwę środkową+głęboką albo tylko głęboką
+  Przekrój przód→tył, prawa↔lewa – suwaki odcinające część modelu
+  Lista „Ukryte”              – przywracanie pojedynczych struktur (↺)
+  Ukryte, przezroczyste i przecięte elementy oraz szkielet (tło) nie przechwytują kliknięć.
 
+Sterowanie kamerą: przeciągnij = obrót, kółko / dwa palce = przybliżenie, prawy przycisk / dwa palce = przesuwanie.
+
+Struktury z dopiskiem „granice przybliżone” są wyznaczone/zamodelowane geometrycznie (patrz credits.html).
 Modele: BodyParts3D (© DBCLS, CC BY 4.0) i Z-Anatomy (CC BY-SA 4.0) – szczegóły w credits.html.

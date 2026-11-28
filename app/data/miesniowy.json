@@ -1,0 +1,2210 @@
+[
+ {
+  "id": "m_potyliczno_czolowy",
+  "name": "Mięsień potyliczno-czołowy",
+  "syn": [
+   "mięsień czołowy",
+   "mięsień potyliczny",
+   "brzusiec czołowy",
+   "brzusiec potyliczny"
+  ],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "czepiec_sciegnisty",
+  "name": "Czepiec ścięgnisty",
+  "syn": [
+   "rozcięgno naczaszne"
+  ],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa",
+  "layer": 1,
+  "color": "#e3d9b8",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_skroniowo_ciemieniowy",
+  "name": "Mięsień skroniowo-ciemieniowy",
+  "syn": [],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_skroniowy",
+  "name": "Mięsień skroniowy",
+  "syn": [],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_okrezny_oka",
+  "name": "Mięsień okrężny oka",
+  "syn": [],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_marszczacy_brwi",
+  "name": "Mięsień marszczący brwi",
+  "syn": [
+   "marszczący brew"
+  ],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_nosowy",
+  "name": "Mięsień nosowy",
+  "syn": [],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_dzwigacz_wargi_skrzydelka",
+  "name": "Mięsień dźwigacz wargi górnej i skrzydełka nosa",
+  "syn": [
+   "dźwigacz wargi górnej i skrzydełka nosa"
+  ],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_dzwigacz_wargi",
+  "name": "Mięsień dźwigacz wargi górnej",
+  "syn": [
+   "dźwigacz wargi górnej"
+  ],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_jarzmowy_mniejszy",
+  "name": "Mięsień jarzmowy mniejszy",
+  "syn": [],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_jarzmowy_wiekszy",
+  "name": "Mięsień jarzmowy większy",
+  "syn": [],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_dzwigacz_kata_ust",
+  "name": "Mięsień dźwigacz kąta ust",
+  "syn": [
+   "mięsień psi",
+   "dźwigacz kąta ust"
+  ],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_smiechowy",
+  "name": "Mięsień śmiechowy",
+  "syn": [],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_okrezny_ust",
+  "name": "Mięsień okrężny ust",
+  "syn": [],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_obnizacz_kata_ust",
+  "name": "Mięsień obniżacz kąta ust",
+  "syn": [
+   "mięsień kącika ust",
+   "mięsień trójkątny",
+   "obniżacz kąta ust"
+  ],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_obnizacz_wargi",
+  "name": "Mięsień obniżacz wargi dolnej",
+  "syn": [
+   "obniżacz wargi dolnej"
+  ],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_brodkowy",
+  "name": "Mięsień bródkowy",
+  "syn": [],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_policzkowy",
+  "name": "Mięsień policzkowy",
+  "syn": [
+   "mięsień trębacza"
+  ],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_zwacz",
+  "name": "Mięsień żwacz",
+  "syn": [
+   "żwacz"
+  ],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_skrzydlowy_przysrodkowy",
+  "name": "Mięsień skrzydłowy przyśrodkowy",
+  "syn": [],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_skrzydlowy_boczny",
+  "name": "Mięsień skrzydłowy boczny",
+  "syn": [],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_szeroki_szyi",
+  "name": "Mięsień szeroki szyi",
+  "syn": [
+   "platysma"
+  ],
+  "parents": [],
+  "region": "szyja",
+  "group": "Szyja",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_mostkowo_obojczykowo_sutkowy",
+  "name": "Mięsień mostkowo-obojczykowo-sutkowy",
+  "syn": [
+   "mostkowo-obojczykowo-sutkowy"
+  ],
+  "parents": [],
+  "region": "szyja",
+  "group": "Szyja",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_dwubrzuscowy",
+  "name": "Mięsień dwubrzuścowy",
+  "syn": [],
+  "parents": [],
+  "region": "szyja",
+  "group": "Szyja",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_rylcowo_gnykowy",
+  "name": "Mięsień rylcowo-gnykowy",
+  "syn": [],
+  "parents": [],
+  "region": "szyja",
+  "group": "Szyja",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_zuchwowo_gnykowy",
+  "name": "Mięsień żuchwowo-gnykowy",
+  "syn": [
+   "przepona jamy ustnej"
+  ],
+  "parents": [],
+  "region": "szyja",
+  "group": "Szyja",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_brodkowo_gnykowy",
+  "name": "Mięsień bródkowo-gnykowy",
+  "syn": [],
+  "parents": [],
+  "region": "szyja",
+  "group": "Szyja",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_mostkowo_gnykowy",
+  "name": "Mięsień mostkowo-gnykowy",
+  "syn": [],
+  "parents": [],
+  "region": "szyja",
+  "group": "Szyja",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_lopatkowo_gnykowy",
+  "name": "Mięsień łopatkowo-gnykowy",
+  "syn": [],
+  "parents": [],
+  "region": "szyja",
+  "group": "Szyja",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_mostkowo_tarczowy",
+  "name": "Mięsień mostkowo-tarczowy",
+  "syn": [],
+  "parents": [],
+  "region": "szyja",
+  "group": "Szyja",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_tarczowo_gnykowy",
+  "name": "Mięsień tarczowo-gnykowy",
+  "syn": [],
+  "parents": [],
+  "region": "szyja",
+  "group": "Szyja",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_pochyly_przedni",
+  "name": "Mięsień pochyły przedni",
+  "syn": [],
+  "parents": [
+   "Mięśnie pochyłe"
+  ],
+  "region": "szyja",
+  "group": "Szyja",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_pochyly_srodkowy",
+  "name": "Mięsień pochyły środkowy",
+  "syn": [],
+  "parents": [
+   "Mięśnie pochyłe"
+  ],
+  "region": "szyja",
+  "group": "Szyja",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_pochyly_tylny",
+  "name": "Mięsień pochyły tylny",
+  "syn": [],
+  "parents": [
+   "Mięśnie pochyłe"
+  ],
+  "region": "szyja",
+  "group": "Szyja",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_piersiowy_wiekszy",
+  "name": "Mięsień piersiowy większy",
+  "syn": [],
+  "parents": [],
+  "region": "tulow",
+  "group": "Klatka piersiowa i brzuch",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_piersiowy_mniejszy",
+  "name": "Mięsień piersiowy mniejszy",
+  "syn": [],
+  "parents": [],
+  "region": "tulow",
+  "group": "Klatka piersiowa i brzuch",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_podobojczykowy",
+  "name": "Mięsień podobojczykowy",
+  "syn": [],
+  "parents": [],
+  "region": "tulow",
+  "group": "Klatka piersiowa i brzuch",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_zebaty_przedni",
+  "name": "Mięsień zębaty przedni",
+  "syn": [],
+  "parents": [],
+  "region": "tulow",
+  "group": "Klatka piersiowa i brzuch",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_miedzyzebrowe_zewn",
+  "name": "Mięśnie międzyżebrowe zewnętrzne",
+  "syn": [],
+  "parents": [
+   "Mięśnie międzyżebrowe"
+  ],
+  "region": "tulow",
+  "group": "Klatka piersiowa i brzuch",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_miedzyzebrowe_wewn",
+  "name": "Mięśnie międzyżebrowe wewnętrzne",
+  "syn": [],
+  "parents": [
+   "Mięśnie międzyżebrowe"
+  ],
+  "region": "tulow",
+  "group": "Klatka piersiowa i brzuch",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "przepona",
+  "name": "Przepona",
+  "syn": [
+   "mięsień przepona"
+  ],
+  "parents": [],
+  "region": "tulow",
+  "group": "Klatka piersiowa i brzuch",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "m_prosty_brzucha",
+  "name": "Mięsień prosty brzucha",
+  "syn": [],
+  "parents": [],
+  "region": "tulow",
+  "group": "Klatka piersiowa i brzuch",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_piramidowy",
+  "name": "Mięsień piramidowy",
+  "syn": [],
+  "parents": [],
+  "region": "tulow",
+  "group": "Klatka piersiowa i brzuch",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_skosny_zewn_brzucha",
+  "name": "Mięsień skośny zewnętrzny brzucha",
+  "syn": [],
+  "parents": [],
+  "region": "tulow",
+  "group": "Klatka piersiowa i brzuch",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_skosny_wewn_brzucha",
+  "name": "Mięsień skośny wewnętrzny brzucha",
+  "syn": [],
+  "parents": [],
+  "region": "tulow",
+  "group": "Klatka piersiowa i brzuch",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_poprzeczny_brzucha",
+  "name": "Mięsień poprzeczny brzucha",
+  "syn": [],
+  "parents": [],
+  "region": "tulow",
+  "group": "Klatka piersiowa i brzuch",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_czworoboczny_ledzwi",
+  "name": "Mięsień czworoboczny lędźwi",
+  "syn": [],
+  "parents": [],
+  "region": "tulow",
+  "group": "Klatka piersiowa i brzuch",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "kresa_biala",
+  "name": "Kresa biała",
+  "syn": [],
+  "parents": [],
+  "region": "tulow",
+  "group": "Klatka piersiowa i brzuch",
+  "layer": 1,
+  "color": "#e3d9b8",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "m_czworoboczny",
+  "name": "Mięsień czworoboczny",
+  "syn": [
+   "mięsień kapturowy",
+   "czworoboczny grzbietu"
+  ],
+  "parents": [],
+  "region": "grzbiet",
+  "group": "Grzbiet",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_najszerszy_grzbietu",
+  "name": "Mięsień najszerszy grzbietu",
+  "syn": [],
+  "parents": [],
+  "region": "grzbiet",
+  "group": "Grzbiet",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_platowy_glowy",
+  "name": "Mięsień płatowy głowy",
+  "syn": [],
+  "parents": [],
+  "region": "grzbiet",
+  "group": "Grzbiet",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_platowy_szyi",
+  "name": "Mięsień płatowy szyi",
+  "syn": [],
+  "parents": [],
+  "region": "grzbiet",
+  "group": "Grzbiet",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_dzwigacz_lopatki",
+  "name": "Mięsień dźwigacz łopatki",
+  "syn": [],
+  "parents": [],
+  "region": "grzbiet",
+  "group": "Grzbiet",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_rownolegloboczny_wiekszy",
+  "name": "Mięsień równoległoboczny większy",
+  "syn": [],
+  "parents": [
+   "Mięsień równoległoboczny"
+  ],
+  "region": "grzbiet",
+  "group": "Grzbiet",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_rownolegloboczny_mniejszy",
+  "name": "Mięsień równoległoboczny mniejszy",
+  "syn": [],
+  "parents": [
+   "Mięsień równoległoboczny"
+  ],
+  "region": "grzbiet",
+  "group": "Grzbiet",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_nadgrzebieniowy",
+  "name": "Mięsień nadgrzebieniowy",
+  "syn": [],
+  "parents": [],
+  "region": "grzbiet",
+  "group": "Grzbiet",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_podgrzebieniowy",
+  "name": "Mięsień podgrzebieniowy",
+  "syn": [],
+  "parents": [],
+  "region": "grzbiet",
+  "group": "Grzbiet",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_obly_mniejszy",
+  "name": "Mięsień obły mniejszy",
+  "syn": [],
+  "parents": [],
+  "region": "grzbiet",
+  "group": "Grzbiet",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_obly_wiekszy",
+  "name": "Mięsień obły większy",
+  "syn": [],
+  "parents": [],
+  "region": "grzbiet",
+  "group": "Grzbiet",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_zebaty_tylny_gorny",
+  "name": "Mięsień zębaty tylny górny",
+  "syn": [],
+  "parents": [],
+  "region": "grzbiet",
+  "group": "Grzbiet",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_zebaty_tylny_dolny",
+  "name": "Mięsień zębaty tylny dolny",
+  "syn": [],
+  "parents": [],
+  "region": "grzbiet",
+  "group": "Grzbiet",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_prostownik_grzbietu",
+  "name": "Mięsień prostownik grzbietu",
+  "syn": [
+   "prostownik grzbietu",
+   "mięsień krzyżowo-grzbietowy"
+  ],
+  "parents": [],
+  "region": "grzbiet",
+  "group": "Grzbiet",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_naramienny",
+  "name": "Mięsień naramienny",
+  "syn": [],
+  "parents": [],
+  "region": "kg",
+  "group": "Kończyna górna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_podlopatkowy",
+  "name": "Mięsień podłopatkowy",
+  "syn": [],
+  "parents": [],
+  "region": "kg",
+  "group": "Kończyna górna",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_kruczo_ramienny",
+  "name": "Mięsień kruczo-ramienny",
+  "syn": [],
+  "parents": [],
+  "region": "kg",
+  "group": "Kończyna górna",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_dwuglowy_ramienia",
+  "name": "Mięsień dwugłowy ramienia",
+  "syn": [
+   "biceps"
+  ],
+  "parents": [],
+  "region": "kg",
+  "group": "Kończyna górna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_ramienny",
+  "name": "Mięsień ramienny",
+  "syn": [],
+  "parents": [],
+  "region": "kg",
+  "group": "Kończyna górna",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_trojglowy_dluga",
+  "name": "Mięsień trójgłowy ramienia – głowa długa",
+  "syn": [
+   "głowa długa mięśnia trójgłowego ramienia"
+  ],
+  "parents": [
+   "Mięsień trójgłowy ramienia"
+  ],
+  "region": "kg",
+  "group": "Kończyna górna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_trojglowy_boczna",
+  "name": "Mięsień trójgłowy ramienia – głowa boczna",
+  "syn": [
+   "głowa boczna mięśnia trójgłowego ramienia"
+  ],
+  "parents": [
+   "Mięsień trójgłowy ramienia"
+  ],
+  "region": "kg",
+  "group": "Kończyna górna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_trojglowy_przysrodkowa",
+  "name": "Mięsień trójgłowy ramienia – głowa przyśrodkowa",
+  "syn": [
+   "głowa przyśrodkowa mięśnia trójgłowego ramienia"
+  ],
+  "parents": [
+   "Mięsień trójgłowy ramienia"
+  ],
+  "region": "kg",
+  "group": "Kończyna górna",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_lokciowy",
+  "name": "Mięsień łokciowy",
+  "syn": [],
+  "parents": [],
+  "region": "kg",
+  "group": "Kończyna górna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_ramienno_promieniowy",
+  "name": "Mięsień ramienno-promieniowy",
+  "syn": [],
+  "parents": [],
+  "region": "kg",
+  "group": "Kończyna górna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_nawrotny_obly",
+  "name": "Mięsień nawrotny obły",
+  "syn": [],
+  "parents": [],
+  "region": "kg",
+  "group": "Kończyna górna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_zginacz_promieniowy_nadgarstka",
+  "name": "Mięsień zginacz promieniowy nadgarstka",
+  "syn": [],
+  "parents": [],
+  "region": "kg",
+  "group": "Kończyna górna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_dloniowy_dlugi",
+  "name": "Mięsień dłoniowy długi",
+  "syn": [],
+  "parents": [],
+  "region": "kg",
+  "group": "Kończyna górna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_zginacz_lokciowy_nadgarstka",
+  "name": "Mięsień zginacz łokciowy nadgarstka",
+  "syn": [],
+  "parents": [],
+  "region": "kg",
+  "group": "Kończyna górna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_zginacz_powierzchowny_palcow",
+  "name": "Mięsień zginacz powierzchowny palców",
+  "syn": [],
+  "parents": [],
+  "region": "kg",
+  "group": "Kończyna górna",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_zginacz_gleboki_palcow",
+  "name": "Mięsień zginacz głęboki palców",
+  "syn": [],
+  "parents": [],
+  "region": "kg",
+  "group": "Kończyna górna",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_zginacz_dlugi_kciuka",
+  "name": "Mięsień zginacz długi kciuka",
+  "syn": [],
+  "parents": [],
+  "region": "kg",
+  "group": "Kończyna górna",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_prostownik_promieniowy_dlugi",
+  "name": "Mięsień prostownik promieniowy długi nadgarstka",
+  "syn": [],
+  "parents": [],
+  "region": "kg",
+  "group": "Kończyna górna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_prostownik_promieniowy_krotki",
+  "name": "Mięsień prostownik promieniowy krótki nadgarstka",
+  "syn": [],
+  "parents": [],
+  "region": "kg",
+  "group": "Kończyna górna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_prostownik_palcow",
+  "name": "Mięsień prostownik palców",
+  "syn": [],
+  "parents": [],
+  "region": "kg",
+  "group": "Kończyna górna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_prostownik_lokciowy_nadgarstka",
+  "name": "Mięsień prostownik łokciowy nadgarstka",
+  "syn": [],
+  "parents": [],
+  "region": "kg",
+  "group": "Kończyna górna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_posladkowy_wielki",
+  "name": "Mięsień pośladkowy wielki",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_posladkowy_sredni",
+  "name": "Mięsień pośladkowy średni",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_posladkowy_maly",
+  "name": "Mięsień pośladkowy mały",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_gruszkowaty",
+  "name": "Mięsień gruszkowaty",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_napinacz_powiezi",
+  "name": "Mięsień napinacz powięzi szerokiej",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_biodrowo_ledzwiowy",
+  "name": "Mięsień biodrowo-lędźwiowy",
+  "syn": [
+   "mięsień biodrowy",
+   "mięsień lędźwiowy większy"
+  ],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_krawiecki",
+  "name": "Mięsień krawiecki",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_prosty_uda",
+  "name": "Mięsień prosty uda",
+  "syn": [],
+  "parents": [
+   "Mięsień czworogłowy uda"
+  ],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_obszerny_boczny",
+  "name": "Mięsień obszerny boczny uda",
+  "syn": [
+   "mięsień obszerny boczny"
+  ],
+  "parents": [
+   "Mięsień czworogłowy uda"
+  ],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_obszerny_przysrodkowy",
+  "name": "Mięsień obszerny przyśrodkowy uda",
+  "syn": [
+   "mięsień obszerny przyśrodkowy"
+  ],
+  "parents": [
+   "Mięsień czworogłowy uda"
+  ],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_obszerny_posredni",
+  "name": "Mięsień obszerny pośredni uda",
+  "syn": [
+   "mięsień obszerny pośredni",
+   "mięsień obszerny uda"
+  ],
+  "parents": [
+   "Mięsień czworogłowy uda"
+  ],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_grzebieniowy",
+  "name": "Mięsień grzebieniowy",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_przywodziciel_dlugi",
+  "name": "Mięsień przywodziciel długi",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_przywodziciel_krotki",
+  "name": "Mięsień przywodziciel krótki",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_przywodziciel_wielki",
+  "name": "Mięsień przywodziciel wielki",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_smukly",
+  "name": "Mięsień smukły",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_dwuglowy_uda",
+  "name": "Mięsień dwugłowy uda",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_polsciegnisty",
+  "name": "Mięsień półścięgnisty",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_polbloniasty",
+  "name": "Mięsień półbłoniasty",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_brzuchaty_przysrodkowa",
+  "name": "Mięsień brzuchaty łydki – głowa przyśrodkowa",
+  "syn": [
+   "głowa przyśrodkowa mięśnia brzuchatego łydki"
+  ],
+  "parents": [
+   "Mięsień brzuchaty łydki",
+   "Mięsień trójgłowy łydki"
+  ],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_brzuchaty_boczna",
+  "name": "Mięsień brzuchaty łydki – głowa boczna",
+  "syn": [
+   "głowa boczna mięśnia brzuchatego łydki"
+  ],
+  "parents": [
+   "Mięsień brzuchaty łydki",
+   "Mięsień trójgłowy łydki"
+  ],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_plaszczkowaty",
+  "name": "Mięsień płaszczkowaty",
+  "syn": [],
+  "parents": [
+   "Mięsień trójgłowy łydki"
+  ],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_podeszwowy",
+  "name": "Mięsień podeszwowy",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_podkolanowy",
+  "name": "Mięsień podkolanowy",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "sciegno_pietowe",
+  "name": "Ścięgno piętowe",
+  "syn": [
+   "ścięgno Achillesa",
+   "ścięgno piętowe Achillesa"
+  ],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 1,
+  "color": "#e3d9b8",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_piszczelowy_przedni",
+  "name": "Mięsień piszczelowy przedni",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_prostownik_dlugi_palcow",
+  "name": "Mięsień prostownik długi palców",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_prostownik_dlugi_palucha",
+  "name": "Mięsień prostownik długi palucha",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_strzalkowy_dlugi",
+  "name": "Mięsień strzałkowy długi",
+  "syn": [
+   "mięsień strzałkowy długi"
+  ],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 1,
+  "color": "#c8574f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_strzalkowy_krotki",
+  "name": "Mięsień strzałkowy krótki",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 2,
+  "color": "#b0473f",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_piszczelowy_tylny",
+  "name": "Mięsień piszczelowy tylny",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_zginacz_dlugi_palcow",
+  "name": "Mięsień zginacz długi palców",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_zginacz_dlugi_palucha",
+  "name": "Mięsień zginacz długi palucha",
+  "syn": [],
+  "parents": [],
+  "region": "kd",
+  "group": "Kończyna dolna",
+  "layer": 3,
+  "color": "#8f3a34",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "Z-Anatomy",
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "kosc_gnykowa",
+  "name": "Kość gnykowa",
+  "syn": [
+   "gnykowa"
+  ],
+  "parents": [],
+  "region": "szyja",
+  "group": "Kości (punkty orientacyjne)",
+  "layer": 2,
+  "color": "#eee6cf",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy",
+  "sides": [
+   "C"
+  ]
+ }
+]

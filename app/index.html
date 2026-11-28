@@ -3,15 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Układ pokarmowy 3D – quiz anatomiczny</title>
+<title>Anatomia 3D – quiz: układ pokarmowy i mięśniowy</title>
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E👅%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🫀%3C/text%3E%3C/svg%3E">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <header id="top">
   <button id="menuBtn" class="iconbtn" aria-label="Menu">☰</button>
-  <h1>Układ pokarmowy 3D</h1>
+  <h1>Anatomia 3D</h1>
+  <nav id="systems" class="seg">
+    <button data-sys="pokarmowy" class="active">Układ pokarmowy</button>
+    <button data-sys="miesniowy">Układ mięśniowy</button>
+  </nav>
   <nav id="modes">
     <button data-mode="learn" class="active">Nauka</button>
     <button data-mode="type">Quiz: wpisz nazwę</button>
@@ -23,28 +27,39 @@
   <aside id="side">
     <section>
       <h2>Obszar</h2>
-      <div id="regions" class="chips">
-        <button data-region="all" class="active">Cały układ</button>
-        <button data-region="usta">Jama ustna</button>
-        <button data-region="gardlo">Gardło i przełyk</button>
-        <button data-region="brzuch">Żołądek i jelita</button>
-        <button data-region="watroba">Wątroba, trzustka, drogi żółciowe</button>
-      </div>
+      <div id="regions" class="chips"></div>
     </section>
     <section>
-      <h2>Widok</h2>
-      <div class="row"><button id="showAll">Pokaż domyślne</button><button id="resetCam">Wyśrodkuj</button></div>
-      <div class="row"><button id="isolateBtn" disabled>Izoluj zaznaczone</button><button id="hideBtn" disabled>Ukryj zaznaczone</button></div>
-      <label class="slider">Przezroczystość pozostałych <input type="range" id="fade" min="0" max="0.95" step="0.05" value="0.75"></label>
+      <h2>Odkrywanie warstw</h2>
+      <div id="layerBox" class="hidden">
+        <label>Warstwa mięśni
+          <select id="layer">
+            <option value="1">wszystkie (od powierzchownych)</option>
+            <option value="2">bez powierzchownych (środkowe i głębokie)</option>
+            <option value="3">tylko głębokie</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="optSkel" checked> szkielet jako tło (nieklikalny)</label>
+      </div>
+      <label class="slider">Przekrój przód → tył <input type="range" id="clipZ" min="0" max="100" step="1" value="0"></label>
+      <label class="slider">Przekrój prawa ← → lewa <input type="range" id="clipX" min="-100" max="100" step="1" value="0"></label>
+      <div class="row"><button id="undoBtn" disabled title="Ctrl+Z">↶ Cofnij</button><button id="showAll">Pokaż wszystko</button><button id="resetCam">Wyśrodkuj</button></div>
+      <div id="hiddenBox">
+        <div class="hhead">Ukryte <small id="hiddenCount">(0)</small> <button id="restoreAll" class="small" disabled>Przywróć wszystkie</button></div>
+        <ul id="hiddenList"></ul>
+      </div>
+      <label><input type="checkbox" id="optDim"> wycisz pozostałe przy zaznaczeniu</label>
+      <label class="slider">Przezroczystość wyciszonych <input type="range" id="fade" min="0" max="0.95" step="0.05" value="0.75"></label>
     </section>
     <section id="quizOpts">
       <h2>Ustawienia quizu</h2>
-      <label><input type="checkbox" id="optTeeth" checked> zęby (32)</label>
-      <label><input type="checkbox" id="optMuscles" checked> mięśnie (języka, podniebienia, dna jamy ustnej, gardła, odbytu)</label>
-      <label><input type="checkbox" id="optPeri"> otrzewna (sieci, krezki)</label>
-      <label><input type="checkbox" id="optSeg"> wątroba: segmenty I–VIII zamiast płatów</label>
+      <div id="optPok">
+        <label><input type="checkbox" id="optMuscles" checked> mięśnie (języka, podniebienia, dna jamy ustnej, gardła, odbytu)</label>
+        <label><input type="checkbox" id="optPeri"> otrzewna (sieci, krezki)</label>
+        <label><input type="checkbox" id="optSeg"> wątroba: segmenty I–VIII zamiast płatów</label>
+      </div>
       <label>Liczba pytań <select id="optCount"><option value="10">10</option><option value="20" selected>20</option><option value="40">40</option><option value="all">wszystkie</option></select></label>
-      <label><input type="checkbox" id="optFade" checked> w quizie wycisz pozostałe struktury</label>
+      <label><input type="checkbox" id="optFade" checked> w quizie „wpisz” wycisz pozostałe</label>
       <button id="startQuiz" class="primary">Start / nowy quiz</button>
     </section>
     <section>
@@ -58,6 +73,7 @@
     <div id="loading">Wczytywanie modeli 3D… <span id="lp"></span></div>
     <div id="hover" class="tip hidden"></div>
     <div id="info" class="panel hidden"></div>
+    <div id="toast" class="toast hidden"></div>
     <div id="quiz" class="panel hidden">
       <div class="qhead"><span id="qprog"></span><span id="qscore"></span></div>
       <div class="bar"><div id="qbar"></div></div>
@@ -71,7 +87,7 @@
       <div class="row"><button id="qnext" class="primary hidden">Dalej ➜</button><button id="qskip">Nie wiem – pokaż odpowiedź</button><button id="qfocus">Pokaż strukturę</button></div>
     </div>
     <div id="summary" class="panel hidden"></div>
-    <div id="help" class="hint">Obracanie: przeciągnij · Przybliżanie: kółko / dwa palce · Przesuwanie: prawy przycisk / dwa palce</div>
+    <div id="help" class="hint">Klik: zaznacz · Dwuklik / przytrzymanie: ukryj (odsłoń głębiej) · H: ukryj zaznaczone · Ctrl+Z: cofnij · Obrót: przeciągnij · Zoom: kółko</div>
   </main>
 </div>
 <script type="module" src="app.js"></script>

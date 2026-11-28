@@ -4,6 +4,8 @@
 - **Z-Anatomy**: Lluís Vinent i współtwórcy, https://github.com/LluisV/Z-Anatomy. Licencja CC BY-SA 4.0. Z-Anatomy częściowo bazuje na BodyParts3D.
 - **three.js** (r170): © three.js authors, licencja MIT (`app/vendor/THREE_LICENSE.txt`).
 
-Model `app/models/uklad_pokarmowy.glb` to utwór zależny: wycięte, dopasowane (ICP), podzielone na części, zdecymowane i skompresowane (meshopt) siatki z powyższych źródeł oraz struktury zamodelowane geometrycznie. Udostępniany jest na licencji CC BY-SA 4.0.
+Z Z-Anatomy pochodzą też wszystkie mięśnie (`MuscularSystem100.fbx`) i szkielet (`SkeletalSystem100.fbx`).
+
+Modele `app/models/pokarmowy.glb`, `miesniowy.glb` i `szkielet.glb` to utwory zależne: wycięte, dopasowane (ICP), podzielone na części, zdecymowane i skompresowane (meshopt) siatki z powyższych źródeł oraz struktury zamodelowane geometrycznie. Udostępniane są na licencji CC BY-SA 4.0.
 
 Szczegóły, w tym lista struktur zamodelowanych („granice przybliżone”), są w `app/credits.html`.

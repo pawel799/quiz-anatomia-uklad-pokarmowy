@@ -69,3 +69,19 @@ button.primary:hover{background:#3b7ce6}
   #quiz{bottom:6px}
   .hint{display:none}
 }
+.seg{display:flex;gap:0;margin-left:8px}
+.seg button{border-radius:0;font-size:14px}
+.seg button:first-child{border-radius:8px 0 0 8px}
+.seg button:last-child{border-radius:0 8px 8px 0}
+.seg button.active{background:#3a8f5a;border-color:#3a8f5a}
+#side select{background:#0f141a;color:#e8ecf1;border:1px solid #3a4656;border-radius:6px;padding:3px;max-width:100%}
+button.small{font-size:12px;padding:2px 7px}
+.hhead{font-size:14px;font-weight:600;margin:8px 0 4px;display:flex;align-items:center;gap:6px}
+.hhead button{margin-left:auto}
+#hiddenList{list-style:none;margin:0;padding:0;max-height:160px;overflow:auto}
+#hiddenList li{display:flex;align-items:center;gap:6px;font-size:13px;padding:2px 4px;border-radius:6px}
+#hiddenList li span{flex:1}
+#hiddenList li:hover{background:#1f2832}
+.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#000c;padding:6px 12px;border-radius:8px;font-size:14px;pointer-events:none;z-index:5}
+#info .row button{font-size:13px}
+@media (max-width:860px){ .seg button{font-size:12px;padding:5px 7px;white-space:nowrap} #top{gap:6px;overflow-x:auto} }

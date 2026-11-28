@@ -5,6 +5,7 @@
   "syn": [
    "warga gorna"
   ],
+  "parents": [],
   "region": "usta",
   "group": "Jama ustna",
   "color": "#d86a72",
@@ -12,7 +13,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "warga_dolna",
@@ -20,6 +24,7 @@
   "syn": [
    "warga dolna"
   ],
+  "parents": [],
   "region": "usta",
   "group": "Jama ustna",
   "color": "#d86a72",
@@ -27,7 +32,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "m_policzkowy",
@@ -37,6 +45,7 @@
    "policzki",
    "mięsień trębacza"
   ],
+  "parents": [],
   "region": "usta",
   "group": "Jama ustna",
   "color": "#b04a4a",
@@ -44,7 +53,10 @@
   "hidden": false,
   "muscle": false,
   "src": "pochodna (BodyParts3D/Z-Anatomy)",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "dziaslo_gorne",
@@ -54,6 +66,7 @@
    "dziąsła górne",
    "dziąsło górnej szczęki"
   ],
+  "parents": [],
   "region": "usta",
   "group": "Jama ustna",
   "color": "#e58a96",
@@ -61,7 +74,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "dziaslo_dolne",
@@ -70,6 +86,7 @@
    "dziąsło żuchwy",
    "dziąsła dolne"
   ],
+  "parents": [],
   "region": "usta",
   "group": "Jama ustna",
   "color": "#e58a96",
@@ -77,13 +94,19 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "podniebienie_twarde",
   "name": "Podniebienie twarde",
   "syn": [
    "podniebienie kostne"
+  ],
+  "parents": [
+   "Podniebienie"
   ],
   "region": "usta",
   "group": "Jama ustna",
@@ -92,7 +115,10 @@
   "hidden": false,
   "muscle": false,
   "src": "pochodna (BodyParts3D/Z-Anatomy)",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "jezyk_wierzcholek",
@@ -101,6 +127,9 @@
    "koniuszek języka",
    "szczyt języka"
   ],
+  "parents": [
+   "Język"
+  ],
   "region": "usta",
   "group": "Język",
   "color": "#d76878",
@@ -108,12 +137,18 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "jezyk_trzon",
   "name": "Trzon języka",
   "syn": [],
+  "parents": [
+   "Język"
+  ],
   "region": "usta",
   "group": "Język",
   "color": "#cf6070",
@@ -121,7 +156,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "brodawki_okolone",
@@ -130,6 +168,9 @@
    "okolica brodawek okolonych",
    "brodawki okolone języka"
   ],
+  "parents": [
+   "Język"
+  ],
   "region": "usta",
   "group": "Język",
   "color": "#e88a6a",
@@ -137,7 +178,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "jezyk_korzen",
@@ -146,6 +190,9 @@
    "korzeń języka",
    "nasada"
   ],
+  "parents": [
+   "Język"
+  ],
   "region": "usta",
   "group": "Język",
   "color": "#bf5566",
@@ -153,13 +200,19 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "migdalek_jezykowy",
   "name": "Migdałek językowy",
   "syn": [
    "migdał językowy"
+  ],
+  "parents": [
+   "Migdałek"
   ],
   "region": "usta",
   "group": "Język",
@@ -168,7 +221,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "m_brodkowo_jezykowy",
@@ -177,6 +233,7 @@
    "bródkowo-językowy",
    "mięsień bródkowo językowy"
   ],
+  "parents": [],
   "region": "usta",
   "group": "Mięśnie języka",
   "color": "#b04a4a",
@@ -184,7 +241,10 @@
   "hidden": true,
   "muscle": true,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "m_gnykowo_jezykowy",
@@ -193,6 +253,7 @@
    "gnykowo-językowy",
    "mięsień gnykowo językowy"
   ],
+  "parents": [],
   "region": "usta",
   "group": "Mięśnie języka",
   "color": "#b04a4a",
@@ -200,7 +261,10 @@
   "hidden": true,
   "muscle": true,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "m_rylcowo_jezykowy",
@@ -208,6 +272,7 @@
   "syn": [
    "rylcowo-językowy"
   ],
+  "parents": [],
   "region": "usta",
   "group": "Mięśnie języka",
   "color": "#b04a4a",
@@ -215,7 +280,10 @@
   "hidden": true,
   "muscle": true,
   "src": "pochodna (BodyParts3D/Z-Anatomy)",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "m_podniebienno_jezykowy",
@@ -223,6 +291,7 @@
   "syn": [
    "podniebienno-językowy"
   ],
+  "parents": [],
   "region": "usta",
   "group": "Mięśnie języka",
   "color": "#b04a4a",
@@ -230,12 +299,16 @@
   "hidden": true,
   "muscle": true,
   "src": "pochodna (BodyParts3D/Z-Anatomy)",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "m_jezyczka",
   "name": "Mięsień języczka",
   "syn": [],
+  "parents": [],
   "region": "usta",
   "group": "Mięśnie podniebienia",
   "color": "#b04a4a",
@@ -243,7 +316,10 @@
   "hidden": true,
   "muscle": true,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "m_dzwigacz_podniebienia",
@@ -253,6 +329,7 @@
    "mięsień dźwigacz zasłony podniebienia",
    "dźwigacz zasłony podniebienia"
   ],
+  "parents": [],
   "region": "usta",
   "group": "Mięśnie podniebienia",
   "color": "#b04a4a",
@@ -260,7 +337,10 @@
   "hidden": true,
   "muscle": true,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "m_napinacz_podniebienia",
@@ -270,6 +350,7 @@
    "mięsień napinacz zasłony podniebienia",
    "napinacz zasłony podniebienia"
   ],
+  "parents": [],
   "region": "usta",
   "group": "Mięśnie podniebienia",
   "color": "#b04a4a",
@@ -277,7 +358,10 @@
   "hidden": true,
   "muscle": true,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "m_zuchwowo_gnykowy",
@@ -287,6 +371,7 @@
    "dno jamy ustnej",
    "żuchwowo-gnykowy"
   ],
+  "parents": [],
   "region": "usta",
   "group": "Dno jamy ustnej",
   "color": "#b04a4a",
@@ -294,7 +379,10 @@
   "hidden": true,
   "muscle": true,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "m_brodkowo_gnykowy",
@@ -302,6 +390,7 @@
   "syn": [
    "bródkowo-gnykowy"
   ],
+  "parents": [],
   "region": "usta",
   "group": "Dno jamy ustnej",
   "color": "#b04a4a",
@@ -309,543 +398,10 @@
   "hidden": true,
   "muscle": true,
   "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1254",
-  "name": "Pierwszy ząb trzonowy dolny lewy",
-  "syn": [
-   "pierwszy trzonowiec dolny lewy",
-   "trzonowiec pierwszy dolny lewy",
-   "szóstka dolny lewy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1255",
-  "name": "Pierwszy ząb przedtrzonowy dolny lewy",
-  "syn": [
-   "pierwszy przedtrzonowiec dolny lewy",
-   "przedtrzonowiec pierwszy dolny lewy",
-   "czwórka dolny lewy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1256",
-  "name": "Drugi ząb trzonowy dolny lewy",
-  "syn": [
-   "drugi trzonowiec dolny lewy",
-   "trzonowiec drugi dolny lewy",
-   "siódemka dolny lewy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab3_zab_FJ1256",
-  "name": "Trzeci ząb trzonowy dolny lewy",
-  "syn": [
-   "ząb mądrości dolny lewy",
-   "trzeci trzonowiec dolny lewy",
-   "ósemka dolny lewy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": true,
-  "hidden": false,
-  "muscle": false,
-  "src": "pochodna (BodyParts3D/Z-Anatomy)",
-  "alt": null
- },
- {
-  "id": "zab_FJ1257",
-  "name": "Drugi ząb przedtrzonowy dolny lewy",
-  "syn": [
-   "drugi przedtrzonowiec dolny lewy",
-   "przedtrzonowiec drugi dolny lewy",
-   "piątka dolny lewy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1258",
-  "name": "Siekacz przyśrodkowy dolny lewy",
-  "syn": [
-   "siekacz centralny dolny lewy",
-   "siekacz środkowy dolny lewy",
-   "jedynka dolny lewy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1259",
-  "name": "Siekacz boczny dolny lewy",
-  "syn": [
-   "dwójka dolny lewy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1260",
-  "name": "Kieł dolny lewy",
-  "syn": [
-   "ząb kłowy dolny lewy",
-   "trójka dolny lewy",
-   "kieł lewy dolny"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1261",
-  "name": "Pierwszy ząb trzonowy górny lewy",
-  "syn": [
-   "pierwszy trzonowiec górny lewy",
-   "trzonowiec pierwszy górny lewy",
-   "szóstka górny lewy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1262",
-  "name": "Pierwszy ząb przedtrzonowy górny lewy",
-  "syn": [
-   "pierwszy przedtrzonowiec górny lewy",
-   "przedtrzonowiec pierwszy górny lewy",
-   "czwórka górny lewy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1263",
-  "name": "Drugi ząb trzonowy górny lewy",
-  "syn": [
-   "drugi trzonowiec górny lewy",
-   "trzonowiec drugi górny lewy",
-   "siódemka górny lewy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab3_zab_FJ1263",
-  "name": "Trzeci ząb trzonowy górny lewy",
-  "syn": [
-   "ząb mądrości górny lewy",
-   "trzeci trzonowiec górny lewy",
-   "ósemka górny lewy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": true,
-  "hidden": false,
-  "muscle": false,
-  "src": "pochodna (BodyParts3D/Z-Anatomy)",
-  "alt": null
- },
- {
-  "id": "zab_FJ1264",
-  "name": "Drugi ząb przedtrzonowy górny lewy",
-  "syn": [
-   "drugi przedtrzonowiec górny lewy",
-   "przedtrzonowiec drugi górny lewy",
-   "piątka górny lewy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1265",
-  "name": "Siekacz przyśrodkowy górny lewy",
-  "syn": [
-   "siekacz centralny górny lewy",
-   "siekacz środkowy górny lewy",
-   "jedynka górny lewy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1266",
-  "name": "Siekacz boczny górny lewy",
-  "syn": [
-   "dwójka górny lewy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1267",
-  "name": "Kieł górny lewy",
-  "syn": [
-   "ząb kłowy górny lewy",
-   "trójka górny lewy",
-   "kieł lewy górny"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1268",
-  "name": "Pierwszy ząb trzonowy dolny prawy",
-  "syn": [
-   "pierwszy trzonowiec dolny prawy",
-   "trzonowiec pierwszy dolny prawy",
-   "szóstka dolny prawy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1269",
-  "name": "Pierwszy ząb przedtrzonowy dolny prawy",
-  "syn": [
-   "pierwszy przedtrzonowiec dolny prawy",
-   "przedtrzonowiec pierwszy dolny prawy",
-   "czwórka dolny prawy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1270",
-  "name": "Drugi ząb trzonowy dolny prawy",
-  "syn": [
-   "drugi trzonowiec dolny prawy",
-   "trzonowiec drugi dolny prawy",
-   "siódemka dolny prawy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab3_zab_FJ1270",
-  "name": "Trzeci ząb trzonowy dolny prawy",
-  "syn": [
-   "ząb mądrości dolny prawy",
-   "trzeci trzonowiec dolny prawy",
-   "ósemka dolny prawy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": true,
-  "hidden": false,
-  "muscle": false,
-  "src": "pochodna (BodyParts3D/Z-Anatomy)",
-  "alt": null
- },
- {
-  "id": "zab_FJ1271",
-  "name": "Drugi ząb przedtrzonowy dolny prawy",
-  "syn": [
-   "drugi przedtrzonowiec dolny prawy",
-   "przedtrzonowiec drugi dolny prawy",
-   "piątka dolny prawy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1272",
-  "name": "Siekacz przyśrodkowy dolny prawy",
-  "syn": [
-   "siekacz centralny dolny prawy",
-   "siekacz środkowy dolny prawy",
-   "jedynka dolny prawy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1273",
-  "name": "Siekacz boczny dolny prawy",
-  "syn": [
-   "dwójka dolny prawy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1274",
-  "name": "Kieł dolny prawy",
-  "syn": [
-   "ząb kłowy dolny prawy",
-   "trójka dolny prawy",
-   "kieł prawy dolny"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1275",
-  "name": "Drugi ząb trzonowy górny prawy",
-  "syn": [
-   "drugi trzonowiec górny prawy",
-   "trzonowiec drugi górny prawy",
-   "siódemka górny prawy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab3_zab_FJ1275",
-  "name": "Trzeci ząb trzonowy górny prawy",
-  "syn": [
-   "ząb mądrości górny prawy",
-   "trzeci trzonowiec górny prawy",
-   "ósemka górny prawy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": true,
-  "hidden": false,
-  "muscle": false,
-  "src": "pochodna (BodyParts3D/Z-Anatomy)",
-  "alt": null
- },
- {
-  "id": "zab_FJ1276",
-  "name": "Pierwszy ząb trzonowy górny prawy",
-  "syn": [
-   "pierwszy trzonowiec górny prawy",
-   "trzonowiec pierwszy górny prawy",
-   "szóstka górny prawy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1277",
-  "name": "Pierwszy ząb przedtrzonowy górny prawy",
-  "syn": [
-   "pierwszy przedtrzonowiec górny prawy",
-   "przedtrzonowiec pierwszy górny prawy",
-   "czwórka górny prawy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1278",
-  "name": "Drugi ząb przedtrzonowy górny prawy",
-  "syn": [
-   "drugi przedtrzonowiec górny prawy",
-   "przedtrzonowiec drugi górny prawy",
-   "piątka górny prawy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1279",
-  "name": "Siekacz przyśrodkowy górny prawy",
-  "syn": [
-   "siekacz centralny górny prawy",
-   "siekacz środkowy górny prawy",
-   "jedynka górny prawy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1280",
-  "name": "Siekacz boczny górny prawy",
-  "syn": [
-   "dwójka górny prawy"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
- },
- {
-  "id": "zab_FJ1281",
-  "name": "Kieł górny prawy",
-  "syn": [
-   "ząb kłowy górny prawy",
-   "trójka górny prawy",
-   "kieł prawy górny"
-  ],
-  "region": "usta",
-  "group": "Zęby",
-  "color": "#f3eedd",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "podniebienie_miekkie",
@@ -854,20 +410,8 @@
    "zasłona podniebienna",
    "podniebienie miekkie"
   ],
-  "region": "usta",
-  "group": "Jama ustna",
-  "color": "#d47f8f",
-  "approx": false,
-  "hidden": false,
-  "muscle": false,
-  "src": "Z-Anatomy",
-  "alt": null
- },
- {
-  "id": "jezyczek",
-  "name": "Języczek",
-  "syn": [
-   "języczek podniebienny"
+  "parents": [
+   "Podniebienie"
   ],
   "region": "usta",
   "group": "Jama ustna",
@@ -876,7 +420,29 @@
   "hidden": false,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "jezyczek",
+  "name": "Języczek",
+  "syn": [
+   "języczek podniebienny"
+  ],
+  "parents": [],
+  "region": "usta",
+  "group": "Jama ustna",
+  "color": "#d47f8f",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "luk_podniebienno_jezykowy",
@@ -885,6 +451,7 @@
    "łuk przedni podniebienia",
    "fałd podniebienno-językowy"
   ],
+  "parents": [],
   "region": "usta",
   "group": "Jama ustna",
   "color": "#e0909a",
@@ -892,13 +459,19 @@
   "hidden": false,
   "muscle": false,
   "src": "pochodna (BodyParts3D/Z-Anatomy)",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "sl_przyuszna_p",
   "name": "Ślinianka przyuszna prawa",
   "syn": [
    "gruczoł przyuszny prawy"
+  ],
+  "parents": [
+   "Ślinianka przyuszna"
   ],
   "region": "usta",
   "group": "Ślinianki",
@@ -907,7 +480,10 @@
   "hidden": false,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "sl_przyuszna_dod_p",
@@ -916,6 +492,7 @@
    "dodatkowa ślinianka przyuszna prawa",
    "gruczoł przyuszny dodatkowy prawy"
   ],
+  "parents": [],
   "region": "usta",
   "group": "Ślinianki",
   "color": "#e8d49a",
@@ -923,7 +500,10 @@
   "hidden": false,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "przew_przyuszniczy_p",
@@ -931,7 +511,11 @@
   "syn": [
    "przewód ślinianki przyusznej prawy",
    "przewód Stenona prawy",
-   "przewód przyuszny prawy"
+   "przewód przyuszny prawy",
+   "przewód ślinianki przyusznej prawej"
+  ],
+  "parents": [
+   "Przewód ślinianki przyusznej"
   ],
   "region": "usta",
   "group": "Ślinianki",
@@ -940,7 +524,10 @@
   "hidden": false,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "sl_podzuchwowa_p",
@@ -948,6 +535,9 @@
   "syn": [
    "gruczoł podżuchwowy prawy"
   ],
+  "parents": [
+   "Ślinianka podżuchwowa"
+  ],
   "region": "usta",
   "group": "Ślinianki",
   "color": "#e8d49a",
@@ -955,14 +545,21 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "przew_podzuchwowy_p",
   "name": "Przewód podżuchwowy prawy",
   "syn": [
    "przewód Whartona prawy",
-   "przewód ślinianki podżuchwowej prawy"
+   "przewód ślinianki podżuchwowej prawy",
+   "przewód ślinianki podżuchwowej prawej"
+  ],
+  "parents": [
+   "Przewód ślinianki podżuchwowej"
   ],
   "region": "usta",
   "group": "Ślinianki",
@@ -971,13 +568,20 @@
   "hidden": false,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "sl_podjezykowa_p",
   "name": "Ślinianka podjęzykowa prawa",
   "syn": [
    "gruczoł podjęzykowy prawy"
+  ],
+  "parents": [
+   "Ślinianka podjęzykowa",
+   "Gruczoł podjęzykowy"
   ],
   "region": "usta",
   "group": "Ślinianki",
@@ -986,13 +590,19 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "migdalek_p",
   "name": "Migdałek podniebienny prawy",
   "syn": [
    "migdał podniebienny prawy"
+  ],
+  "parents": [
+   "Migdałek"
   ],
   "region": "gardlo",
   "group": "Gardło",
@@ -1001,13 +611,19 @@
   "hidden": false,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "sl_przyuszna_l",
   "name": "Ślinianka przyuszna lewa",
   "syn": [
    "gruczoł przyuszny lewy"
+  ],
+  "parents": [
+   "Ślinianka przyuszna"
   ],
   "region": "usta",
   "group": "Ślinianki",
@@ -1016,7 +632,10 @@
   "hidden": false,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "sl_przyuszna_dod_l",
@@ -1025,6 +644,7 @@
    "dodatkowa ślinianka przyuszna lewa",
    "gruczoł przyuszny dodatkowy lewy"
   ],
+  "parents": [],
   "region": "usta",
   "group": "Ślinianki",
   "color": "#e8d49a",
@@ -1032,7 +652,10 @@
   "hidden": false,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "przew_przyuszniczy_l",
@@ -1040,7 +663,11 @@
   "syn": [
    "przewód ślinianki przyusznej lewy",
    "przewód Stenona lewy",
-   "przewód przyuszny lewy"
+   "przewód przyuszny lewy",
+   "przewód ślinianki przyusznej lewej"
+  ],
+  "parents": [
+   "Przewód ślinianki przyusznej"
   ],
   "region": "usta",
   "group": "Ślinianki",
@@ -1049,7 +676,10 @@
   "hidden": false,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "sl_podzuchwowa_l",
@@ -1057,6 +687,9 @@
   "syn": [
    "gruczoł podżuchwowy lewy"
   ],
+  "parents": [
+   "Ślinianka podżuchwowa"
+  ],
   "region": "usta",
   "group": "Ślinianki",
   "color": "#e8d49a",
@@ -1064,14 +697,21 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "przew_podzuchwowy_l",
   "name": "Przewód podżuchwowy lewy",
   "syn": [
    "przewód Whartona lewy",
-   "przewód ślinianki podżuchwowej lewy"
+   "przewód ślinianki podżuchwowej lewy",
+   "przewód ślinianki podżuchwowej lewej"
+  ],
+  "parents": [
+   "Przewód ślinianki podżuchwowej"
   ],
   "region": "usta",
   "group": "Ślinianki",
@@ -1080,13 +720,43 @@
   "hidden": false,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "mieso_podjezykowe",
+  "name": "Mięso podjęzykowe",
+  "syn": [
+   "mięsko podjęzykowe",
+   "brodawka podjęzykowa",
+   "ujście przewodu ślinianki podżuchwowej",
+   "mięso podjęzykowe z ujściem przewodu ślinianki podżuchwowej"
+  ],
+  "parents": [],
+  "region": "usta",
+  "group": "Ślinianki",
+  "color": "#f08a8a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ]
  },
  {
   "id": "sl_podjezykowa_l",
   "name": "Ślinianka podjęzykowa lewa",
   "syn": [
    "gruczoł podjęzykowy lewy"
+  ],
+  "parents": [
+   "Ślinianka podjęzykowa",
+   "Gruczoł podjęzykowy"
   ],
   "region": "usta",
   "group": "Ślinianki",
@@ -1095,13 +765,19 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "migdalek_l",
   "name": "Migdałek podniebienny lewy",
   "syn": [
    "migdał podniebienny lewy"
+  ],
+  "parents": [
+   "Migdałek"
   ],
   "region": "gardlo",
   "group": "Gardło",
@@ -1110,7 +786,10 @@
   "hidden": false,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "gardlo_nosowa",
@@ -1120,6 +799,9 @@
    "nosogardło",
    "nosogardziel"
   ],
+  "parents": [
+   "Gardło"
+  ],
   "region": "gardlo",
   "group": "Gardło",
   "color": "#d47f8f",
@@ -1127,7 +809,10 @@
   "hidden": false,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "migdalek_gardlowy",
@@ -1136,6 +821,9 @@
    "migdał gardłowy",
    "trzeci migdałek"
   ],
+  "parents": [
+   "Migdałek"
+  ],
   "region": "gardlo",
   "group": "Gardło",
   "color": "#c8707a",
@@ -1143,13 +831,41 @@
   "hidden": false,
   "muscle": false,
   "src": "pochodna (BodyParts3D/Z-Anatomy)",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "ujscie_trabki",
+  "name": "Ujście gardłowe trąbki słuchowej",
+  "syn": [
+   "ujście trąbki słuchowej",
+   "ujście gardłowe trąbki Eustachiusza",
+   "ujście trąbki Eustachiusza"
+  ],
+  "parents": [],
+  "region": "gardlo",
+  "group": "Gardło",
+  "color": "#f2c14e",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ]
  },
  {
   "id": "gardlo_ustna",
   "name": "Część ustna gardła",
   "syn": [
    "ustna część gardła"
+  ],
+  "parents": [
+   "Gardło"
   ],
   "region": "gardlo",
   "group": "Gardło",
@@ -1158,7 +874,10 @@
   "hidden": false,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "gardlo_krtaniowa",
@@ -1167,6 +886,9 @@
    "krtaniowa część gardła",
    "krtanio-gardło"
   ],
+  "parents": [
+   "Gardło"
+  ],
   "region": "gardlo",
   "group": "Gardło",
   "color": "#d47f8f",
@@ -1174,12 +896,16 @@
   "hidden": false,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "naglosnia",
   "name": "Nagłośnia",
   "syn": [],
+  "parents": [],
   "region": "gardlo",
   "group": "Gardło",
   "color": "#e9d7c0",
@@ -1187,7 +913,49 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "krtan",
+  "name": "Krtań",
+  "syn": [
+   "chrząstki krtani",
+   "krtań z chrząstkami"
+  ],
+  "parents": [],
+  "region": "gardlo",
+  "group": "Krtań",
+  "color": "#c9b9a0",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "kosc_gnykowa",
+  "name": "Kość gnykowa",
+  "syn": [
+   "gnykowa"
+  ],
+  "parents": [],
+  "region": "gardlo",
+  "group": "Kości (punkty orientacyjne)",
+  "color": "#e8e0c8",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "luk_podniebienno_gardlowy",
@@ -1196,6 +964,7 @@
    "łuk tylny podniebienia",
    "fałd podniebienno-gardłowy"
   ],
+  "parents": [],
   "region": "gardlo",
   "group": "Gardło",
   "color": "#e0909a",
@@ -1203,7 +972,10 @@
   "hidden": false,
   "muscle": false,
   "src": "pochodna (BodyParts3D/Z-Anatomy)",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "zw_gardla_gorny",
@@ -1213,6 +985,7 @@
    "zwieracz górny gardła",
    "mięsień zwieracz górny gardła"
   ],
+  "parents": [],
   "region": "gardlo",
   "group": "Mięśnie gardła",
   "color": "#b04a4a",
@@ -1220,7 +993,10 @@
   "hidden": true,
   "muscle": true,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "zw_gardla_srodkowy",
@@ -1230,6 +1006,7 @@
    "zwieracz środkowy gardła",
    "mięsień zwieracz środkowy gardła"
   ],
+  "parents": [],
   "region": "gardlo",
   "group": "Mięśnie gardła",
   "color": "#b04a4a",
@@ -1237,7 +1014,10 @@
   "hidden": true,
   "muscle": true,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "zw_gardla_dolny",
@@ -1247,6 +1027,7 @@
    "zwieracz dolny gardła",
    "mięsień zwieracz dolny gardła"
   ],
+  "parents": [],
   "region": "gardlo",
   "group": "Mięśnie gardła",
   "color": "#b04a4a",
@@ -1254,7 +1035,10 @@
   "hidden": true,
   "muscle": true,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "m_rylcowo_gardlowy",
@@ -1262,6 +1046,7 @@
   "syn": [
    "rylcowo-gardłowy"
   ],
+  "parents": [],
   "region": "gardlo",
   "group": "Mięśnie gardła",
   "color": "#b04a4a",
@@ -1269,7 +1054,10 @@
   "hidden": true,
   "muscle": true,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "m_podniebienno_gardlowy",
@@ -1277,6 +1065,7 @@
   "syn": [
    "podniebienno-gardłowy"
   ],
+  "parents": [],
   "region": "gardlo",
   "group": "Mięśnie gardła",
   "color": "#b04a4a",
@@ -1284,7 +1073,10 @@
   "hidden": true,
   "muscle": true,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "m_trabkowo_gardlowy",
@@ -1292,6 +1084,7 @@
   "syn": [
    "trąbkowo-gardłowy"
   ],
+  "parents": [],
   "region": "gardlo",
   "group": "Mięśnie gardła",
   "color": "#b04a4a",
@@ -1299,12 +1092,16 @@
   "hidden": true,
   "muscle": true,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "szew_gardla",
   "name": "Szew gardła",
   "syn": [],
+  "parents": [],
   "region": "gardlo",
   "group": "Mięśnie gardła",
   "color": "#e0c0a0",
@@ -1312,12 +1109,16 @@
   "hidden": true,
   "muscle": true,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "przelyk",
   "name": "Przełyk",
   "syn": [],
+  "parents": [],
   "region": "gardlo",
   "group": "Przełyk",
   "color": "#d98c8c",
@@ -1325,7 +1126,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "zoladek_wpust",
@@ -1335,6 +1139,9 @@
    "wpust żołądka",
    "część wpustowa"
   ],
+  "parents": [
+   "Żołądek"
+  ],
   "region": "brzuch",
   "group": "Żołądek",
   "color": "#d77a86",
@@ -1342,7 +1149,10 @@
   "hidden": false,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "zoladek_dno",
@@ -1351,6 +1161,9 @@
    "sklepienie żołądka",
    "dno"
   ],
+  "parents": [
+   "Żołądek"
+  ],
   "region": "brzuch",
   "group": "Żołądek",
   "color": "#e0909a",
@@ -1358,13 +1171,19 @@
   "hidden": false,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "zoladek_trzon",
   "name": "Trzon żołądka",
   "syn": [
    "trzon"
+  ],
+  "parents": [
+   "Żołądek"
   ],
   "region": "brzuch",
   "group": "Żołądek",
@@ -1373,7 +1192,10 @@
   "hidden": false,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "zoladek_odzwiernikowa",
@@ -1383,6 +1205,9 @@
    "jama odźwiernikowa",
    "przedsionek odźwiernika"
   ],
+  "parents": [
+   "Żołądek"
+  ],
   "region": "brzuch",
   "group": "Żołądek",
   "color": "#d88894",
@@ -1390,7 +1215,10 @@
   "hidden": false,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "odzwiernik",
@@ -1399,6 +1227,9 @@
    "kanał odźwiernika",
    "zwieracz odźwiernika"
   ],
+  "parents": [
+   "Żołądek"
+  ],
   "region": "brzuch",
   "group": "Żołądek",
   "color": "#b85d6b",
@@ -1406,13 +1237,19 @@
   "hidden": false,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "opuszka_dwunastnicy",
   "name": "Opuszka dwunastnicy",
   "syn": [
    "bańka dwunastnicy"
+  ],
+  "parents": [
+   "Dwunastnica"
   ],
   "region": "brzuch",
   "group": "Dwunastnica",
@@ -1421,13 +1258,19 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "dwunastnica_gorna",
   "name": "Część górna dwunastnicy",
   "syn": [
    "górna część dwunastnicy"
+  ],
+  "parents": [
+   "Dwunastnica"
   ],
   "region": "brzuch",
   "group": "Dwunastnica",
@@ -1436,13 +1279,19 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "dwunastnica_zstepujaca",
   "name": "Część zstępująca dwunastnicy",
   "syn": [
    "zstępująca część dwunastnicy"
+  ],
+  "parents": [
+   "Dwunastnica"
   ],
   "region": "brzuch",
   "group": "Dwunastnica",
@@ -1451,7 +1300,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "brodawka_mniejsza",
@@ -1459,6 +1311,7 @@
   "syn": [
    "brodawka mniejsza"
   ],
+  "parents": [],
   "region": "brzuch",
   "group": "Dwunastnica",
   "color": "#a04848",
@@ -1466,7 +1319,10 @@
   "hidden": false,
   "muscle": false,
   "src": "pochodna (BodyParts3D/Z-Anatomy)",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "brodawka_wieksza",
@@ -1475,6 +1331,7 @@
    "brodawka Vatera",
    "brodawka większa"
   ],
+  "parents": [],
   "region": "brzuch",
   "group": "Dwunastnica",
   "color": "#a04848",
@@ -1482,7 +1339,10 @@
   "hidden": false,
   "muscle": false,
   "src": "pochodna (BodyParts3D/Z-Anatomy)",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "dwunastnica_pozioma",
@@ -1492,6 +1352,9 @@
    "pozioma część dwunastnicy",
    "dolna część dwunastnicy"
   ],
+  "parents": [
+   "Dwunastnica"
+  ],
   "region": "brzuch",
   "group": "Dwunastnica",
   "color": "#e0a070",
@@ -1499,13 +1362,19 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "dwunastnica_wstepujaca",
   "name": "Część wstępująca dwunastnicy",
   "syn": [
    "wstępująca część dwunastnicy"
+  ],
+  "parents": [
+   "Dwunastnica"
   ],
   "region": "brzuch",
   "group": "Dwunastnica",
@@ -1514,7 +1383,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "zgiecie_dwunastniczo_czcze",
@@ -1522,6 +1394,7 @@
   "syn": [
    "zgięcie dwunastniczo czcze"
   ],
+  "parents": [],
   "region": "brzuch",
   "group": "Dwunastnica",
   "color": "#c07850",
@@ -1529,12 +1402,16 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "jelito_czcze",
   "name": "Jelito czcze",
   "syn": [],
+  "parents": [],
   "region": "brzuch",
   "group": "Jelito cienkie",
   "color": "#e7b0a0",
@@ -1542,12 +1419,16 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "jelito_krete",
   "name": "Jelito kręte",
   "syn": [],
+  "parents": [],
   "region": "brzuch",
   "group": "Jelito cienkie",
   "color": "#dba090",
@@ -1555,7 +1436,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "ujscie_kretniczo_katnicze",
@@ -1565,6 +1449,7 @@
    "połączenie krętniczo-kątnicze",
    "zastawka Bauhina"
   ],
+  "parents": [],
   "region": "brzuch",
   "group": "Jelito cienkie",
   "color": "#a05050",
@@ -1572,7 +1457,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "jelito_slepe",
@@ -1580,6 +1468,7 @@
   "syn": [
    "kątnica"
   ],
+  "parents": [],
   "region": "brzuch",
   "group": "Jelito grube",
   "color": "#c48a70",
@@ -1587,7 +1476,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "wyrostek",
@@ -1596,6 +1488,7 @@
    "wyrostek",
    "wyrostek robaczkowaty"
   ],
+  "parents": [],
   "region": "brzuch",
   "group": "Jelito grube",
   "color": "#b06a5a",
@@ -1603,13 +1496,19 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "okreznica_wstepujaca",
   "name": "Okrężnica wstępująca",
   "syn": [
    "wstępująca okrężnica"
+  ],
+  "parents": [
+   "Okrężnica"
   ],
   "region": "brzuch",
   "group": "Jelito grube",
@@ -1618,7 +1517,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "zgiecie_prawe",
@@ -1628,6 +1530,9 @@
    "zgięcie wątrobowe okrężnicy",
    "prawe zgięcie okrężnicy"
   ],
+  "parents": [
+   "Okrężnica"
+  ],
   "region": "brzuch",
   "group": "Jelito grube",
   "color": "#a86a50",
@@ -1635,13 +1540,19 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "okreznica_poprzeczna",
   "name": "Okrężnica poprzeczna",
   "syn": [
    "poprzeczna okrężnica"
+  ],
+  "parents": [
+   "Okrężnica"
   ],
   "region": "brzuch",
   "group": "Jelito grube",
@@ -1650,7 +1561,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "zgiecie_lewe",
@@ -1660,6 +1574,9 @@
    "zgięcie śledzionowe okrężnicy",
    "lewe zgięcie okrężnicy"
   ],
+  "parents": [
+   "Okrężnica"
+  ],
   "region": "brzuch",
   "group": "Jelito grube",
   "color": "#a86a50",
@@ -1667,13 +1584,19 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "okreznica_zstepujaca",
   "name": "Okrężnica zstępująca",
   "syn": [
    "zstępująca okrężnica"
+  ],
+  "parents": [
+   "Okrężnica"
   ],
   "region": "brzuch",
   "group": "Jelito grube",
@@ -1682,7 +1605,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "okreznica_esowata",
@@ -1691,6 +1617,9 @@
    "esica",
    "esowata"
   ],
+  "parents": [
+   "Okrężnica"
+  ],
   "region": "brzuch",
   "group": "Jelito grube",
   "color": "#d49a7e",
@@ -1698,7 +1627,27 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "sledziona",
+  "name": "Śledziona",
+  "syn": [],
+  "parents": [],
+  "region": "brzuch",
+  "group": "Śledziona (narząd układu chłonnego)",
+  "color": "#8e3b5a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "odbytnica",
@@ -1707,6 +1656,7 @@
    "odbytnica",
    "część górna odbytnicy"
   ],
+  "parents": [],
   "region": "brzuch",
   "group": "Jelito grube",
   "color": "#b8705a",
@@ -1714,13 +1664,19 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "banka_odbytnicy",
   "name": "Bańka odbytnicy",
   "syn": [
    "bańka odbytnicza"
+  ],
+  "parents": [
+   "Odbytnica"
   ],
   "region": "brzuch",
   "group": "Jelito grube",
@@ -1729,7 +1685,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "kanal_odbytu",
@@ -1738,6 +1697,7 @@
    "kanał odbytniczy",
    "odbyt"
   ],
+  "parents": [],
   "region": "brzuch",
   "group": "Jelito grube",
   "color": "#9a5a48",
@@ -1745,7 +1705,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "zw_zewn_odbytu",
@@ -1753,6 +1716,7 @@
   "syn": [
    "zwieracz zewnętrzny odbytu"
   ],
+  "parents": [],
   "region": "brzuch",
   "group": "Mięśnie odbytu",
   "color": "#b04a4a",
@@ -1760,7 +1724,10 @@
   "hidden": true,
   "muscle": true,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "zw_wewn_odbytu",
@@ -1768,6 +1735,7 @@
   "syn": [
    "zwieracz wewnętrzny odbytu"
   ],
+  "parents": [],
   "region": "brzuch",
   "group": "Mięśnie odbytu",
   "color": "#c06060",
@@ -1775,7 +1743,10 @@
   "hidden": true,
   "muscle": true,
   "src": "pochodna (BodyParts3D/Z-Anatomy)",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "m_lonowo_odbytniczy",
@@ -1783,6 +1754,7 @@
   "syn": [
    "łonowo-odbytniczy"
   ],
+  "parents": [],
   "region": "brzuch",
   "group": "Mięśnie odbytu",
   "color": "#b04a4a",
@@ -1790,7 +1762,10 @@
   "hidden": true,
   "muscle": true,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "tasma_wolna",
@@ -1798,6 +1773,7 @@
   "syn": [
    "taśma wolna okrężnicy"
   ],
+  "parents": [],
   "region": "brzuch",
   "group": "Jelito grube",
   "color": "#f0d8b0",
@@ -1805,7 +1781,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "tasma_krezkowa",
@@ -1813,6 +1792,7 @@
   "syn": [
    "taśma krezkowa okrężnicy"
   ],
+  "parents": [],
   "region": "brzuch",
   "group": "Jelito grube",
   "color": "#f0d8b0",
@@ -1820,7 +1800,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "tasma_sieciowa",
@@ -1828,6 +1811,7 @@
   "syn": [
    "taśma sieciowa okrężnicy"
   ],
+  "parents": [],
   "region": "brzuch",
   "group": "Jelito grube",
   "color": "#f0d8b0",
@@ -1835,7 +1819,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "krezka_jelita_cienkiego",
@@ -1843,6 +1830,7 @@
   "syn": [
    "krezka"
   ],
+  "parents": [],
   "region": "brzuch",
   "group": "Otrzewna",
   "color": "#f0e0a0",
@@ -1850,12 +1838,16 @@
   "hidden": true,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "krezka_okreznicy_poprzecznej",
   "name": "Krezka okrężnicy poprzecznej",
   "syn": [],
+  "parents": [],
   "region": "brzuch",
   "group": "Otrzewna",
   "color": "#f0e0a0",
@@ -1863,12 +1855,16 @@
   "hidden": true,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "krezka_wyrostka",
   "name": "Krezka wyrostka robaczkowego",
   "syn": [],
+  "parents": [],
   "region": "brzuch",
   "group": "Otrzewna",
   "color": "#f0e0a0",
@@ -1876,12 +1872,16 @@
   "hidden": true,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "siec_wieksza",
   "name": "Sieć większa",
   "syn": [],
+  "parents": [],
   "region": "brzuch",
   "group": "Otrzewna",
   "color": "#f0e0a0",
@@ -1889,12 +1889,16 @@
   "hidden": true,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "siec_mniejsza",
   "name": "Sieć mniejsza",
   "syn": [],
+  "parents": [],
   "region": "brzuch",
   "group": "Otrzewna",
   "color": "#f0e0a0",
@@ -1902,13 +1906,19 @@
   "hidden": true,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "watroba_prawy",
   "name": "Płat prawy wątroby",
   "syn": [
    "prawy płat wątroby"
+  ],
+  "parents": [
+   "Wątroba"
   ],
   "region": "watroba",
   "group": "Wątroba",
@@ -1917,13 +1927,19 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": "lobe"
+  "alt": "lobe",
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "watroba_lewy",
   "name": "Płat lewy wątroby",
   "syn": [
    "lewy płat wątroby"
+  ],
+  "parents": [
+   "Wątroba"
   ],
   "region": "watroba",
   "group": "Wątroba",
@@ -1932,13 +1948,19 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": "lobe"
+  "alt": "lobe",
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "watroba_czworoboczny",
   "name": "Płat czworoboczny wątroby",
   "syn": [
    "płat czworoboczny"
+  ],
+  "parents": [
+   "Wątroba"
   ],
   "region": "watroba",
   "group": "Wątroba",
@@ -1947,13 +1969,19 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": "lobe"
+  "alt": "lobe",
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "watroba_ogoniasty",
   "name": "Płat ogoniasty wątroby",
   "syn": [
    "płat ogoniasty"
+  ],
+  "parents": [
+   "Wątroba"
   ],
   "region": "watroba",
   "group": "Wątroba",
@@ -1962,7 +1990,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": "lobe"
+  "alt": "lobe",
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "wiezadlo_sierpowate",
@@ -1970,6 +2001,7 @@
   "syn": [
    "więzadło sierpowate"
   ],
+  "parents": [],
   "region": "watroba",
   "group": "Więzadła wątroby",
   "color": "#f2e6c8",
@@ -1977,7 +2009,10 @@
   "hidden": false,
   "muscle": false,
   "src": "pochodna (BodyParts3D/Z-Anatomy)",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "wiezadlo_oble",
@@ -1985,6 +2020,7 @@
   "syn": [
    "więzadło obłe"
   ],
+  "parents": [],
   "region": "watroba",
   "group": "Więzadła wątroby",
   "color": "#e8d8b0",
@@ -1992,7 +2028,52 @@
   "hidden": false,
   "muscle": false,
   "src": "pochodna (BodyParts3D/Z-Anatomy)",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "wiezadlo_trojkatne_l",
+  "name": "Więzadło trójkątne lewe wątroby",
+  "syn": [
+   "więzadło trójkątne lewe"
+  ],
+  "parents": [
+   "Więzadło trójkątne wątroby"
+  ],
+  "region": "watroba",
+  "group": "Więzadła wątroby",
+  "color": "#d8c27a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "wiezadlo_trojkatne_r",
+  "name": "Więzadło trójkątne prawe wątroby",
+  "syn": [
+   "więzadło trójkątne prawe"
+  ],
+  "parents": [
+   "Więzadło trójkątne wątroby"
+  ],
+  "region": "watroba",
+  "group": "Więzadła wątroby",
+  "color": "#d8c27a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "segment_I",
@@ -2002,6 +2083,9 @@
    "segment I",
    "segment ogoniasty"
   ],
+  "parents": [
+   "Wątroba"
+  ],
   "region": "watroba",
   "group": "Segmenty wątroby",
   "color": "#7a3026",
@@ -2009,7 +2093,10 @@
   "hidden": true,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": "seg"
+  "alt": "seg",
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "segment_II",
@@ -2017,7 +2104,11 @@
   "syn": [
    "segment 2 wątroby",
    "segment II",
-   "segment boczny tylny lewy"
+   "segment boczny tylny lewy",
+   "segment tylny boczny lewy"
+  ],
+  "parents": [
+   "Wątroba"
   ],
   "region": "watroba",
   "group": "Segmenty wątroby",
@@ -2026,7 +2117,10 @@
   "hidden": true,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": "seg"
+  "alt": "seg",
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "segment_III",
@@ -2034,7 +2128,11 @@
   "syn": [
    "segment 3 wątroby",
    "segment III",
-   "segment boczny przedni lewy"
+   "segment boczny przedni lewy",
+   "segment przedni boczny lewy"
+  ],
+  "parents": [
+   "Wątroba"
   ],
   "region": "watroba",
   "group": "Segmenty wątroby",
@@ -2043,7 +2141,10 @@
   "hidden": true,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": "seg"
+  "alt": "seg",
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "segment_IV",
@@ -2053,6 +2154,9 @@
    "segment IV",
    "segment przyśrodkowy lewy"
   ],
+  "parents": [
+   "Wątroba"
+  ],
   "region": "watroba",
   "group": "Segmenty wątroby",
   "color": "#b85a48",
@@ -2060,7 +2164,10 @@
   "hidden": true,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": "seg"
+  "alt": "seg",
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "segment_V",
@@ -2068,7 +2175,11 @@
   "syn": [
    "segment 5 wątroby",
    "segment V",
-   "segment przedni przyśrodkowy prawy"
+   "segment przedni przyśrodkowy prawy",
+   "segment przyśrodkowy przedni prawy"
+  ],
+  "parents": [
+   "Wątroba"
   ],
   "region": "watroba",
   "group": "Segmenty wątroby",
@@ -2077,7 +2188,10 @@
   "hidden": true,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": "seg"
+  "alt": "seg",
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "segment_VI",
@@ -2085,7 +2199,12 @@
   "syn": [
    "segment 6 wątroby",
    "segment VI",
-   "segment przedni boczny prawy"
+   "segment przedni boczny prawy",
+   "segment boczny przedni prawy"
+  ],
+  "parents": [
+   "Wątroba",
+   "Segment boczny prawy"
   ],
   "region": "watroba",
   "group": "Segmenty wątroby",
@@ -2094,7 +2213,10 @@
   "hidden": true,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": "seg"
+  "alt": "seg",
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "segment_VII",
@@ -2102,7 +2224,12 @@
   "syn": [
    "segment 7 wątroby",
    "segment VII",
-   "segment tylny boczny prawy"
+   "segment tylny boczny prawy",
+   "segment boczny tylny prawy"
+  ],
+  "parents": [
+   "Wątroba",
+   "Segment boczny prawy"
   ],
   "region": "watroba",
   "group": "Segmenty wątroby",
@@ -2111,7 +2238,10 @@
   "hidden": true,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": "seg"
+  "alt": "seg",
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "segment_VIII",
@@ -2119,7 +2249,11 @@
   "syn": [
    "segment 8 wątroby",
    "segment VIII",
-   "segment tylny przyśrodkowy prawy"
+   "segment tylny przyśrodkowy prawy",
+   "segment przyśrodkowy tylny prawy"
+  ],
+  "parents": [
+   "Wątroba"
   ],
   "region": "watroba",
   "group": "Segmenty wątroby",
@@ -2128,13 +2262,19 @@
   "hidden": true,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": "seg"
+  "alt": "seg",
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "pecherzyk_szyjka",
   "name": "Szyjka pęcherzyka żółciowego",
   "syn": [
    "szyjka pęcherzyka"
+  ],
+  "parents": [
+   "Pęcherzyk żółciowy"
   ],
   "region": "watroba",
   "group": "Pęcherzyk żółciowy",
@@ -2143,13 +2283,19 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "pecherzyk_trzon",
   "name": "Trzon pęcherzyka żółciowego",
   "syn": [
    "trzon pęcherzyka"
+  ],
+  "parents": [
+   "Pęcherzyk żółciowy"
   ],
   "region": "watroba",
   "group": "Pęcherzyk żółciowy",
@@ -2158,13 +2304,19 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "pecherzyk_dno",
   "name": "Dno pęcherzyka żółciowego",
   "syn": [
    "dno pęcherzyka"
+  ],
+  "parents": [
+   "Pęcherzyk żółciowy"
   ],
   "region": "watroba",
   "group": "Pęcherzyk żółciowy",
@@ -2173,7 +2325,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "przew_pecherzykowy",
@@ -2181,6 +2336,7 @@
   "syn": [
    "przewód pęcherzyka żółciowego"
   ],
+  "parents": [],
   "region": "watroba",
   "group": "Drogi żółciowe",
   "color": "#5aa64a",
@@ -2188,7 +2344,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "przew_watrobowy_wspolny",
@@ -2196,6 +2355,7 @@
   "syn": [
    "wspólny przewód wątrobowy"
   ],
+  "parents": [],
   "region": "watroba",
   "group": "Drogi żółciowe",
   "color": "#5aa64a",
@@ -2203,7 +2363,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "przew_watrobowy_prawy",
@@ -2211,6 +2374,7 @@
   "syn": [
    "prawy przewód wątrobowy"
   ],
+  "parents": [],
   "region": "watroba",
   "group": "Drogi żółciowe",
   "color": "#5aa64a",
@@ -2218,7 +2382,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "przew_watrobowy_lewy",
@@ -2226,6 +2393,7 @@
   "syn": [
    "lewy przewód wątrobowy"
   ],
+  "parents": [],
   "region": "watroba",
   "group": "Drogi żółciowe",
   "color": "#5aa64a",
@@ -2233,7 +2401,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "drogi_wewnatrzwatrobowe",
@@ -2242,6 +2413,7 @@
    "drogi żółciowe wewnątrzwątrobowe",
    "przewodziki żółciowe"
   ],
+  "parents": [],
   "region": "watroba",
   "group": "Drogi żółciowe",
   "color": "#78c060",
@@ -2249,7 +2421,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "przew_zolciowy_wspolny",
@@ -2258,6 +2433,7 @@
    "przewód żółciowy",
    "przewód żółciowy wspólny"
   ],
+  "parents": [],
   "region": "watroba",
   "group": "Drogi żółciowe",
   "color": "#5aa64a",
@@ -2265,7 +2441,10 @@
   "hidden": false,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "banka_watrobowo_trzustkowa",
@@ -2274,6 +2453,7 @@
    "bańka Vatera",
    "bańka wątrobowo trzustkowa"
   ],
+  "parents": [],
   "region": "watroba",
   "group": "Drogi żółciowe",
   "color": "#3f9a3a",
@@ -2281,12 +2461,18 @@
   "hidden": false,
   "muscle": false,
   "src": "pochodna (BodyParts3D/Z-Anatomy)",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "trzustka_glowa",
   "name": "Głowa trzustki",
   "syn": [],
+  "parents": [
+   "Trzustka"
+  ],
   "region": "watroba",
   "group": "Trzustka",
   "color": "#e8c070",
@@ -2294,13 +2480,19 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "trzustka_hak",
   "name": "Wyrostek haczykowaty trzustki",
   "syn": [
    "wyrostek haczykowaty"
+  ],
+  "parents": [
+   "Trzustka"
   ],
   "region": "watroba",
   "group": "Trzustka",
@@ -2309,12 +2501,18 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "trzustka_szyjka",
   "name": "Szyjka trzustki",
   "syn": [],
+  "parents": [
+   "Trzustka"
+  ],
   "region": "watroba",
   "group": "Trzustka",
   "color": "#f0d080",
@@ -2322,12 +2520,18 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "trzustka_trzon",
   "name": "Trzon trzustki",
   "syn": [],
+  "parents": [
+   "Trzustka"
+  ],
   "region": "watroba",
   "group": "Trzustka",
   "color": "#e8c070",
@@ -2335,12 +2539,18 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "trzustka_ogon",
   "name": "Ogon trzustki",
   "syn": [],
+  "parents": [
+   "Trzustka"
+  ],
   "region": "watroba",
   "group": "Trzustka",
   "color": "#d8b060",
@@ -2348,7 +2558,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "przew_trzustkowy",
@@ -2357,6 +2570,7 @@
    "przewód trzustkowy główny",
    "przewód Wirsunga"
   ],
+  "parents": [],
   "region": "watroba",
   "group": "Trzustka",
   "color": "#c9a040",
@@ -2364,7 +2578,10 @@
   "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "przew_trzustkowy_dod",
@@ -2373,6 +2590,7 @@
    "przewód Santoriniego",
    "dodatkowy przewód trzustkowy"
   ],
+  "parents": [],
   "region": "watroba",
   "group": "Trzustka",
   "color": "#c9a040",
@@ -2380,7 +2598,10 @@
   "hidden": false,
   "muscle": false,
   "src": "Z-Anatomy",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  },
  {
   "id": "zyla_wrotna",
@@ -2388,13 +2609,55 @@
   "syn": [
    "żyła wrotna wątroby"
   ],
+  "parents": [],
   "region": "watroba",
   "group": "Naczynia",
   "color": "#5a6ec8",
   "approx": false,
-  "hidden": true,
+  "hidden": false,
   "muscle": false,
   "src": "BodyParts3D",
-  "alt": null
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "t_watrobowa_wlasciwa",
+  "name": "Tętnica wątrobowa właściwa",
+  "syn": [
+   "tętnica wątrobowa"
+  ],
+  "parents": [],
+  "region": "watroba",
+  "group": "Naczynia",
+  "color": "#d0342c",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "t_watrobowa_wspolna",
+  "name": "Tętnica wątrobowa wspólna",
+  "syn": [],
+  "parents": [
+   "Tętnica wątrobowa"
+  ],
+  "region": "watroba",
+  "group": "Naczynia",
+  "color": "#e0503f",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
  }
 ]
