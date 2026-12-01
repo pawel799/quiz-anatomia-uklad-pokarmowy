@@ -124,3 +124,18 @@ M = [
  ('m_zginacz_dlugi_palcow','Mięsień zginacz długi palców',KD,3,['Flexor digitorum longus'],[],[]),
  ('m_zginacz_dlugi_palucha','Mięsień zginacz długi palucha',KD,3,['Flexor hallucis longus'],[],[]),
 ]
+
+# Runda 4: tylko mięśnie opisane na rycinach z podręcznika (głowa 15, szyja 10, klatka i brzuch 6, grzbiet 5, kończyna górna 15 (+głowy), dolna 24 (+głowy))
+KEEP = set("""m_potyliczno_czolowy m_skroniowy m_okrezny_oka m_nosowy m_dzwigacz_wargi_skrzydelka m_dzwigacz_wargi m_jarzmowy_mniejszy
+m_jarzmowy_wiekszy m_smiechowy m_okrezny_ust m_obnizacz_kata_ust m_obnizacz_wargi m_brodkowy m_policzkowy m_zwacz
+m_dwubrzuscowy m_lopatkowo_gnykowy m_tarczowo_gnykowy m_mostkowo_tarczowy m_brodkowo_gnykowy m_zuchwowo_gnykowy m_rylcowo_gnykowy
+m_mostkowo_gnykowy m_mostkowo_obojczykowo_sutkowy m_szeroki_szyi
+m_piersiowy_wiekszy m_piersiowy_mniejszy m_zebaty_przedni m_miedzyzebrowe_zewn m_miedzyzebrowe_wewn m_prosty_brzucha m_skosny_zewn_brzucha
+m_platowy_glowy m_czworoboczny m_obly_mniejszy m_obly_wiekszy m_najszerszy_grzbietu
+m_naramienny m_podlopatkowy m_kruczo_ramienny m_dwuglowy_ramienia m_ramienny m_trojglowy_dluga m_trojglowy_boczna m_trojglowy_przysrodkowa
+m_lokciowy m_ramienno_promieniowy m_dloniowy_dlugi m_zginacz_promieniowy_nadgarstka m_zginacz_lokciowy_nadgarstka m_zginacz_powierzchowny_palcow
+m_zginacz_dlugi_kciuka m_prostownik_lokciowy_nadgarstka m_prostownik_palcow
+m_posladkowy_wielki m_posladkowy_sredni m_biodrowo_ledzwiowy m_grzebieniowy m_przywodziciel_dlugi m_przywodziciel_wielki m_smukly m_krawiecki
+m_prosty_uda m_obszerny_boczny m_obszerny_przysrodkowy m_obszerny_posredni m_dwuglowy_uda m_polsciegnisty m_polbloniasty m_podeszwowy
+m_brzuchaty_przysrodkowa m_brzuchaty_boczna m_plaszczkowaty sciegno_pietowe m_piszczelowy_przedni m_strzalkowy_dlugi m_strzalkowy_krotki
+m_prostownik_dlugi_palcow m_prostownik_dlugi_palucha""".split())

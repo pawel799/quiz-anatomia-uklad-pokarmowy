@@ -1,0 +1,85 @@
+[
+ {
+  "id": "m_gardlowe",
+  "name": "Migdałki gardłowe",
+  "syn": [
+   "migdałek gardłowy",
+   "migdał gardłowy",
+   "trzeci migdałek"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Migdałki",
+  "color": "#e67e22",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "m_trabkowe",
+  "name": "Migdałki trąbkowe",
+  "syn": [
+   "migdałek trąbkowy",
+   "migdał trąbkowy"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Migdałki",
+  "color": "#9b59b6",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_podniebienne",
+  "name": "Migdałki podniebienne",
+  "syn": [
+   "migdałek podniebienny",
+   "migdał podniebienny"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Migdałki",
+  "color": "#e74c3c",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "m_jezykowe",
+  "name": "Migdałki językowe",
+  "syn": [
+   "migdałek językowy",
+   "migdał językowy"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Migdałki",
+  "color": "#27ae60",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ }
+]

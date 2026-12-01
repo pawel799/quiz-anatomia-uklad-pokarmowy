@@ -12,3 +12,5 @@ screens/
 .wrangler/
 .DS_Store
 *_raw.glb
+t_*.glb
+k_*.glb

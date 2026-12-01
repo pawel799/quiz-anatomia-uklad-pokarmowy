@@ -9,3 +9,5 @@ Z Z-Anatomy pochodzą też wszystkie mięśnie (`MuscularSystem100.fbx`) i szkie
 Modele `app/models/pokarmowy.glb`, `miesniowy.glb` i `szkielet.glb` to utwory zależne: wycięte, dopasowane (ICP), podzielone na części, zdecymowane i skompresowane (meshopt) siatki z powyższych źródeł oraz struktury zamodelowane geometrycznie. Udostępniane są na licencji CC BY-SA 4.0.
 
 Szczegóły, w tym lista struktur zamodelowanych („granice przybliżone”), są w `app/credits.html`.
+
+Modele z zakładki „Karta pracy” (ściana przewodu wzorowana na modelu 3B Scientific K23, pierścień limfatyczny gardła, grzbiet języka) są schematami zbudowanymi proceduralnie (`pipeline/build_karta.py`), CC BY-SA 4.0.

@@ -2,7 +2,8 @@
 import { normalize, checkAnswer, buildIndex } from '../app/answer.js';
 import fs from 'fs';
 let bad = 0;
-for (const f of ['pokarmowy', 'miesniowy']) {
+const ALL = ['pokarmowy', 'watroba', 'trzustka', 'jama', 'sciana', 'pierscien', 'grzbiet', 'miesniowy'];
+for (const f of (process.argv.length > 2 ? process.argv.slice(2) : ALL)) {
   const S = JSON.parse(fs.readFileSync(new URL(`../app/data/${f}.json`, import.meta.url)));
   const I = buildIndex(S); const seen = {};
   for (const m of S) for (const n of [m.name, ...m.syn]) { const k = normalize(n); (seen[k] = seen[k] || new Set()).add(m.id); }

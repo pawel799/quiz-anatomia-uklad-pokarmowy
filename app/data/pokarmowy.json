@@ -727,17 +727,56 @@
  },
  {
   "id": "mieso_podjezykowe",
-  "name": "Mięso podjęzykowe",
+  "name": "Mięsko podjęzykowe",
   "syn": [
-   "mięsko podjęzykowe",
+   "mięso podjęzykowe",
    "brodawka podjęzykowa",
    "ujście przewodu ślinianki podżuchwowej",
-   "mięso podjęzykowe z ujściem przewodu ślinianki podżuchwowej"
+   "mięsko podjęzykowe z ujściem przewodu ślinianki podżuchwowej"
   ],
   "parents": [],
   "region": "usta",
   "group": "Ślinianki",
   "color": "#f08a8a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ]
+ },
+ {
+  "id": "wedzidelko_jezyka",
+  "name": "Wędzidełko języka",
+  "syn": [
+   "wędzidełko"
+  ],
+  "parents": [],
+  "region": "usta",
+  "group": "Jama ustna",
+  "color": "#f19a9a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "fald_podjezykowy",
+  "name": "Fałd podjęzykowy",
+  "syn": [
+   "fałd podjęzykowy języka"
+  ],
+  "parents": [],
+  "region": "usta",
+  "group": "Ślinianki",
+  "color": "#f4a7a7",
   "approx": true,
   "hidden": false,
   "muscle": false,
@@ -2034,6 +2073,25 @@
   ]
  },
  {
+  "id": "wiezadlo_wiencowe",
+  "name": "Więzadło wieńcowe wątroby",
+  "syn": [
+   "więzadło wieńcowe"
+  ],
+  "parents": [],
+  "region": "watroba",
+  "group": "Więzadła wątroby",
+  "color": "#e0c070",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
   "id": "wiezadlo_trojkatne_l",
   "name": "Więzadło trójkątne lewe wątroby",
   "syn": [
@@ -2104,8 +2162,8 @@
   "syn": [
    "segment 2 wątroby",
    "segment II",
-   "segment boczny tylny lewy",
-   "segment tylny boczny lewy"
+   "segment tylny boczny lewy",
+   "segment boczny tylny lewy"
   ],
   "parents": [
    "Wątroba"
@@ -2128,8 +2186,8 @@
   "syn": [
    "segment 3 wątroby",
    "segment III",
-   "segment boczny przedni lewy",
-   "segment przedni boczny lewy"
+   "segment przedni boczny lewy",
+   "segment boczny przedni lewy"
   ],
   "parents": [
    "Wątroba"
@@ -2147,14 +2205,16 @@
   ]
  },
  {
-  "id": "segment_IV",
-  "name": "Segment IV wątroby",
+  "id": "segment_IVa",
+  "name": "Segment IVa wątroby",
   "syn": [
-   "segment 4 wątroby",
-   "segment IV",
+   "segment IVa",
+   "segment 4a wątroby",
+   "segment przyśrodkowy lewy górny",
    "segment przyśrodkowy lewy"
   ],
   "parents": [
+   "Segment IV wątroby",
    "Wątroba"
   ],
   "region": "watroba",
@@ -2170,11 +2230,37 @@
   ]
  },
  {
+  "id": "segment_IVb",
+  "name": "Segment IVb wątroby",
+  "syn": [
+   "segment IVb",
+   "segment 4b wątroby",
+   "segment czworoboczny",
+   "segment przyśrodkowy lewy dolny"
+  ],
+  "parents": [
+   "Segment IV wątroby",
+   "Wątroba"
+  ],
+  "region": "watroba",
+  "group": "Segmenty wątroby",
+  "color": "#c06a55",
+  "approx": false,
+  "hidden": true,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": "seg",
+  "sides": [
+   "C"
+  ]
+ },
+ {
   "id": "segment_V",
   "name": "Segment V wątroby",
   "syn": [
    "segment 5 wątroby",
    "segment V",
+   "segment przedni dolny prawy",
    "segment przedni przyśrodkowy prawy",
    "segment przyśrodkowy przedni prawy"
   ],
@@ -2199,6 +2285,7 @@
   "syn": [
    "segment 6 wątroby",
    "segment VI",
+   "segment tylny dolny prawy",
    "segment przedni boczny prawy",
    "segment boczny przedni prawy"
   ],
@@ -2224,6 +2311,7 @@
   "syn": [
    "segment 7 wątroby",
    "segment VII",
+   "segment tylny górny prawy",
    "segment tylny boczny prawy",
    "segment boczny tylny prawy"
   ],
@@ -2249,6 +2337,7 @@
   "syn": [
    "segment 8 wątroby",
    "segment VIII",
+   "segment przedni górny prawy",
    "segment tylny przyśrodkowy prawy",
    "segment przyśrodkowy tylny prawy"
   ],
@@ -2613,6 +2702,45 @@
   "region": "watroba",
   "group": "Naczynia",
   "color": "#5a6ec8",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "zyla_glowna_dolna",
+  "name": "Żyła główna dolna",
+  "syn": [
+   "żyła czcza dolna"
+  ],
+  "parents": [],
+  "region": "watroba",
+  "group": "Naczynia",
+  "color": "#3b5bb5",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "zyly_watrobowe",
+  "name": "Żyły wątrobowe",
+  "syn": [
+   "żyła wątrobowa",
+   "żyła wątrobowa prawa, pośrodkowa i lewa"
+  ],
+  "parents": [],
+  "region": "watroba",
+  "group": "Naczynia",
+  "color": "#5f7fd8",
   "approx": false,
   "hidden": false,
   "muscle": false,

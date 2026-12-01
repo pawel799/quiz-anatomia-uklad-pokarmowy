@@ -1,5 +1,6 @@
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#10141a;color:#e8ecf1}
+html,body{margin:0;height:100%;}
+body{display:flex;flex-direction:column;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#10141a;color:#e8ecf1}
 button,select,input{font:inherit}
 button{background:#232b36;color:#e8ecf1;border:1px solid #3a4656;border-radius:8px;padding:6px 10px;cursor:pointer}
 button:hover:not(:disabled){background:#2d3846}
@@ -13,7 +14,8 @@ button.primary:hover{background:#3b7ce6}
 #modes button.active{background:#2f6fd6;border-color:#2f6fd6}
 .credits-link{margin-left:auto;color:#8fb6ff;font-size:13px}
 .iconbtn{display:none;font-size:20px;padding:2px 10px}
-#layout{display:flex;height:calc(100% - 52px)}
+#layout{display:flex;flex:1;min-height:0;position:relative}
+#top{flex:none}
 #side{width:330px;min-width:330px;overflow:auto;background:#141a21;border-right:1px solid #2a3340;padding:8px 12px 40px}
 #side h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#9fb0c4;margin:14px 0 8px}
 #side label{display:block;font-size:14px;margin:5px 0}
@@ -63,7 +65,7 @@ button.primary:hover{background:#3b7ce6}
   #modes{margin-left:0;overflow-x:auto}
   #modes button{font-size:13px;padding:5px 8px;white-space:nowrap}
   .credits-link{display:none}
-  #side{position:absolute;z-index:10;top:52px;bottom:0;left:0;transform:translateX(-100%);transition:transform .2s;width:86%;min-width:0}
+  #side{position:absolute;z-index:10;top:0;bottom:0;left:0;transform:translateX(-100%);transition:transform .2s;width:86%;min-width:0}
   #side.open{transform:none}
   #info{right:8px;left:8px;max-width:none;top:8px}
   #quiz{bottom:6px}
@@ -85,3 +87,18 @@ button.small{font-size:12px;padding:2px 7px}
 .toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#000c;padding:6px 12px;border-radius:8px;font-size:14px;pointer-events:none;z-index:5}
 #info .row button{font-size:13px}
 @media (max-width:860px){ .seg button{font-size:12px;padding:5px 7px;white-space:nowrap} #top{gap:6px;overflow-x:auto} }
+
+#tabbar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 12px;background:#121820;border-bottom:1px solid #2a3340}
+#tabbar .seg{margin-left:0;flex-wrap:wrap}
+#tabs button.active{background:#3a8f5a;border-color:#3a8f5a}
+#subtabs button{font-size:13px}
+#subtabs button.active{background:#8a5cd6;border-color:#8a5cd6}
+#viewBox .seg{margin:0 0 6px;flex-wrap:wrap}
+#viewBox .seg button{font-size:12.5px}
+#viewBox .seg button.active{background:#2f6fd6;border-color:#2f6fd6}
+#viewBox .presets button{font-size:12.5px}
+@media (max-width:860px){
+  #tabbar{flex-wrap:nowrap;overflow-x:auto;padding:4px 6px}
+  #tabbar .seg{flex-wrap:nowrap}
+  #tabs button,#subtabs button{font-size:12px;padding:5px 7px;white-space:nowrap}
+}

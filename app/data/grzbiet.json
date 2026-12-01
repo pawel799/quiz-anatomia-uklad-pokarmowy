@@ -1,0 +1,223 @@
+[
+ {
+  "id": "trzon",
+  "name": "Trzon języka",
+  "syn": [
+   "trzon",
+   "grzbiet trzonu języka",
+   "część przedbruzdowa języka"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Język",
+  "color": "#e08a80",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "migdalek_jezykowy",
+  "name": "Migdałek językowy",
+  "syn": [
+   "migdał językowy",
+   "migdałki językowe"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Nasada języka",
+  "color": "#b85c8a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "bruzda_graniczna",
+  "name": "Bruzda graniczna",
+  "syn": [
+   "bruzda graniczna języka",
+   "bruzda końcowa"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Grzbiet języka",
+  "color": "#5b2333",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "otwor_slepy",
+  "name": "Otwór ślepy",
+  "syn": [
+   "otwór ślepy języka"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Grzbiet języka",
+  "color": "#2d1320",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "bruzda_posrodkowa",
+  "name": "Bruzda pośrodkowa",
+  "syn": [
+   "bruzda pośrodkowa języka",
+   "bruzda środkowa języka"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Grzbiet języka",
+  "color": "#6b2a3a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "br_okolone",
+  "name": "Brodawki okolone języka",
+  "syn": [
+   "brodawki okolone",
+   "brodawka okolona"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Brodawki",
+  "color": "#f39c12",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "br_lisciaste",
+  "name": "Brodawki liściaste języka",
+  "syn": [
+   "brodawki liściaste",
+   "brodawka liściasta"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Brodawki",
+  "color": "#c0392b",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "br_grzybowate",
+  "name": "Brodawki grzybowate",
+  "syn": [
+   "brodawki grzybowate języka",
+   "brodawka grzybowata"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Brodawki",
+  "color": "#e0245e",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "br_nitkowate",
+  "name": "Brodawki nitkowate",
+  "syn": [
+   "brodawki nitkowate języka",
+   "brodawka nitkowata"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Brodawki",
+  "color": "#f6e7e1",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "migdalek_podniebienny",
+  "name": "Migdałek podniebienny",
+  "syn": [
+   "migdałki podniebienne",
+   "migdał podniebienny"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Nasada języka",
+  "color": "#e74c3c",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "naglosnia",
+  "name": "Nagłośnia",
+  "syn": [
+   "chrząstka nagłośniowa"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Nasada języka",
+  "color": "#f5d6a0",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ }
+]

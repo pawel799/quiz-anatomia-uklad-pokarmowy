@@ -1,0 +1,559 @@
+[
+ {
+  "id": "warga_gorna",
+  "name": "Warga górna",
+  "syn": [
+   "warga gorna"
+  ],
+  "parents": [],
+  "region": "jama",
+  "group": "Jama ustna",
+  "color": "#d86a72",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "warga_dolna",
+  "name": "Warga dolna",
+  "syn": [
+   "warga dolna"
+  ],
+  "parents": [],
+  "region": "jama",
+  "group": "Jama ustna",
+  "color": "#d86a72",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "podniebienie_twarde",
+  "name": "Podniebienie twarde",
+  "syn": [
+   "podniebienie kostne"
+  ],
+  "parents": [
+   "Podniebienie"
+  ],
+  "region": "jama",
+  "group": "Jama ustna",
+  "color": "#e9a6ae",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "podniebienie_miekkie",
+  "name": "Podniebienie miękkie",
+  "syn": [
+   "zasłona podniebienna",
+   "podniebienie miekkie"
+  ],
+  "parents": [
+   "Podniebienie"
+  ],
+  "region": "jama",
+  "group": "Jama ustna",
+  "color": "#d47f8f",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "jezyczek",
+  "name": "Języczek podniebienny",
+  "syn": [
+   "języczek"
+  ],
+  "parents": [],
+  "region": "jama",
+  "group": "Jama ustna",
+  "color": "#d47f8f",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "luk_podniebienno_jezykowy",
+  "name": "Łuk podniebienno-językowy",
+  "syn": [
+   "łuk przedni podniebienia",
+   "fałd podniebienno-językowy"
+  ],
+  "parents": [],
+  "region": "jama",
+  "group": "Jama ustna",
+  "color": "#e0909a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "luk_podniebienno_gardlowy",
+  "name": "Łuk podniebienno-gardłowy",
+  "syn": [
+   "łuk tylny podniebienia",
+   "fałd podniebienno-gardłowy"
+  ],
+  "parents": [],
+  "region": "jama",
+  "group": "Gardło",
+  "color": "#e0909a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "migdalek_podniebienny",
+  "name": "Migdałek podniebienny",
+  "syn": [
+   "migdał podniebienny",
+   "migdałki podniebienne"
+  ],
+  "parents": [
+   "Migdałek"
+  ],
+  "region": "jama",
+  "group": "Jama ustna",
+  "color": "#c8707a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy",
+  "alt": null,
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "dno_jamy_ustnej",
+  "name": "Dno jamy ustnej",
+  "syn": [
+   "przepona jamy ustnej",
+   "mięsień żuchwowo-gnykowy",
+   "żuchwowo-gnykowy"
+  ],
+  "parents": [],
+  "region": "jama",
+  "group": "Jama ustna",
+  "color": "#b04a4a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "wedzidelko_jezyka",
+  "name": "Wędzidełko języka",
+  "syn": [
+   "wędzidełko"
+  ],
+  "parents": [],
+  "region": "jama",
+  "group": "Jama ustna",
+  "color": "#f19a9a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "mieso_podjezykowe",
+  "name": "Mięsko podjęzykowe",
+  "syn": [
+   "mięso podjęzykowe",
+   "brodawka podjęzykowa",
+   "ujście przewodu ślinianki podżuchwowej",
+   "mięsko podjęzykowe z ujściem przewodu ślinianki podżuchwowej"
+  ],
+  "parents": [],
+  "region": "slinianki",
+  "group": "Ślinianki",
+  "color": "#f08a8a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ]
+ },
+ {
+  "id": "fald_podjezykowy",
+  "name": "Fałd podjęzykowy",
+  "syn": [
+   "fałd podjęzykowy języka"
+  ],
+  "parents": [],
+  "region": "slinianki",
+  "group": "Ślinianki",
+  "color": "#f4a7a7",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ]
+ },
+ {
+  "id": "sl_przyuszna",
+  "name": "Ślinianka przyuszna",
+  "syn": [
+   "gruczoł przyuszny"
+  ],
+  "parents": [],
+  "region": "slinianki",
+  "group": "Ślinianki",
+  "color": "#e8d49a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy",
+  "alt": null,
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "przew_przyuszny",
+  "name": "Przewód przyuszny",
+  "syn": [
+   "przewód przyuszniczy",
+   "przewód ślinianki przyusznej",
+   "przewód Stenona"
+  ],
+  "parents": [],
+  "region": "slinianki",
+  "group": "Ślinianki",
+  "color": "#5aa64a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy",
+  "alt": null,
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "sl_podzuchwowa",
+  "name": "Ślinianka podżuchwowa",
+  "syn": [
+   "gruczoł podżuchwowy"
+  ],
+  "parents": [],
+  "region": "slinianki",
+  "group": "Ślinianki",
+  "color": "#e8d49a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "przew_podzuchwowy",
+  "name": "Przewód podżuchwowy",
+  "syn": [
+   "przewód ślinianki podżuchwowej",
+   "przewód Whartona"
+  ],
+  "parents": [],
+  "region": "slinianki",
+  "group": "Ślinianki",
+  "color": "#5aa64a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy",
+  "alt": null,
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "gruczol_podjezykowy",
+  "name": "Gruczoł podjęzykowy",
+  "syn": [
+   "ślinianka podjęzykowa"
+  ],
+  "parents": [],
+  "region": "slinianki",
+  "group": "Ślinianki",
+  "color": "#e8d49a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "L",
+   "R"
+  ]
+ },
+ {
+  "id": "jezyk_wierzcholek",
+  "name": "Koniuszek języka",
+  "syn": [
+   "wierzchołek języka",
+   "szczyt języka"
+  ],
+  "parents": [
+   "Język"
+  ],
+  "region": "jezyk",
+  "group": "Język",
+  "color": "#d76878",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "jezyk_trzon",
+  "name": "Trzon języka",
+  "syn": [],
+  "parents": [
+   "Język"
+  ],
+  "region": "jezyk",
+  "group": "Język",
+  "color": "#cf6070",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "jezyk_korzen",
+  "name": "Nasada języka",
+  "syn": [
+   "korzeń języka",
+   "nasada"
+  ],
+  "parents": [
+   "Język"
+  ],
+  "region": "jezyk",
+  "group": "Język",
+  "color": "#bf5566",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "brodawki_okolone",
+  "name": "Brodawki okolone",
+  "syn": [
+   "okolica brodawek okolonych",
+   "brodawki okolone języka"
+  ],
+  "parents": [
+   "Język"
+  ],
+  "region": "jezyk",
+  "group": "Język",
+  "color": "#e88a6a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "migdalek_jezykowy",
+  "name": "Migdałek językowy",
+  "syn": [
+   "migdał językowy"
+  ],
+  "parents": [
+   "Migdałek"
+  ],
+  "region": "jezyk",
+  "group": "Język",
+  "color": "#c8707a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "m_brodkowo_jezykowy",
+  "name": "Mięsień bródkowo-językowy",
+  "syn": [
+   "bródkowo-językowy",
+   "mięsień bródkowo językowy"
+  ],
+  "parents": [],
+  "region": "jezyk",
+  "group": "Mięśnie języka",
+  "color": "#b04a4a",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "opt": "musc"
+ },
+ {
+  "id": "m_gnykowo_jezykowy",
+  "name": "Mięsień gnykowo-językowy",
+  "syn": [
+   "gnykowo-językowy",
+   "mięsień gnykowo językowy"
+  ],
+  "parents": [],
+  "region": "jezyk",
+  "group": "Mięśnie języka",
+  "color": "#b04a4a",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "opt": "musc"
+ },
+ {
+  "id": "m_rylcowo_jezykowy",
+  "name": "Mięsień rylcowo-językowy",
+  "syn": [
+   "rylcowo-językowy"
+  ],
+  "parents": [],
+  "region": "jezyk",
+  "group": "Mięśnie języka",
+  "color": "#b04a4a",
+  "approx": true,
+  "hidden": false,
+  "muscle": true,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "opt": "musc"
+ },
+ {
+  "id": "m_podniebienno_jezykowy",
+  "name": "Mięsień podniebienno-językowy",
+  "syn": [
+   "podniebienno-językowy"
+  ],
+  "parents": [],
+  "region": "jezyk",
+  "group": "Mięśnie języka",
+  "color": "#b04a4a",
+  "approx": true,
+  "hidden": false,
+  "muscle": true,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "opt": "musc"
+ },
+ {
+  "id": "m_brodkowo_gnykowy",
+  "name": "Mięsień bródkowo-gnykowy",
+  "syn": [
+   "bródkowo-gnykowy"
+  ],
+  "parents": [],
+  "region": "jezyk",
+  "group": "Dno jamy ustnej",
+  "color": "#b04a4a",
+  "approx": false,
+  "hidden": false,
+  "muscle": true,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "opt": "musc"
+ }
+]

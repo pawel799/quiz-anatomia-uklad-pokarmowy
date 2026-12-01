@@ -5,16 +5,54 @@ import { MeshoptDecoder } from './vendor/jsm/libs/meshopt_decoder.module.js';
 import { normalize, checkAnswer, buildIndex } from './answer.js';
 
 const $ = (s) => document.querySelector(s);
+const FRONT = [0, 0.12, 1], BACK = [0, 0.12, -1];
 const SYSTEMS = {
   pokarmowy: {
     title: 'Układ pokarmowy', json: 'data/pokarmowy.json', glb: 'models/pokarmowy.glb', layers: false,
     regions: [['all', 'Cały układ'], ['usta', 'Jama ustna'], ['gardlo', 'Gardło i przełyk'], ['brzuch', 'Żołądek i jelita'], ['watroba', 'Wątroba, trzustka, drogi żółciowe']],
+    presets: [['Przód', FRONT], ['Tył', BACK]],
+  },
+  watroba: {
+    title: 'Wątroba', json: 'data/watroba.json', glb: 'models/watroba.glb', initDir: [0, 0.2, 1],
+    regions: [['all', 'Wszystko'], ['platy', 'Płaty / segmenty'], ['wiezadla', 'Więzadła'], ['naczynia', 'Naczynia'], ['drogi', 'Drogi żółciowe']],
+    views: [['lobe', 'Płaty'], ['seg', 'Segmenty I–VIII (Couinaud)']],
+    presets: [['Powierzchnia przeponowa (przód)', [0, 0.25, 1]], ['Powierzchnia trzewna (od dołu)', [0, -1, -0.35]], ['Tył', [0, 0.1, -1]], ['Z prawej', [-1, 0.1, 0.2]]],
+  },
+  trzustka: {
+    title: 'Trzustka', json: 'data/trzustka.json', glb: 'models/trzustka.glb',
+    regions: [['all', 'Wszystko'], ['trzustka', 'Części trzustki'], ['przewody', 'Przewody i brodawki'], ['dwunastnica', 'Dwunastnica i śledziona']],
+    presets: [['Przód', FRONT], ['Tył', BACK], ['Od dołu', [0, -1, 0.3]]],
+  },
+  jama: {
+    title: 'Jama ustna i język', json: 'data/jama.json', glb: 'models/jama.glb', ctx: 'models/jama_ctx.glb', initDir: [0.35, 0.1, 1],
+    regions: [['all', 'Wszystko'], ['jama', 'Jama ustna'], ['slinianki', 'Ślinianki i dno'], ['jezyk', 'Język']],
+    opts: [['musc', 'mięśnie języka i mięsień bródkowo-gnykowy', false]],
+    presets: [['Przód', FRONT], ['Z lewej', [1, 0.1, 0.25]], ['Od dołu', [0, -1, 0.35]], ['Od góry', [0, 1, 0.3]]],
+  },
+  sciana: {
+    title: 'Ściana przewodu pokarmowego (model K23)', json: 'data/sciana.json', glb: 'models/sciana.glb', ctx: 'models/sciana_ctx.glb', regionBySide: true, initDir: [0.25, 0.2, 1],
+    regions: [['all', 'Cały model'], ['A', 'A – Przełyk'], ['B', 'B – Dno żołądka'], ['C', 'C – Jelito czcze'], ['D', 'D – Okrężnica']],
+    presets: [['Przód (warstwy)', [0.25, 0.2, 1]], ['Tył (komórki)', [0, 0.1, -1]]],
+  },
+  pierscien: {
+    title: 'Pierścień limfatyczny gardła', json: 'data/pierscien.json', glb: 'models/pierscien.glb', ctx: 'models/pierscien_ctx.glb', initDir: [0, 0.05, 1],
+    regions: [['all', 'Wszystko']], presets: [['Przód', [0, 0.05, 1]], ['Z boku', [1, 0.1, 0.35]], ['Z góry', [0, 1, 0.4]]],
+  },
+  grzbiet: {
+    title: 'Grzbiet języka i brodawki', json: 'data/grzbiet.json', glb: 'models/grzbiet.glb', ctx: 'models/grzbiet_ctx.glb', initDir: [0, 1, 0.75],
+    regions: [['all', 'Wszystko']], presets: [['Z góry', [0, 1, 0.75]], ['Z przodu', [0, 0.35, 1]], ['Z boku', [1, 0.4, 0]], ['Od tyłu', [0, 0.6, -1]]],
   },
   miesniowy: {
     title: 'Układ mięśniowy', json: 'data/miesniowy.json', glb: 'models/miesniowy.glb', skeleton: 'models/szkielet.glb', layers: true,
     regions: [['all', 'Całe ciało'], ['glowa', 'Głowa'], ['szyja', 'Szyja'], ['tulow', 'Klatka piersiowa i brzuch'], ['grzbiet', 'Grzbiet'], ['kg', 'Kończyna górna'], ['kd', 'Kończyna dolna']],
+    presets: [['Przód', FRONT], ['Tył', BACK]],
   },
 };
+const TABS = [['pokarmowy', 'Układ pokarmowy', ['pokarmowy']], ['watroba', 'Wątroba', ['watroba']], ['trzustka', 'Trzustka', ['trzustka']],
+  ['jama', 'Jama ustna i język', ['jama']], ['karta', 'Karta pracy: ściana, pierścień, język', ['sciana', 'pierscien', 'grzbiet']], ['miesniowy', 'Układ mięśniowy', ['miesniowy']]];
+const SUBNAMES = { sciana: 'Ściana przewodu (4 odcinki)', pierscien: 'Pierścień limfatyczny gardła', grzbiet: 'Grzbiet języka i brodawki' };
+const viewState = {}, optState = {};
+for (const [k, c] of Object.entries(SYSTEMS)) { if (c.views) viewState[k] = c.views[0][0]; optState[k] = {}; for (const o of c.opts || []) optState[k][o[0]] = o[2]; }
 const LAYER_NAMES = { 1: 'warstwa powierzchowna', 2: 'warstwa środkowa', 3: 'warstwa głęboka' };
 
 // ---------- three.js ----------
@@ -78,6 +116,19 @@ async function loadSystem(name) {
   const L = { S: meta.filter(m => bid[m.id]), byId: bid, root, nameIndex: null, skel: null };
   L.nameIndex = buildIndex(L.S);
   scene.add(root);
+  L.ctx = [];
+  if (cfg.ctx) {
+    try {
+      const cx = await gltfLoad(embedded(name + '_ctx') || cfg.ctx);
+      cx.scene.traverse(o => { if (o.isMesh) {
+        const glass = /glass/.test(o.name) || /glass/.test(o.parent && o.parent.name || '');
+        const vc = !!o.geometry.attributes.color;
+        o.material = new THREE.MeshStandardMaterial({ color: vc ? 0xffffff : 0xd8c8c0, vertexColors: vc, roughness: 0.7, side: THREE.DoubleSide,
+          transparent: glass, opacity: glass ? 0.28 : 1, depthWrite: !glass });
+        o.renderOrder = glass ? 3 : 0; o.geometry.computeVertexNormals(); } });
+      cx.scene.updateMatrixWorld(true); L.ctx.push(cx.scene); scene.add(cx.scene);
+    } catch (e) { console.warn('kontekst', e); }
+  }
   if (cfg.skeleton) {
     try {
       const sk = await gltfLoad(embedded('szkielet') || cfg.skeleton);
@@ -85,7 +136,7 @@ async function loadSystem(name) {
       L.skel = sk.scene; scene.add(sk.scene);
     } catch (e) { console.warn('szkielet', e); }
   }
-  L.box = new THREE.Box3().setFromObject(root);
+  L.box = new THREE.Box3().setFromObject(root); for (const c of L.ctx) L.box.expandByObject(c);
   loaded[name] = L;
   $('#loading').classList.add('hidden');
   return L;
@@ -95,9 +146,19 @@ async function setSystem(name) {
   if (name === sys) return;
   const L = await loadSystem(name);
   sys = name; S = L.S; byId = L.byId; nameIndex = L.nameIndex;
-  for (const [k, v] of Object.entries(loaded)) { v.root.visible = k === name; if (v.skel) v.skel.visible = k === name && $('#optSkel').checked; }
-  document.querySelectorAll('#systems button').forEach(b => b.classList.toggle('active', b.dataset.sys === name));
+  for (const [k, v] of Object.entries(loaded)) { v.root.visible = k === name; if (v.skel) v.skel.visible = k === name && $('#optSkel').checked; for (const c of v.ctx || []) c.visible = k === name; }
   const cfg = SYSTEMS[name];
+  const tab = TABS.find(t => t[2].includes(name));
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab[0]));
+  $('#subtabs').classList.toggle('hidden', tab[2].length < 2);
+  $('#subtabs').innerHTML = tab[2].length < 2 ? '' : tab[2].map(k => `<button data-sys="${k}" class="${k === name ? 'active' : ''}">${SUBNAMES[k]}</button>`).join('');
+  $('#subtabs').querySelectorAll('button').forEach(b => b.onclick = () => setSystem(b.dataset.sys).catch(err));
+  $('#viewBox').innerHTML = (cfg.views ? `<div class="seg small">${cfg.views.map(([k, t]) => `<button data-view="${k}" class="${viewState[name] === k ? 'active' : ''}">${t}</button>`).join('')}</div>` : '') +
+    (cfg.opts || []).map(([k, t]) => `<label><input type="checkbox" data-opt="${k}" ${optState[name][k] ? 'checked' : ''}> ${t}</label>`).join('') +
+    `<div class="row presets">${(cfg.presets || []).map((p, i) => `<button data-preset="${i}">${p[0]}</button>`).join('')}</div>`;
+  $('#viewBox').querySelectorAll('[data-view]').forEach(b => b.onclick = () => setView(b.dataset.view));
+  $('#viewBox').querySelectorAll('[data-opt]').forEach(c => c.onchange = () => setOpt(c.dataset.opt, c.checked));
+  $('#viewBox').querySelectorAll('[data-preset]').forEach(b => b.onclick = () => preset(+b.dataset.preset));
   $('#regions').innerHTML = cfg.regions.map(([k, t]) => `<button data-region="${k}"${k === 'all' ? ' class="active"' : ''}>${t}</button>`).join('');
   document.querySelectorAll('#regions button').forEach(b => b.onclick = () => { setRegion(b.dataset.region); if (mode !== 'learn') startQuiz(); });
   region = 'all'; layerMin = 1; $('#layer').value = '1';
@@ -106,18 +167,22 @@ async function setSystem(name) {
   $('#clipZ').value = 0; $('#clipX').value = 0; updateClip();
   undoStack.length = 0; selected = null; $('#info').classList.add('hidden');
   document.title = `${cfg.title} 3D – quiz anatomiczny`;
-  buildTree(); applyVisuals(); resize(); frame(visibleIds(), false);
+  buildTree(); applyVisuals(); resize();
+  { const c = L.box.getCenter(new THREE.Vector3()); controls.target.copy(c); camera.position.copy(c).add(new THREE.Vector3(...(cfg.initDir || [0, 0, 1])).normalize()); }
+  frame(visibleIds(), false);
   if (location.hash.slice(1) !== name) history.replaceState(null, '', '#' + name);
   if (mode !== 'learn') startQuiz(); else { quiz = null; $('#quiz').classList.add('hidden'); $('#summary').classList.add('hidden'); }
 }
 
 // ---------- visibility ----------
-function inRegion(meta) { return region === 'all' || meta.region === region; }
+function inRegion(meta) { return region === 'all' || (SYSTEMS[sys].regionBySide ? meta.sides.some(s => s[0] === region) : meta.region === region); }
+function viewOk(meta) { return !meta.view || !SYSTEMS[sys].views || meta.view === viewState[sys]; }
+function optOk(meta) { return !meta.opt || !!optState[sys][meta.opt]; }
 function layerOk(meta) { return !SYSTEMS[sys].layers || !meta.layer || meta.layer >= layerMin; }
-function shown(meta) { return inRegion(meta) && layerOk(meta); }
+function shown(meta) { return inRegion(meta) && layerOk(meta) && viewOk(meta) && optOk(meta); }
 function entryOn(id) { return byId[id].meshes.some(m => m.userData.on); }
 function visibleIds() { return S.filter(m => entryOn(m.id) && shown(m)).map(m => m.id); }
-function meshShown(mesh) { const o = byId[mesh.userData.id]; return mesh.userData.on && shown(o.meta); }
+function meshShown(mesh) { const o = byId[mesh.userData.id]; return mesh.userData.on && shown(o.meta) && (!SYSTEMS[sys].regionBySide || region === 'all' || mesh.userData.side[0] === region); }
 function applyVisuals() {
   const fade = parseFloat(fadeEl.value);
   const focusIds = new Set();
@@ -175,14 +240,25 @@ function hideMesh(mesh) {
   if (selected === o.meta.id && !entryOn(o.meta.id)) select(null); else applyVisuals();
   toast('Ukryto: ' + o.meta.name + sideLabel(mesh) + ' (Ctrl+Z – cofnij)');
 }
-function sideLabel(mesh) { return mesh.userData.side === 'L' ? ' (lewy)' : mesh.userData.side === 'R' ? ' (prawy)' : ''; }
+function sideLabel(mesh) { const sn = byId[mesh.userData.id].meta.sideNames; if (sn && sn[mesh.userData.side]) return ` (${sn[mesh.userData.side]})`; return mesh.userData.side === 'L' ? ' (lewy)' : mesh.userData.side === 'R' ? ' (prawy)' : ''; }
+function setView(v) {
+  viewState[sys] = v; document.querySelectorAll('#viewBox [data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  if (selected && !shown(byId[selected].meta)) select(null);
+  applyVisuals(); if (mode !== 'learn') startQuiz();
+}
+function setOpt(k, val) { optState[sys][k] = val; const c = document.querySelector(`#viewBox [data-opt="${k}"]`); if (c) c.checked = val; if (selected && !shown(byId[selected].meta)) select(null); applyVisuals(); if (mode !== 'learn') startQuiz(); }
+function preset(i) {
+  const p = SYSTEMS[sys].presets[i]; if (!p) return;
+  const d = new THREE.Vector3(...p[1]).normalize(), dist = camera.position.distanceTo(controls.target);
+  camera.position.copy(controls.target).addScaledVector(d, dist); controls.update(); frame(visibleIds(), false);
+}
 function showOnly(id) {
   const keep = new Set(byId[id].meshes);
   const changes = [];
   for (const mesh of allMeshes()) { const v = keep.has(mesh); if (mesh.userData.on !== v) { changes.push([mesh, mesh.userData.on]); mesh.userData.on = v; } }
   if (changes.length) undoStack.push({ changes, label: 'pokaż tylko – ' + byId[id].meta.name });
   $('#undoBtn').disabled = !undoStack.length;
-  if (!shown(byId[id].meta)) { region = 'all'; markRegion(); if (!layerOk(byId[id].meta)) { layerMin = 1; $('#layer').value = '1'; } }
+  if (!shown(byId[id].meta)) { const mm = byId[id].meta; if (!inRegion(mm)) { region = 'all'; markRegion(); } if (!layerOk(mm)) { layerMin = 1; $('#layer').value = '1'; } if (!viewOk(mm)) viewState[sys] = mm.view; if (!optOk(mm)) optState[sys][mm.opt] = true; }
   applyVisuals(); focusOn(id);
 }
 function showAllDefault() {
@@ -328,6 +404,8 @@ function showInfo(id) {
     <div class="meta">${extra.filter(Boolean).join(' · ')}${m.approx ? ' <span class="badge" title="Granice wyznaczone lub zamodelowane geometrycznie – przybliżone">granice przybliżone</span>' : ''}</div>
     ${syn.length ? `<div style="margin-top:6px;font-size:13px">Też: ${syn.join(', ')}</div>` : ''}
     ${(m.parents || []).length ? `<div style="font-size:13px;color:#9fb0c4">Część: ${m.parents.join(', ')}</div>` : ''}
+    ${m.sideNames ? `<div style="font-size:13px;color:#9fb0c4">Na modelu: ${[...new Set(m.sides.map(s => m.sideNames[s] || s))].join(', ')}</div>` : ''}
+    ${m.info ? `<div style="font-size:13px;color:#9fb0c4">${m.info}</div>` : ''}
     <div class="row" style="margin-top:8px">
       <button id="iHide" title="H">Ukryj (H)</button><button id="iOnly">Pokaż tylko to</button><button id="iUndo" ${undoStack.length ? '' : 'disabled'} title="Ctrl+Z">↶ Cofnij</button><button id="iAll">Pokaż wszystko</button>
     </div>
@@ -368,6 +446,8 @@ function buildTree() {
         if (!entryOn(m.id)) setOn(byId[m.id].meshes, true, 'pokazanie – ' + m.name);
         if (!inRegion(m)) { region = 'all'; markRegion(); }
         if (!layerOk(m)) { layerMin = 1; $('#layer').value = '1'; }
+        if (!viewOk(m)) setView(m.view);
+        if (!optOk(m)) setOpt(m.opt, true);
         select(m.id); focusOn(m.id); closeSide();
       });
       ul.appendChild(li);
@@ -408,7 +488,9 @@ function setRegion(r) {
   if (selected && !shown(byId[selected].meta)) select(null);
   applyVisuals(); frame(visibleIds());
 }
-document.querySelectorAll('#systems button').forEach(b => b.onclick = () => { closeSide(); setSystem(b.dataset.sys).catch(err); });
+$('#tabs').innerHTML = TABS.map(([k, t]) => `<button data-tab="${k}">${t}</button>`).join('');
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { closeSide(); const t = TABS.find(t => t[0] === b.dataset.tab); setSystem(t[2].includes(sys) ? sys : t[2][0]).catch(err); });
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (SYSTEMS[h] && h !== sys) setSystem(h).catch(err); });
 function setMode(m) {
   mode = m;
   document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
@@ -563,7 +645,7 @@ setSystem(startSys).then(() => {
     get nameIndex() { return nameIndex; }, checkAnswer, submitAnswer, clickStructure, hideEntry, hideMesh, showOnly, showAllDefault, undo, focusOn, frame,
     entryOn, visibleIds, setLayer: v => { $('#layer').value = String(v); $('#layer').dispatchEvent(new Event('change')); },
     setClip: (z, x) => { $('#clipZ').value = z; $('#clipX').value = x; updateClip(); },
-    get undoDepth() { return undoStack.length; },
+    get undoDepth() { return undoStack.length; }, THREE, setView, setOpt, preset, SYSTEMS, TABS,
     screenOf: (id, side) => {   // punkt ekranu na siatce struktury (do testów)
       const o = byId[id]; const mesh = o.meshes.find(m => !side || m.userData.side === side) || o.meshes[0];
       const g = mesh.geometry, pos = g.attributes.position, idx = g.index, c = new THREE.Box3().setFromObject(mesh).getCenter(new THREE.Vector3());

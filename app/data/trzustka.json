@@ -1,0 +1,362 @@
+[
+ {
+  "id": "trzustka_glowa",
+  "name": "Głowa trzustki",
+  "syn": [],
+  "parents": [
+   "Trzustka"
+  ],
+  "region": "trzustka",
+  "group": "Trzustka",
+  "color": "#e8c070",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "trzustka_hak",
+  "name": "Wyrostek haczykowaty trzustki",
+  "syn": [
+   "wyrostek haczykowaty"
+  ],
+  "parents": [
+   "Trzustka"
+  ],
+  "region": "trzustka",
+  "group": "Trzustka",
+  "color": "#d8b060",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "trzustka_szyjka",
+  "name": "Szyjka trzustki",
+  "syn": [],
+  "parents": [
+   "Trzustka"
+  ],
+  "region": "trzustka",
+  "group": "Trzustka",
+  "color": "#f0d080",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "trzustka_trzon",
+  "name": "Trzon trzustki",
+  "syn": [],
+  "parents": [
+   "Trzustka"
+  ],
+  "region": "trzustka",
+  "group": "Trzustka",
+  "color": "#e8c070",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "trzustka_ogon",
+  "name": "Ogon trzustki",
+  "syn": [],
+  "parents": [
+   "Trzustka"
+  ],
+  "region": "trzustka",
+  "group": "Trzustka",
+  "color": "#d8b060",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "przew_trzustkowy",
+  "name": "Przewód trzustkowy",
+  "syn": [
+   "przewód trzustkowy główny",
+   "przewód Wirsunga",
+   "przewód trzustkowy (Wirsunga)"
+  ],
+  "parents": [],
+  "region": "przewody",
+  "group": "Trzustka",
+  "color": "#c9a040",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "przew_trzustkowy_dod",
+  "name": "Przewód trzustkowy dodatkowy",
+  "syn": [
+   "przewód Santoriniego",
+   "dodatkowy przewód trzustkowy"
+  ],
+  "parents": [],
+  "region": "przewody",
+  "group": "Trzustka",
+  "color": "#c9a040",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "przew_zolciowy_wspolny",
+  "name": "Przewód żółciowy wspólny",
+  "syn": [
+   "przewód żółciowy",
+   "przewód żółciowy wspólny"
+  ],
+  "parents": [],
+  "region": "przewody",
+  "group": "Drogi żółciowe",
+  "color": "#5aa64a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "banka_watrobowo_trzustkowa",
+  "name": "Bańka wątrobowo-trzustkowa",
+  "syn": [
+   "bańka Vatera",
+   "bańka wątrobowo trzustkowa"
+  ],
+  "parents": [],
+  "region": "przewody",
+  "group": "Drogi żółciowe",
+  "color": "#3f9a3a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "brodawka_wieksza",
+  "name": "Brodawka większa dwunastnicy",
+  "syn": [
+   "brodawka Vatera",
+   "brodawka większa"
+  ],
+  "parents": [],
+  "region": "przewody",
+  "group": "Dwunastnica",
+  "color": "#a04848",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "brodawka_mniejsza",
+  "name": "Brodawka mniejsza dwunastnicy",
+  "syn": [
+   "brodawka mniejsza"
+  ],
+  "parents": [],
+  "region": "przewody",
+  "group": "Dwunastnica",
+  "color": "#a04848",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "opuszka_dwunastnicy",
+  "name": "Opuszka dwunastnicy",
+  "syn": [
+   "bańka dwunastnicy"
+  ],
+  "parents": [
+   "Dwunastnica"
+  ],
+  "region": "dwunastnica",
+  "group": "Dwunastnica",
+  "color": "#e8b080",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "dwunastnica_gorna",
+  "name": "Część górna dwunastnicy",
+  "syn": [
+   "górna część dwunastnicy"
+  ],
+  "parents": [
+   "Dwunastnica"
+  ],
+  "region": "dwunastnica",
+  "group": "Dwunastnica",
+  "color": "#e0a070",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "dwunastnica_zstepujaca",
+  "name": "Część zstępująca dwunastnicy",
+  "syn": [
+   "zstępująca część dwunastnicy"
+  ],
+  "parents": [
+   "Dwunastnica"
+  ],
+  "region": "dwunastnica",
+  "group": "Dwunastnica",
+  "color": "#d89060",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "dwunastnica_pozioma",
+  "name": "Część pozioma dwunastnicy",
+  "syn": [
+   "część dolna dwunastnicy",
+   "pozioma część dwunastnicy",
+   "dolna część dwunastnicy"
+  ],
+  "parents": [
+   "Dwunastnica"
+  ],
+  "region": "dwunastnica",
+  "group": "Dwunastnica",
+  "color": "#e0a070",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "dwunastnica_wstepujaca",
+  "name": "Część wstępująca dwunastnicy",
+  "syn": [
+   "wstępująca część dwunastnicy"
+  ],
+  "parents": [
+   "Dwunastnica"
+  ],
+  "region": "dwunastnica",
+  "group": "Dwunastnica",
+  "color": "#d89060",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "zgiecie_dwunastniczo_czcze",
+  "name": "Zgięcie dwunastniczo-czcze",
+  "syn": [
+   "zgięcie dwunastniczo czcze"
+  ],
+  "parents": [],
+  "region": "dwunastnica",
+  "group": "Dwunastnica",
+  "color": "#c07850",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "sledziona",
+  "name": "Śledziona",
+  "syn": [],
+  "parents": [],
+  "region": "dwunastnica",
+  "group": "Śledziona (narząd układu chłonnego)",
+  "color": "#8e3b5a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ }
+]

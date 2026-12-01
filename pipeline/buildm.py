@@ -1,7 +1,13 @@
 # Układ mięśniowy (Z-Anatomy, CC BY-SA 4.0) + szkielet jako tło
 import json, re, numpy as np, trimesh, fast_simplification, collections, os
 from lib import za, zs
-from muscles_spec import M
+from muscles_spec import M, KEEP
+M = [m for m in M if m[0] in KEEP]
+_mz = [m for m in M if m[0].startswith('m_miedzyzebrowe')]   # jedna pozycja: „Mięśnie międzyżebrowe” (jak na rycinie)
+M = [m for m in M if not m[0].startswith('m_miedzyzebrowe')]
+M.insert([i for i, m in enumerate(M) if m[0] == 'm_zebaty_przedni'][0] + 1,
+         ('m_miedzyzebrowe', 'Mięśnie międzyżebrowe', _mz[0][2], 2, sum([m[4] for m in _mz], []), ['mięśnie międzyżebrowe zewnętrzne', 'mięśnie międzyżebrowe wewnętrzne', 'międzyżebrowe'], []))
+assert len(M) == len(KEEP) - 1, (len(M), len(KEEP))
 def dec(m, n):
     if len(m.faces) <= n: return m
     v, f = fast_simplification.simplify(m.vertices.astype(np.float32), m.faces.astype(np.int32), target_reduction=1-n/len(m.faces))

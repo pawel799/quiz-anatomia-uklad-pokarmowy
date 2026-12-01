@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Anatomia 3D – quiz: układ pokarmowy i mięśniowy</title>
+<title>Anatomia 3D – quiz: układ pokarmowy, wątroba, trzustka, jama ustna, karta pracy, mięśnie</title>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🫀%3C/text%3E%3C/svg%3E">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
@@ -12,10 +12,6 @@
 <header id="top">
   <button id="menuBtn" class="iconbtn" aria-label="Menu">☰</button>
   <h1>Anatomia 3D</h1>
-  <nav id="systems" class="seg">
-    <button data-sys="pokarmowy" class="active">Układ pokarmowy</button>
-    <button data-sys="miesniowy">Układ mięśniowy</button>
-  </nav>
   <nav id="modes">
     <button data-mode="learn" class="active">Nauka</button>
     <button data-mode="type">Quiz: wpisz nazwę</button>
@@ -23,11 +19,16 @@
   </nav>
   <a href="credits.html" class="credits-link" target="_blank">Źródła i licencje</a>
 </header>
+<div id="tabbar"><nav id="tabs" class="seg"></nav><nav id="subtabs" class="seg hidden"></nav></div>
 <div id="layout">
   <aside id="side">
     <section>
       <h2>Obszar</h2>
       <div id="regions" class="chips"></div>
+    </section>
+    <section>
+      <h2>Widok</h2>
+      <div id="viewBox"></div>
     </section>
     <section>
       <h2>Odkrywanie warstw</h2>

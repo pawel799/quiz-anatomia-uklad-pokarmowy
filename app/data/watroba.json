@@ -1,0 +1,631 @@
+[
+ {
+  "id": "watroba_prawy",
+  "name": "Płat prawy wątroby",
+  "syn": [
+   "prawy płat wątroby"
+  ],
+  "parents": [
+   "Wątroba"
+  ],
+  "region": "platy",
+  "group": "Wątroba",
+  "color": "#8b3a2f",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "lobe"
+ },
+ {
+  "id": "watroba_lewy",
+  "name": "Płat lewy wątroby",
+  "syn": [
+   "lewy płat wątroby"
+  ],
+  "parents": [
+   "Wątroba"
+  ],
+  "region": "platy",
+  "group": "Wątroba",
+  "color": "#9a4436",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "lobe"
+ },
+ {
+  "id": "watroba_czworoboczny",
+  "name": "Płat czworoboczny wątroby",
+  "syn": [
+   "płat czworoboczny"
+  ],
+  "parents": [
+   "Wątroba"
+  ],
+  "region": "platy",
+  "group": "Wątroba",
+  "color": "#a85040",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "lobe"
+ },
+ {
+  "id": "watroba_ogoniasty",
+  "name": "Płat ogoniasty wątroby",
+  "syn": [
+   "płat ogoniasty"
+  ],
+  "parents": [
+   "Wątroba"
+  ],
+  "region": "platy",
+  "group": "Wątroba",
+  "color": "#7a3026",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "lobe"
+ },
+ {
+  "id": "segment_I",
+  "name": "Segment I wątroby",
+  "syn": [
+   "segment 1 wątroby",
+   "segment I",
+   "segment ogoniasty"
+  ],
+  "parents": [
+   "Wątroba"
+  ],
+  "region": "platy",
+  "group": "Segmenty wątroby",
+  "color": "#7a3026",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "segment_II",
+  "name": "Segment II wątroby",
+  "syn": [
+   "segment 2 wątroby",
+   "segment II",
+   "segment tylny boczny lewy",
+   "segment boczny tylny lewy"
+  ],
+  "parents": [
+   "Wątroba"
+  ],
+  "region": "platy",
+  "group": "Segmenty wątroby",
+  "color": "#9a4436",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "segment_III",
+  "name": "Segment III wątroby",
+  "syn": [
+   "segment 3 wątroby",
+   "segment III",
+   "segment przedni boczny lewy",
+   "segment boczny przedni lewy"
+  ],
+  "parents": [
+   "Wątroba"
+  ],
+  "region": "platy",
+  "group": "Segmenty wątroby",
+  "color": "#a85040",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "segment_IVa",
+  "name": "Segment IVa wątroby",
+  "syn": [
+   "segment IVa",
+   "segment 4a wątroby",
+   "segment przyśrodkowy lewy górny",
+   "segment przyśrodkowy lewy"
+  ],
+  "parents": [
+   "Segment IV wątroby",
+   "Wątroba"
+  ],
+  "region": "platy",
+  "group": "Segmenty wątroby",
+  "color": "#b85a48",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "segment_IVb",
+  "name": "Segment IVb wątroby",
+  "syn": [
+   "segment IVb",
+   "segment 4b wątroby",
+   "segment czworoboczny",
+   "segment przyśrodkowy lewy dolny"
+  ],
+  "parents": [
+   "Segment IV wątroby",
+   "Wątroba"
+  ],
+  "region": "platy",
+  "group": "Segmenty wątroby",
+  "color": "#c06a55",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "segment_V",
+  "name": "Segment V wątroby",
+  "syn": [
+   "segment 5 wątroby",
+   "segment V",
+   "segment przedni dolny prawy",
+   "segment przedni przyśrodkowy prawy",
+   "segment przyśrodkowy przedni prawy"
+  ],
+  "parents": [
+   "Wątroba"
+  ],
+  "region": "platy",
+  "group": "Segmenty wątroby",
+  "color": "#8b3a2f",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "segment_VI",
+  "name": "Segment VI wątroby",
+  "syn": [
+   "segment 6 wątroby",
+   "segment VI",
+   "segment tylny dolny prawy",
+   "segment przedni boczny prawy",
+   "segment boczny przedni prawy"
+  ],
+  "parents": [
+   "Wątroba"
+  ],
+  "region": "platy",
+  "group": "Segmenty wątroby",
+  "color": "#9b4a3a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "segment_VII",
+  "name": "Segment VII wątroby",
+  "syn": [
+   "segment 7 wątroby",
+   "segment VII",
+   "segment tylny górny prawy",
+   "segment tylny boczny prawy",
+   "segment boczny tylny prawy"
+  ],
+  "parents": [
+   "Wątroba"
+  ],
+  "region": "platy",
+  "group": "Segmenty wątroby",
+  "color": "#7f3428",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "segment_VIII",
+  "name": "Segment VIII wątroby",
+  "syn": [
+   "segment 8 wątroby",
+   "segment VIII",
+   "segment przedni górny prawy",
+   "segment tylny przyśrodkowy prawy",
+   "segment przyśrodkowy tylny prawy"
+  ],
+  "parents": [
+   "Wątroba"
+  ],
+  "region": "platy",
+  "group": "Segmenty wątroby",
+  "color": "#a04a3c",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "wiezadlo_sierpowate",
+  "name": "Więzadło sierpowate wątroby",
+  "syn": [
+   "więzadło sierpowate"
+  ],
+  "parents": [],
+  "region": "wiezadla",
+  "group": "Więzadła wątroby",
+  "color": "#f2e6c8",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "wiezadlo_oble",
+  "name": "Więzadło obłe wątroby",
+  "syn": [
+   "więzadło obłe"
+  ],
+  "parents": [],
+  "region": "wiezadla",
+  "group": "Więzadła wątroby",
+  "color": "#e8d8b0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "wiezadlo_wiencowe",
+  "name": "Więzadło wieńcowe wątroby",
+  "syn": [
+   "więzadło wieńcowe"
+  ],
+  "parents": [],
+  "region": "wiezadla",
+  "group": "Więzadła wątroby",
+  "color": "#e0c070",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "wiezadlo_trojkatne_r",
+  "name": "Więzadło trójkątne prawe wątroby",
+  "syn": [
+   "więzadło trójkątne prawe"
+  ],
+  "parents": [
+   "Więzadło trójkątne wątroby"
+  ],
+  "region": "wiezadla",
+  "group": "Więzadła wątroby",
+  "color": "#d8c27a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "wiezadlo_trojkatne_l",
+  "name": "Więzadło trójkątne lewe wątroby",
+  "syn": [
+   "więzadło trójkątne lewe"
+  ],
+  "parents": [
+   "Więzadło trójkątne wątroby"
+  ],
+  "region": "wiezadla",
+  "group": "Więzadła wątroby",
+  "color": "#d8c27a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "pochodna (BodyParts3D/Z-Anatomy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "zyla_wrotna",
+  "name": "Żyła wrotna",
+  "syn": [
+   "żyła wrotna wątroby"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#5a6ec8",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "zyla_glowna_dolna",
+  "name": "Żyła główna dolna",
+  "syn": [
+   "żyła czcza dolna"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#3b5bb5",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "zyly_watrobowe",
+  "name": "Żyły wątrobowe",
+  "syn": [
+   "żyła wątrobowa",
+   "żyła wątrobowa prawa, pośrodkowa i lewa"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#5f7fd8",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "t_watrobowa_wspolna",
+  "name": "Tętnica wątrobowa wspólna",
+  "syn": [],
+  "parents": [
+   "Tętnica wątrobowa"
+  ],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#e0503f",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "t_watrobowa_wlasciwa",
+  "name": "Tętnica wątrobowa właściwa",
+  "syn": [
+   "tętnica wątrobowa"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#d0342c",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "przew_watrobowy_prawy",
+  "name": "Przewód wątrobowy prawy",
+  "syn": [
+   "prawy przewód wątrobowy"
+  ],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi żółciowe",
+  "color": "#5aa64a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "przew_watrobowy_lewy",
+  "name": "Przewód wątrobowy lewy",
+  "syn": [
+   "lewy przewód wątrobowy"
+  ],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi żółciowe",
+  "color": "#5aa64a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "przew_watrobowy_wspolny",
+  "name": "Przewód wątrobowy wspólny",
+  "syn": [
+   "wspólny przewód wątrobowy"
+  ],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi żółciowe",
+  "color": "#5aa64a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "pecherzyk",
+  "name": "Pęcherzyk żółciowy",
+  "syn": [
+   "pęcherzyk",
+   "woreczek żółciowy"
+  ],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi żółciowe",
+  "color": "#3f7a30",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "przew_pecherzykowy",
+  "name": "Przewód pęcherzykowy",
+  "syn": [
+   "przewód pęcherzyka żółciowego"
+  ],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi żółciowe",
+  "color": "#5aa64a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "przew_zolciowy_wspolny",
+  "name": "Przewód żółciowy wspólny",
+  "syn": [
+   "przewód żółciowy",
+   "przewód żółciowy wspólny"
+  ],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi żółciowe",
+  "color": "#5aa64a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ }
+]

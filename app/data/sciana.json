@@ -1,0 +1,790 @@
+[
+ {
+  "id": "nablonek",
+  "name": "Błona śluzowa – nabłonek",
+  "syn": [
+   "błona śluzowa",
+   "nabłonek błony śluzowej",
+   "zewnętrzna tkanka śluzowa",
+   "śluzówka",
+   "nabłonek"
+  ],
+  "parents": [],
+  "region": "warstwy",
+  "group": "Warstwy ściany",
+  "color": "#f2a7b5",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "blaszka_wlasciwa",
+  "name": "Blaszka właściwa błony śluzowej",
+  "syn": [
+   "blaszka właściwa"
+  ],
+  "parents": [],
+  "region": "warstwy",
+  "group": "Warstwy ściany",
+  "color": "#f7dccb",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "blaszka_miesniowa",
+  "name": "Blaszka mięśniowa błony śluzowej",
+  "syn": [
+   "blaszka mięśniowa"
+  ],
+  "parents": [],
+  "region": "warstwy",
+  "group": "Warstwy ściany",
+  "color": "#b8323a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "podsluzowa",
+  "name": "Błona podśluzowa",
+  "syn": [
+   "tkanka podśluzowa",
+   "podśluzówka"
+  ],
+  "parents": [],
+  "region": "warstwy",
+  "group": "Warstwy ściany",
+  "color": "#f3e3a0",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "okrezna",
+  "name": "Warstwa okrężna błony mięśniowej",
+  "syn": [
+   "warstwa okrężna mięśniowa",
+   "okrężna warstwa mięśniowa",
+   "warstwa okrężna",
+   "mięśniówka okrężna"
+  ],
+  "parents": [],
+  "region": "warstwy",
+  "group": "Warstwy ściany",
+  "color": "#d0605a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "podluzna",
+  "name": "Warstwa podłużna błony mięśniowej",
+  "syn": [
+   "podłużna warstwa błony mięśniowej",
+   "warstwa podłużna mięśniowa",
+   "warstwa podłużna",
+   "mięśniówka podłużna"
+  ],
+  "parents": [],
+  "region": "warstwy",
+  "group": "Warstwy ściany",
+  "color": "#8e2a2e",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "zewnetrzna",
+  "name": "Błona zewnętrzna",
+  "syn": [
+   "przydanka",
+   "tkanka podsurowicza",
+   "błona zewnętrzna (przydanka)"
+  ],
+  "parents": [],
+  "region": "warstwy",
+  "group": "Warstwy ściany",
+  "color": "#e3cfa6",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "surowicza",
+  "name": "Błona surowicza",
+  "syn": [
+   "surowicówka",
+   "otrzewna trzewna"
+  ],
+  "parents": [],
+  "region": "warstwy",
+  "group": "Warstwy ściany",
+  "color": "#bcd9ee",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "B",
+   "C",
+   "D"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "gruczol_przelykowy",
+  "name": "Gruczoł przełykowy",
+  "syn": [
+   "gruczoły przełykowe",
+   "gruczoł przełyku",
+   "gruczoł przełykowy (powiększenie)"
+  ],
+  "parents": [],
+  "region": "struktury",
+  "group": "Przełyk",
+  "color": "#2e86de",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "A",
+   "At"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "nablonek_plaski",
+  "name": "Nabłonek wielowarstwowy płaski nierogowaciejący",
+  "syn": [
+   "nabłonek wielowarstwowy płaski",
+   "nabłonek płaski wielowarstwowy nierogowaciejący"
+  ],
+  "parents": [],
+  "region": "komorki",
+  "group": "Przełyk",
+  "color": "#fab1a0",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "At"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "doleczki",
+  "name": "Dołeczki żołądkowe",
+  "syn": [
+   "dołeczek żołądkowy",
+   "dołki żołądkowe"
+  ],
+  "parents": [],
+  "region": "struktury",
+  "group": "Dno żołądka",
+  "color": "#5a2348",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "B"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "gruczol_dna",
+  "name": "Gruczoł śluzowy dna żołądka",
+  "syn": [
+   "gruczoł dna żołądka",
+   "gruczoły dna żołądka",
+   "gruczoł żołądkowy właściwy",
+   "gruczoł śluzowy żołądka"
+  ],
+  "parents": [],
+  "region": "struktury",
+  "group": "Dno żołądka",
+  "color": "#7b68ee",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "B",
+   "Bt"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "k_glowna",
+  "name": "Komórka główna",
+  "syn": [
+   "komórka pepsynowa",
+   "komórki główne"
+  ],
+  "parents": [],
+  "region": "komorki",
+  "group": "Dno żołądka",
+  "color": "#5b7bd5",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "Bt"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "k_okladzinowa",
+  "name": "Komórka okładzinowa",
+  "syn": [
+   "komórki okładzinowe",
+   "komórka okładzinowa żołądka"
+  ],
+  "parents": [],
+  "region": "komorki",
+  "group": "Dno żołądka",
+  "color": "#ff9f68",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "Bt"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "k_szyjki",
+  "name": "Komórka śluzowa szyjki",
+  "syn": [
+   "komórka szyjkowa śluzowa",
+   "komórki śluzowe szyjki",
+   "komórka śluzowa szyjki gruczołu"
+  ],
+  "parents": [],
+  "region": "komorki",
+  "group": "Dno żołądka",
+  "color": "#7fd1e8",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "Bt"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "kosmki",
+  "name": "Kosmki jelitowe",
+  "syn": [
+   "kosmek jelitowy",
+   "kosmki"
+  ],
+  "parents": [],
+  "region": "struktury",
+  "group": "Jelito czcze",
+  "color": "#ff8fab",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "krypta",
+  "name": "Krypta jelitowa",
+  "syn": [
+   "krypty jelitowe",
+   "krypta jelita cienkiego",
+   "gruczoł jelitowy"
+  ],
+  "parents": [],
+  "region": "struktury",
+  "group": "Jelito czcze",
+  "color": "#6c5ce7",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "C",
+   "Ct"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "k_panetha",
+  "name": "Komórka Panetha",
+  "syn": [
+   "komórka ziarnista Panetha",
+   "komórki Panetha"
+  ],
+  "parents": [],
+  "region": "komorki",
+  "group": "Jelito czcze",
+  "color": "#e84393",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "Ct"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "k_dokrewna",
+  "name": "Komórka dokrewna",
+  "syn": [
+   "komórka endokrynna",
+   "komórka enteroendokrynna",
+   "komórki dokrewne"
+  ],
+  "parents": [],
+  "region": "komorki",
+  "group": "Jelito czcze",
+  "color": "#c9a227",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "Ct"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "krypta_okreznicy",
+  "name": "Krypta jelitowa okrężnicy",
+  "syn": [
+   "krypta okrężnicy",
+   "krypty okrężnicy",
+   "krypty jelitowe okrężnicy"
+  ],
+  "parents": [
+   "Krypta jelitowa"
+  ],
+  "region": "struktury",
+  "group": "Okrężnica",
+  "color": "#00a8a8",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "D",
+   "Dt"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "enterocyt",
+  "name": "Enterocyt",
+  "syn": [
+   "komórka wchłaniająca",
+   "enterocyty",
+   "kolonocyt"
+  ],
+  "parents": [],
+  "region": "komorki",
+  "group": "Okrężnica",
+  "color": "#e17055",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "Dt"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "k_kubkowa",
+  "name": "Komórka kubkowa",
+  "syn": [
+   "komórki kubkowe",
+   "komórka kubkowa okrężnicy"
+  ],
+  "parents": [],
+  "region": "komorki",
+  "group": "Okrężnica",
+  "color": "#81ecec",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "Dt"
+  ],
+  "sideNames": {
+   "A": "przełyk",
+   "B": "dno żołądka",
+   "C": "jelito czcze",
+   "D": "okrężnica",
+   "At": "przełyk – tył modelu",
+   "Bt": "dno żołądka – tył modelu",
+   "Ct": "jelito czcze – tył modelu",
+   "Dt": "okrężnica – tył modelu"
+  }
+ },
+ {
+  "id": "odc_A",
+  "name": "Przełyk",
+  "syn": [
+   "odcinek A",
+   "Przełyk (odcinek A)",
+   "ściana przełyku"
+  ],
+  "parents": [],
+  "region": "odcinki",
+  "group": "Odcinki",
+  "color": "#9aa5b1",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "A"
+  ],
+  "info": "Odcinek A modelu (pierścień pod piętrem)."
+ },
+ {
+  "id": "odc_B",
+  "name": "Dno żołądka",
+  "syn": [
+   "odcinek B",
+   "Dno żołądka (odcinek B)"
+  ],
+  "parents": [],
+  "region": "odcinki",
+  "group": "Odcinki",
+  "color": "#9aa5b1",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "B"
+  ],
+  "info": "Odcinek B modelu (pierścień pod piętrem)."
+ },
+ {
+  "id": "odc_C",
+  "name": "Jelito czcze",
+  "syn": [
+   "odcinek C",
+   "Jelito czcze (odcinek C)"
+  ],
+  "parents": [],
+  "region": "odcinki",
+  "group": "Odcinki",
+  "color": "#9aa5b1",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Odcinek C modelu (pierścień pod piętrem)."
+ },
+ {
+  "id": "odc_D",
+  "name": "Okrężnica",
+  "syn": [
+   "odcinek D",
+   "Okrężnica (odcinek D)"
+  ],
+  "parents": [],
+  "region": "odcinki",
+  "group": "Odcinki",
+  "color": "#9aa5b1",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny (karta pracy)",
+  "alt": null,
+  "sides": [
+   "D"
+  ],
+  "info": "Odcinek D modelu (pierścień pod piętrem)."
+ }
+]

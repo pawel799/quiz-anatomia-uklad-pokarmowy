@@ -1,30 +1,28 @@
-# Quiz anatomiczny 3D – układ pokarmowy i mięśniowy
+# Quiz anatomiczny 3D – układ pokarmowy, wątroba, trzustka, jama ustna, karta pracy, mięśnie
 
-Interaktywny quiz z anatomii na modelach 3D, z interfejsem i nazwami **wyłącznie po polsku**. U góry wybierasz układ: **pokarmowy** albo **mięśniowy** (modele ładują się dopiero przy wyborze).
+Interaktywny quiz z anatomii na modelach 3D, z interfejsem i nazwami **wyłącznie po polsku**. Każda zakładka ładuje swój model dopiero po wybraniu.
 
 **Wersja online:** https://quiz-anatomia-uklad-pokarmowy.pages.dev
 
-## Co zawiera
+## Zakładki
 
-### Układ pokarmowy (130 struktur)
-- **jama ustna:** wargi, dziąsła, policzki (mięsień policzkowy), podniebienie twarde i miękkie z języczkiem, łuki podniebienne, mięso podjęzykowe (bez zębów);
-- **język i ślinianki:** język w częściach i jego mięśnie; dno jamy ustnej; ślinianki przyuszne, podżuchwowe, podjęzykowe (gruczoł podjęzykowy) i ich przewody;
-- **gardło:** migdałki, gardło w trzech częściach, ujście gardłowe trąbki słuchowej, mięśnie gardła, krtań i kość gnykowa (punkty orientacyjne);
-- **przewód pokarmowy:** przełyk, żołądek w częściach, dwunastnica, jelito czcze i kręte, jelito grube w odcinkach z taśmami, odbytnica z bańką, kanał odbytu (odbyt) i zwieracze;
-- **wątroba i drogi żółciowe:** płaty lub segmenty I–VIII (też nazwy segmentów z ćwiczeń), więzadła sierpowate, obłe, trójkątne prawe i lewe, pęcherzyk żółciowy, drogi żółciowe zewnątrzwątrobowe, bańka wątrobowo-trzustkowa, żyła wrotna, tętnica wątrobowa wspólna i właściwa;
-- **pozostałe:** trzustka w częściach z przewodami, śledziona (narząd układu chłonnego, pokazana jako punkt orientacyjny), otrzewna (sieci, krezki).
+| Zakładka | Struktur | Co zawiera |
+|---|---|---|
+| **Układ pokarmowy** | 136 | cały przewód pokarmowy z narządami dodatkowymi (bez zębów) |
+| **Wątroba** | 29 | płaty (prawy, lewy, czworoboczny, ogoniasty) **albo** segmenty I–VIII (z IVa/IVb), więzadła (sierpowate, obłe, wieńcowe, trójkątne prawe i lewe), żyła wrotna, żyła główna dolna, żyły wątrobowe, tętnica wątrobowa wspólna i właściwa, przewody wątrobowe prawy/lewy/wspólny, pęcherzyk żółciowy, przewód pęcherzykowy, przewód żółciowy wspólny; widoki: powierzchnia przeponowa i trzewna |
+| **Trzustka** | 18 | głowa, wyrostek haczykowaty, szyjka, trzon, ogon, przewód trzustkowy (Wirsunga) i dodatkowy (Santoriniego), przewód żółciowy wspólny, bańka wątrobowo-trzustkowa, brodawka większa i mniejsza, części dwunastnicy, śledziona |
+| **Jama ustna i język** | 27 | wargi, podniebienie twarde i miękkie, języczek, łuki, migdałek podniebienny, dno jamy ustnej, wędzidełko języka, mięsko i fałd podjęzykowy, ślinianki z przewodami, gruczoł podjęzykowy, język (koniuszek, trzon, nasada) + opcjonalnie mięśnie języka |
+| **Karta pracy** | 26 + 4 + 11 | 3 podwidoki: **ściana przewodu** (model K23: przełyk, dno żołądka, jelito czcze, okrężnica; z przodu 8 warstw ściany i struktury, z tyłu komórki), **pierścień limfatyczny gardła** (migdałki gardłowe, trąbkowe, podniebienne, językowe), **grzbiet języka i brodawki** (nagłośnia, migdałki, trzon, bruzdy, otwór ślepy, brodawki okolone/liściaste/grzybowate/nitkowate) |
+| **Układ mięśniowy** | 78 + kość gnykowa | **tylko** mięśnie opisane na rycinach: głowa 15, szyja 10, klatka piersiowa i brzuch 6, grzbiet 5, kończyna górna 17 (w tym 3 głowy m. trójgłowego), kończyna dolna 25 (w tym 2 głowy m. brzuchatego łydki) |
 
-### Układ mięśniowy (116 mięśni + kość gnykowa)
-Mięśnie z podręcznikowych rycin i kilka głębszych: głowa (21), szyja (14 z kością gnykową), klatka piersiowa i brzuch (14), grzbiet (14), kończyna górna (21), kończyna dolna (33). Każdy mięsień parzysty to jedno pytanie (podświetlone obie strony; „lewy/prawy” w odpowiedzi opcjonalne). Głowy mięśnia trójgłowego ramienia i mięśnia brzuchatego łydki są osobnymi pytaniami (nazwa całego mięśnia jest zaliczana z dopiskiem). Mięśnie mają przypisaną warstwę: powierzchowną, środkową lub głęboką. Szkielet jest półprzezroczystym tłem (nieklikalnym, można go wyłączyć).
-
-Struktury oznaczone w aplikacji jako **„granice przybliżone”** nie mają osobnych siatek w atlasach. Ich granice zostały wyznaczone albo zamodelowane geometrycznie na podstawie sąsiednich narządów.
+Struktury oznaczone **„granice przybliżone”** nie mają osobnych siatek w atlasach – zostały wyznaczone lub zamodelowane geometrycznie. Modele z karty pracy są schematami zbudowanymi proceduralnie.
 
 ### Tryby
 
 - **Nauka**: klikasz strukturę i widzisz jej nazwę oraz przyciski (Ukryj, Pokaż tylko to, Cofnij, Pokaż wszystko, Przybliż, Półprzezroczysta).
-- **Quiz: wpisz nazwę**: struktura jest podświetlona, a Ty wpisujesz nazwę. Wielkość liter, brak polskich znaków, kolejność słów i drobne literówki nie są liczone jako błąd. Polskie synonimy są akceptowane.
+- **Quiz: wpisz nazwę**: wielkość liter, brak polskich znaków, kolejność słów i drobne literówki nie są błędem; polskie synonimy są akceptowane; strona „lewy/prawy” jest opcjonalna.
 - **Quiz: wskaż**: dostajesz nazwę i klikasz strukturę na modelu.
-- Obszar zawęża widok i quiz. Na końcu dostajesz wynik, listę błędów i przycisk „Powtórz błędy”.
+- **Widok**: gotowe ustawienia kamery (np. „Przód (warstwy)” / „Tył (komórki)”), przełącznik płaty/segmenty, przełącznik mięśni języka.
 
 ### Odkrywanie głębszych struktur
 
@@ -32,15 +30,13 @@ Struktury oznaczone w aplikacji jako **„granice przybliżone”** nie mają os
 |---|---|
 | klik | zaznacza strukturę |
 | dwuklik / przytrzymanie palcem / Shift+klik | ukrywa kliknięty element i odsłania to, co pod nim |
-| **H** | ukrywa zaznaczoną strukturę (obie strony) |
+| **H** | ukrywa zaznaczoną strukturę |
 | Pokaż tylko to | zostawia tylko zaznaczoną strukturę |
 | **Ctrl+Z** / Cofnij | przywraca ostatnio ukryte |
 | Pokaż wszystko | przywraca wszystko, warstwy i przekroje |
-| Warstwa mięśni | pokazuje od warstwy środkowej albo tylko głęboką |
+| Warstwa mięśni | (układ mięśniowy) od warstwy środkowej albo tylko głęboka |
 | Przekrój przód→tył, prawa↔lewa | suwaki odcinające część modelu |
 | Lista „Ukryte” | przywracanie pojedynczych struktur |
-
-Ukryte, przezroczyste i odcięte przekrojem elementy oraz szkielet nie przechwytują kliknięć – klik trafia w pierwszą widoczną strukturę pod kursorem (także w quizie „wskaż”).
 
 ## Jak uruchomić
 
@@ -56,7 +52,7 @@ Ukryte, przezroczyste i odcięte przekrojem elementy oraz szkielet nie przechwyt
 ## Struktura repozytorium
 
 - `app/`: gotowa strona statyczna (three.js r170; modele `models/pokarmowy.glb`, `models/miesniowy.glb`, `models/szkielet.glb` skompresowane meshopt; `data/pokarmowy.json` i `data/miesniowy.json` z nazwami, synonimami i warstwami).
-- `pipeline/`: skrypty Pythona (trimesh, scipy, fast-simplification), które z surowych atlasów budują model. Układ pokarmowy: `build.py`, `build2.py`, `build3.py` (usunięcie zębów, nowe struktury), `export3.py`. Układ mięśniowy i szkielet: `buildm.py` (lista mięśni w `muscles_spec.py`). Na końcu `npx @gltf-transform/cli meshopt`. Surowe dane trzeba pobrać osobno (BodyParts3D 4.0 OBJ i FBX z Z-Anatomy).
+- `pipeline/`: skrypty Pythona (trimesh, scipy, fast-simplification), które z surowych atlasów budują model. Układ pokarmowy: `build.py`, `build2.py`, `build3.py` (usunięcie zębów, nowe struktury), `export3.py`. Zakładki wątroba/trzustka/jama ustna: `build4.py`, `export4.py`. Karta pracy: `build_karta.py`. Układ mięśniowy i szkielet: `buildm.py` (lista mięśni w `muscles_spec.py`, zbiór `KEEP`). Na końcu `npx @gltf-transform/cli meshopt`. Surowe dane trzeba pobrać osobno (BodyParts3D 4.0 OBJ i FBX z Z-Anatomy).
 - `tools/make_offline.mjs`: buduje wersję jednoplikową (esbuild).
 - `tests/`: test end-to-end (Playwright) i test akceptacji nazw (`cd tests && node nazwy.mjs`).
 
