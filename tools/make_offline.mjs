@@ -12,6 +12,7 @@ const SYS = ['pokarmowy', 'watroba', 'trzustka', 'jama', 'sciana', 'pierscien', 
 const parts = SYS.map(k => `${k}:{json:${json(k + '.json')},glb:${uri(k + '.glb')}}`);
 for (const k of SYS) if (fs.existsSync(APP + 'models/' + k + '_ctx.glb')) parts.push(`${k}_ctx:${uri(k + '_ctx.glb')}`);
 parts.push(`szkielet:${uri('szkielet.glb')}`);
+parts.push(`genetyka:${json('genetyka.json')}`);
 const embed = `{${parts.join(',')}}`;
 let html = fs.readFileSync(APP + 'index.html', 'utf8');
 const css = fs.readFileSync(APP + 'style.css', 'utf8');

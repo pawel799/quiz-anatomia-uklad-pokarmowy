@@ -45,7 +45,7 @@ with sync_playwright() as pw:
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('console', lambda m: m.type == 'error' and errors.append(m.text))
     p.goto(URL + '#pokarmowy'); p.wait_for_function('window.__ready === true', timeout=120000); p.wait_for_timeout(800)
-    ok('zakładki (6)', p.evaluate("document.querySelectorAll('#tabs button').length") == 6)
+    ok('zakładki (7, w tym fiszki)', p.evaluate("document.querySelectorAll('#tabs button').length") == 7)
     for s, n in EXPECT.items():
         go(p, s); got = p.evaluate('__app.S.length'); ok(f'{s}: wczytano {n}', got == n, got)
 

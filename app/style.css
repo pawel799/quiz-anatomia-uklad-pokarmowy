@@ -102,3 +102,72 @@ button.small{font-size:12px;padding:2px 7px}
   #tabbar .seg{flex-wrap:nowrap}
   #tabs button,#subtabs button{font-size:12px;padding:5px 7px;white-space:nowrap}
 }
+
+/* ---------- Genetyka – fiszki ---------- */
+body.fz-mode #modes,body.fz-mode #menuBtn{display:none}
+#fiszki{flex:1;min-height:0;overflow:auto;position:relative}
+.fz-wrap{max-width:780px;margin:0 auto;padding:14px 16px 40px}
+.fz-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
+.fz-bar .seg{margin:0}
+#fzView button.active,#fzDir button.active{background:#2f6fd6;border-color:#2f6fd6}
+.fz-check{font-size:14px;display:flex;align-items:center;gap:6px;color:#c9d3df}
+.fz-check small{color:#8a98a8}
+.fz-search{position:relative;flex:1 1 220px;max-width:320px}
+.fz-search input{width:100%;padding:6px 8px;border-radius:8px;border:1px solid #3a4656;background:#0f141a;color:#e8ecf1}
+#fzHits{position:absolute;left:0;right:0;top:100%;margin:4px 0 0;padding:4px 0;list-style:none;background:#161c24;border:1px solid #3a4656;border-radius:8px;z-index:6;max-height:280px;overflow:auto}
+#fzHits li{padding:6px 10px;font-size:14px;cursor:pointer}
+#fzHits li:hover{background:#232b36}
+#fzHits li.none{color:#8a98a8;cursor:default}
+.fz-letters{display:flex;flex-wrap:wrap;gap:3px}
+.fz-letters button{padding:3px 0;width:28px;font-size:13px;border-radius:6px}
+.fz-letters button.active{background:#2f6fd6;border-color:#2f6fd6}
+.fz-prog{display:flex;justify-content:space-between;font-size:14px;color:#9fb0c4;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.fz-track{height:4px;background:#232b36;border-radius:2px;overflow:hidden;margin-bottom:14px}
+#fzFill{height:100%;background:#2f6fd6;transition:width .25s ease}
+.fz-stage{position:relative;perspective:1400px}
+.fz-card{position:relative;height:300px;cursor:pointer;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.fz-card:focus-visible .fz-face{border-color:#5b8fe6}
+.fz-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+.fz-card.flipped .fz-inner{transform:rotateY(180deg)}
+.fz-card.fz-noanim .fz-inner{transition:none}
+.fz-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#161c24;border:1px solid #2f3a48;border-radius:12px;padding:22px 26px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:auto}
+.fz-back{transform:rotateY(180deg);background:#18202a}
+.fz-face small{position:absolute;top:12px;left:16px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#8a98a8}
+.fz-term{font-size:28px;font-weight:600;line-height:1.25}
+.fz-def{font-size:19px;line-height:1.5;max-width:620px}
+.fz-tip{position:absolute;bottom:10px;font-size:12px;color:#6c7a8a}
+.fz-badge{position:absolute;top:12px;right:14px;font-size:12px;padding:1px 8px;border-radius:10px;pointer-events:none}
+.fz-badge.ok{color:#7fd19b;border:1px solid #3a8f5a}
+.fz-badge.no{color:#f0a49b;border:1px solid #b5483f}
+.fz-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 0}
+.fz-row button{min-width:110px}
+.fz-row.fz-small button{min-width:0}
+button.fz-yes{background:#2e6b45;border-color:#3a8f5a}
+button.fz-yes:hover:not(:disabled){background:#357a4f}
+button.fz-no{background:#5a2c28;border-color:#b5483f}
+button.fz-no:hover:not(:disabled){background:#6a332e}
+.fz-row kbd{font:12px/1 ui-monospace,monospace;border:1px solid #ffffff40;border-radius:4px;padding:1px 4px;margin-left:4px;opacity:.75}
+.fz-type{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fz-type input{flex:1 1 240px;padding:8px 10px;border-radius:8px;border:1px solid #3a4656;background:#0f141a;color:#e8ecf1;font-size:16px}
+.fz-fb{flex-basis:100%;font-size:15px;min-height:1.4em}
+.fz-fb.ok{color:#7fd19b}.fz-fb.no{color:#f0a49b}
+.fz-help,.fz-src{font-size:12.5px;color:#7d8b9b;text-align:center;margin-top:16px}
+.fz-empty{color:#9fb0c4;text-align:center;padding:30px 0}
+.fz-list dl{margin:0}
+.fz-li{padding:10px 12px;border-bottom:1px solid #232b36;cursor:pointer;border-left:3px solid transparent}
+.fz-li:hover{background:#161c24}
+.fz-li.ok{border-left-color:#3a8f5a}.fz-li.no{border-left-color:#b5483f}
+.fz-li dt{font-weight:600;margin-bottom:3px}
+.fz-li dd{margin:0;color:#c2ccd8;font-size:14.5px;line-height:1.45}
+#fiszki .toast{position:fixed;top:auto;bottom:24px}
+@media (max-width:860px){
+  .fz-wrap{padding:10px 10px 30px}
+  .fz-card{height:300px}
+  .fz-term{font-size:24px}.fz-def{font-size:17px}
+  .fz-row button{min-width:0;flex:1 1 28%;white-space:nowrap;padding:8px 6px}
+  .fz-letters button{width:26px}
+  .fz-help{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .fz-inner,#fzFill{transition:none!important}
+}

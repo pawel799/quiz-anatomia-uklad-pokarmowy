@@ -49,7 +49,7 @@ const SYSTEMS = {
   },
 };
 const TABS = [['pokarmowy', 'Układ pokarmowy', ['pokarmowy']], ['watroba', 'Wątroba', ['watroba']], ['trzustka', 'Trzustka', ['trzustka']],
-  ['jama', 'Jama ustna i język', ['jama']], ['karta', 'Karta pracy: ściana, pierścień, język', ['sciana', 'pierscien', 'grzbiet']], ['miesniowy', 'Układ mięśniowy', ['miesniowy']]];
+  ['jama', 'Jama ustna i język', ['jama']], ['karta', 'Karta pracy: ściana, pierścień, język', ['sciana', 'pierscien', 'grzbiet']], ['miesniowy', 'Układ mięśniowy', ['miesniowy']], ['genetyka', 'Genetyka – fiszki', []]];
 const SUBNAMES = { sciana: 'Ściana przewodu (4 odcinki)', pierscien: 'Pierścień limfatyczny gardła', grzbiet: 'Grzbiet języka i brodawki' };
 const viewState = {}, optState = {};
 for (const [k, c] of Object.entries(SYSTEMS)) { if (c.views) viewState[k] = c.views[0][0]; optState[k] = {}; for (const o of c.opts || []) optState[k][o[0]] = o[2]; }
@@ -420,6 +420,7 @@ function showInfo(id) {
   $('#iClose').onclick = () => { if (mode === 'learn') select(null); else info.classList.add('hidden'); };
 }
 document.addEventListener('keydown', e => {
+  if (fzOn) return;
   const typing = document.activeElement && ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName) && document.activeElement.type !== 'range' && document.activeElement.type !== 'checkbox';
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); undo(); if (selected && mode === 'learn') showInfo(selected); return; }
   if (typing) return;
@@ -489,8 +490,41 @@ function setRegion(r) {
   applyVisuals(); frame(visibleIds());
 }
 $('#tabs').innerHTML = TABS.map(([k, t]) => `<button data-tab="${k}">${t}</button>`).join('');
-document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { closeSide(); const t = TABS.find(t => t[0] === b.dataset.tab); setSystem(t[2].includes(sys) ? sys : t[2][0]).catch(err); });
-window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (SYSTEMS[h] && h !== sys) setSystem(h).catch(err); });
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+  closeSide();
+  if (b.dataset.tab === 'genetyka') { openFiszki(); return; }
+  const t = TABS.find(t => t[0] === b.dataset.tab); open3d(t[2].includes(sys) ? sys : t[2][0]);
+});
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'genetyka') openFiszki(); else if (SYSTEMS[h] && (h !== sys || fzOn)) open3d(h); });
+
+// ---------- zakładka „Genetyka – fiszki” (bez 3D, moduł ładowany dopiero przy otwarciu) ----------
+let fzOn = false, fzMod = null;
+async function openFiszki() {
+  fzOn = true; document.body.classList.add('fz-mode');
+  $('#layout').classList.add('hidden'); $('#fiszki').classList.remove('hidden'); $('#subtabs').classList.add('hidden');
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === 'genetyka'));
+  { const t = document.querySelector('#tabs button[data-tab="genetyka"]'); if (t && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+  document.title = 'Genetyka – fiszki (200 pojęć)';
+  if (location.hash !== '#genetyka') history.replaceState(null, '', '#genetyka');
+  try {
+    if (!fzMod) { fzMod = await import('./fiszki.js'); window.__fiszki = await fzMod.mount($('#fiszki')); }
+    fzMod.setActive(fzOn);
+  } catch (e) { $('#fiszki').textContent = 'Błąd wczytywania fiszek: ' + e.message; console.error(e); }
+}
+function open3d(name) {
+  const wasFz = fzOn;
+  fzOn = false; document.body.classList.remove('fz-mode'); if (fzMod) fzMod.setActive(false);
+  $('#fiszki').classList.add('hidden'); $('#layout').classList.remove('hidden');
+  if (!init3d.p) return init3d(name);
+  if (name === sys && wasFz) {
+    const tab = TABS.find(t => t[2].includes(name));
+    document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab[0]));
+    $('#subtabs').classList.toggle('hidden', tab[2].length < 2);
+    document.title = `${SYSTEMS[name].title} 3D – quiz anatomiczny`;
+    history.replaceState(null, '', '#' + name); resize(); return Promise.resolve();
+  }
+  return setSystem(name).then(resize).catch(err);
+}
 function setMode(m) {
   mode = m;
   document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
@@ -625,6 +659,7 @@ function escapeHtml(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;
 
 // ---------- loop & start ----------
 function tick(now) {
+  if (fzOn) { requestAnimationFrame(tick); return; }
   if (fly) {
     const t = Math.min(1, (now - fly.t0) / fly.dur), k = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     controls.target.lerpVectors(fly.fromT, fly.toT, k); camera.position.lerpVectors(fly.fromP, fly.toP, k);
@@ -638,7 +673,9 @@ camera.position.set(0, 0, 2.2);
 requestAnimationFrame(tick);
 resize();
 const startSys = SYSTEMS[location.hash.slice(1)] ? location.hash.slice(1) : 'pokarmowy';
-setSystem(startSys).then(() => {
+function init3d(name) { if (!init3d.p) init3d.p = setSystem(name).then(hooks3d).catch(err); return init3d.p; }
+if (location.hash === '#genetyka') openFiszki(); else init3d(startSys);
+function hooks3d() {
   window.__app = {
     get byId() { return byId; }, get S() { return S; }, get sys() { return sys; }, get quiz() { return quiz; }, get selected() { return selected; },
     setSystem, setMode, startQuiz, pickAt, pickMeshAt, camera, controls, render: () => renderer.render(scene, camera), select, setRegion,
@@ -661,5 +698,6 @@ setSystem(startSys).then(() => {
     },
     view: (az) => { const t = controls.target.clone(), d = camera.position.distanceTo(t); camera.position.set(t.x + d * Math.sin(az), t.y, t.z + d * Math.cos(az)); controls.update(); },
   };
+  window.__app.openFiszki = openFiszki; window.__app.open3d = open3d;
   window.__ready = true;
-}).catch(err);
+}

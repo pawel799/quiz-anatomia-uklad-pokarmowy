@@ -11,7 +11,10 @@ Wersja „serwerowa” (to samo, osobne pliki, modele ładowane dopiero przy wyb
 
 Zakładki u góry: Układ pokarmowy · Wątroba · Trzustka · Jama ustna i język ·
 Karta pracy: ściana, pierścień, język (3 podwidoki: ściana przewodu – model K23, pierścień limfatyczny gardła,
-grzbiet języka i brodawki) · Układ mięśniowy (tylko mięśnie opisane na rycinach).
+grzbiet języka i brodawki) · Układ mięśniowy (tylko mięśnie opisane na rycinach) ·
+Genetyka – fiszki (200 pojęć z „Bazy pojęć i terminów z zakresu genetyki”: odwracanie kartą lub spacją,
+← / → poprzednia / następna, 1 – umiem, 2 – jeszcze nie, tasowanie, tylko trudne, lista haseł, tryb „Wpisz hasło”;
+postęp zapisuje się w przeglądarce).
 Sekcja „Widok”: gotowe ustawienia kamery (np. przód / tył (komórki), powierzchnia przeponowa / trzewna),
 w Wątrobie przełącznik Płaty ↔ Segmenty I–VIII, w Jamie ustnej – przełącznik mięśni języka.
 
