@@ -1,0 +1,296 @@
+[
+ {
+  "id": "nerka_prawa",
+  "name": "Nerka prawa",
+  "syn": [
+   "prawa nerka"
+  ],
+  "parents": [],
+  "region": "nerki",
+  "group": "Nerki i nadnercza",
+  "color": "#9c3b2e",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (DBCLS, CC BY 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "nerka_lewa",
+  "name": "Nerka lewa",
+  "syn": [
+   "lewa nerka"
+  ],
+  "parents": [],
+  "region": "nerki",
+  "group": "Nerki i nadnercza",
+  "color": "#9c3b2e",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (DBCLS, CC BY 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "nadnercze_prawe",
+  "name": "Nadnercze prawe",
+  "syn": [
+   "prawe nadnercze",
+   "gruczoł nadnerczowy prawy"
+  ],
+  "parents": [],
+  "region": "nerki",
+  "group": "Nerki i nadnercza",
+  "color": "#e0a63a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (DBCLS, CC BY 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "nadnercze_lewe",
+  "name": "Nadnercze lewe",
+  "syn": [
+   "lewe nadnercze",
+   "gruczoł nadnerczowy lewy"
+  ],
+  "parents": [],
+  "region": "nerki",
+  "group": "Nerki i nadnercza",
+  "color": "#e0a63a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (DBCLS, CC BY 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "moczowod",
+  "name": "Moczowód",
+  "syn": [
+   "moczowody",
+   "moczowód prawy",
+   "moczowód lewy"
+  ],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi moczowe",
+  "color": "#efd77c",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (DBCLS, CC BY 4.0)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ],
+  "sideNames": {
+   "R": "prawa strona",
+   "L": "lewa strona"
+  }
+ },
+ {
+  "id": "pecherz",
+  "name": "Pęcherz moczowy",
+  "syn": [
+   "pęcherz"
+  ],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi moczowe",
+  "color": "#d98a6a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (DBCLS, CC BY 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "cewka",
+  "name": "Cewka moczowa",
+  "syn": [
+   "cewka"
+  ],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi moczowe",
+  "color": "#e9b77f",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (DBCLS, CC BY 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Model męski (BodyParts3D)."
+ },
+ {
+  "id": "aorta",
+  "name": "Aorta – część brzuszna",
+  "syn": [
+   "aorta",
+   "aorta brzuszna",
+   "część brzuszna aorty",
+   "aorta zstępująca",
+   "aorta zstępująca część brzuszna"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#c0392b",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (DBCLS, CC BY 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "zyla_glowna_dolna",
+  "name": "Żyła główna dolna",
+  "syn": [
+   "żyła czcza dolna"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#2f5fa8",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (DBCLS, CC BY 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "t_nerkowa",
+  "name": "Tętnica nerkowa",
+  "syn": [
+   "tętnice nerkowe",
+   "tętnica nerkowa prawa",
+   "tętnica nerkowa lewa"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#e0473c",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (DBCLS, CC BY 4.0)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ],
+  "sideNames": {
+   "R": "prawa strona",
+   "L": "lewa strona"
+  }
+ },
+ {
+  "id": "z_nerkowa",
+  "name": "Żyła nerkowa",
+  "syn": [
+   "żyły nerkowe",
+   "żyła nerkowa prawa",
+   "żyła nerkowa lewa"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#3d6fd1",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (DBCLS, CC BY 4.0)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ],
+  "sideNames": {
+   "R": "prawa strona",
+   "L": "lewa strona"
+  }
+ },
+ {
+  "id": "pien_trzewny",
+  "name": "Pień trzewny",
+  "syn": [
+   "tętnica trzewna"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#ef6b5a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (DBCLS, CC BY 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "t_krezkowa_gorna",
+  "name": "Tętnica krezkowa górna",
+  "syn": [
+   "krezkowa górna"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#d9534f",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (DBCLS, CC BY 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "t_krezkowa_dolna",
+  "name": "Tętnica krezkowa dolna",
+  "syn": [
+   "krezkowa dolna"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#d9534f",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (DBCLS, CC BY 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ }
+]

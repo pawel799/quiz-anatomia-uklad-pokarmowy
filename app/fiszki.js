@@ -11,7 +11,14 @@ let H = [], byId = {}, index = null, root = null, active = false;
 let st = null;               // zapisany stan
 let flipped = false, busy = false, typed = null;
 
-function defaults() { return { known: [], hard: [], dir: 'td', view: 'card', onlyHard: false, order: null, pos: 0, again: [] }; }
+function defaults() { return { known: [], hard: [], dir: 'td', view: 'card', onlyHard: false, order: null, pos: 0, again: [], simple: true, typeDir: 'dt', tm: {}, posm: {} }; }
+// postęp osobno dla każdego trybu: fiszki (known/hard) oraz dwa tryby wpisywania (tm.dt, tm.td)
+function modeKey() { return st.view === 'type' ? 'type_' + st.typeDir : st.view; }
+function K() {
+  if (st.view !== 'type') return st;
+  const t = st.tm[st.typeDir] || (st.tm[st.typeDir] = { known: [], hard: [], tries: 0, good: 0 });
+  return t;
+}
 function load() { try { return Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch { return defaults(); } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* tryb prywatny */ } }
 
@@ -31,7 +38,7 @@ function synonyms(t) {
 
 function deckIds() {
   const base = st.order && st.order.length === H.length ? st.order : H.map(h => h.id);
-  return st.onlyHard ? base.filter(id => st.hard.includes(id)) : base;
+  return st.onlyHard ? base.filter(id => K().hard.includes(id)) : base;
 }
 // kolejka sesji = talia + karty „Jeszcze nie” wstawione kilka pozycji dalej
 let queue = [];
@@ -47,6 +54,8 @@ const html = `
   <div class="fz-bar">
     <div class="seg" id="fzView"><button data-v="card">Fiszki</button><button data-v="type">Wpisz hasło</button><button data-v="list">Lista haseł</button></div>
     <div class="seg" id="fzDir"><button data-d="td">Termin → definicja</button><button data-d="dt">Definicja → termin</button></div>
+    <div class="seg hidden" id="fzTDir"><button data-t="dt">Definicja → pojęcie</button><button data-t="td">Pojęcie → definicja</button></div>
+    <label class="fz-check"><input type="checkbox" id="fzSimple"> Prościej</label>
     <label class="fz-check"><input type="checkbox" id="fzHard"> Tylko trudne <small id="fzHardN"></small></label>
   </div>
   <div class="fz-bar">
@@ -60,16 +69,19 @@ const html = `
     <div class="fz-stage" id="fzStage">
       <div class="fz-card" id="fzCard" tabindex="0" aria-live="polite">
         <div class="fz-inner">
-          <div class="fz-face fz-front"><small id="fzFrontLbl"></small><div id="fzFront"></div><span class="fz-tip">kliknij lub spacja – odwróć</span></div>
-          <div class="fz-face fz-back"><small id="fzBackLbl"></small><div id="fzBack"></div></div>
+          <div class="fz-face fz-front"><small id="fzFrontLbl"></small><div id="fzFront"></div><div id="fzSimpleF" class="fz-simple"></div><span class="fz-tip">kliknij lub spacja – odwróć</span></div>
+          <div class="fz-face fz-back"><small id="fzBackLbl"></small><div id="fzBack"></div><div id="fzSimpleB" class="fz-simple"></div></div>
         </div>
       </div>
       <div class="fz-badge" id="fzBadge"></div>
     </div>
     <form id="fzType" class="fz-type hidden" autocomplete="off">
       <input id="fzInput" type="text" placeholder="Wpisz termin…" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <textarea id="fzArea" class="hidden" rows="3" placeholder="Wpisz definicję własnymi słowami… (Ctrl+Enter – sprawdź)" spellcheck="false"></textarea>
       <button type="submit" class="primary">Sprawdź</button><button type="button" id="fzReveal">Nie wiem</button>
       <div id="fzFb" class="fz-fb"></div>
+      <div id="fzModel" class="fz-model hidden"></div>
+      <div id="fzOverride" class="fz-override hidden"><button type="button" id="fzPass" class="fz-yes">Zaliczam</button><button type="button" id="fzFail" class="fz-no">Nie zaliczam</button></div>
     </form>
     <div class="fz-row">
       <button id="fzPrev" title="Strzałka w lewo">← Poprzednia</button>
@@ -93,11 +105,14 @@ const html = `
 
 function cur() { return byId[queue[st.pos]]; }
 function sides(h) { return st.dir === 'td' ? [['Termin', h.termin, true], ['Definicja', h.definicja, false]] : [['Definicja', h.definicja, false], ['Termin', h.termin, true]]; }
+function simpleHTML(h) { return h.prosto ? `<span class="fz-slbl">Prościej:</span> ${esc(h.prosto)}` : ''; }
+function setSimple(el, h, on) { el.innerHTML = on && st.simple ? simpleHTML(h) : ''; el.classList.toggle('hidden', !(on && st.simple && h.prosto)); }
 function fill(h) {
   const [f, b] = sides(h);
   $('#fzFrontLbl').textContent = f[0]; $('#fzFront').textContent = f[1]; $('#fzFront').className = f[2] ? 'fz-term' : 'fz-def';
   $('#fzBackLbl').textContent = b[0]; $('#fzBack').textContent = b[1]; $('#fzBack').className = b[2] ? 'fz-term' : 'fz-def';
-  const k = st.known.includes(h.id), d = st.hard.includes(h.id);
+  setSimple($('#fzSimpleF'), h, !f[2]); setSimple($('#fzSimpleB'), h, !b[2]);
+  const k = K().known.includes(h.id), d = K().hard.includes(h.id);
   $('#fzBadge').textContent = k ? 'umiem' : d ? 'trudne' : ''; $('#fzBadge').className = 'fz-badge' + (k ? ' ok' : d ? ' no' : '');
 }
 function setFlip(v, animate = true) {
@@ -109,7 +124,10 @@ function render() {
   document.querySelectorAll('#fzView button').forEach(b => b.classList.toggle('active', b.dataset.v === st.view));
   document.querySelectorAll('#fzDir button').forEach(b => b.classList.toggle('active', b.dataset.d === st.dir));
   $('#fzDir').classList.toggle('hidden', st.view !== 'card');
-  $('#fzHard').checked = st.onlyHard; $('#fzHardN').textContent = `(${st.hard.length})`;
+  $('#fzTDir').classList.toggle('hidden', st.view !== 'type');
+  document.querySelectorAll('#fzTDir button').forEach(b => b.classList.toggle('active', b.dataset.t === st.typeDir));
+  $('#fzSimple').checked = st.simple;
+  $('#fzHard').checked = st.onlyHard; $('#fzHardN').textContent = `(${K().hard.length})`;
   $('#fzOrder').classList.toggle('hidden', !st.order);
   const list = st.view === 'list';
   $('#fzMain').classList.toggle('hidden', list); $('#fzList').classList.toggle('hidden', !list);
@@ -123,19 +141,32 @@ function render() {
   $('#fzType').classList.toggle('hidden', !typing || empty);
   $('#fzFlip').classList.toggle('hidden', typing);
   $('#fzCount').textContent = empty ? '0 / 0' : `${st.pos + 1} / ${n}`;
-  $('#fzKnown').textContent = `umiem: ${st.known.length} / ${H.length}`;
+  const kk = K();
+  $('#fzKnown').textContent = st.view === 'type'
+    ? `${st.typeDir === 'dt' ? 'Definicja → pojęcie' : 'Pojęcie → definicja'}: zaliczone ${kk.known.length} / ${H.length} · trafienia ${kk.good || 0} / ${kk.tries || 0}`
+    : `umiem: ${st.known.length} / ${H.length}`;
   $('#fzFill').style.width = (empty ? 0 : 100 * (st.pos + 1) / n) + '%';
   if (empty) return;
-  if (typing) { // w trybie wpisywania: definicja na przodzie, termin z tyłu
-    const h = cur();
-    $('#fzFrontLbl').textContent = 'Definicja – wpisz termin'; $('#fzFront').textContent = h.definicja; $('#fzFront').className = 'fz-def';
-    $('#fzBackLbl').textContent = 'Termin'; $('#fzBack').textContent = h.termin; $('#fzBack').className = 'fz-term';
+  const tdm = typing && st.typeDir === 'td';
+  $('#fzInput').classList.toggle('hidden', tdm); $('#fzArea').classList.toggle('hidden', !tdm);
+  if (typing) {
+    const h = cur(), k = K().known.includes(h.id), d = K().hard.includes(h.id);
+    $('#fzBadge').textContent = k ? 'zaliczone' : d ? 'trudne' : ''; $('#fzBadge').className = 'fz-badge' + (k ? ' ok' : d ? ' no' : '');
+    if (!tdm) { // definicja na przodzie, termin z tyłu
+      $('#fzFrontLbl').textContent = 'Definicja – wpisz pojęcie'; $('#fzFront').textContent = h.definicja; $('#fzFront').className = 'fz-def';
+      $('#fzBackLbl').textContent = 'Pojęcie'; $('#fzBack').textContent = h.termin; $('#fzBack').className = 'fz-term';
+      setSimple($('#fzSimpleF'), h, true); setSimple($('#fzSimpleB'), h, false);
+    } else {      // pojęcie na przodzie, definicja z tyłu
+      $('#fzFrontLbl').textContent = 'Pojęcie – wpisz definicję'; $('#fzFront').textContent = h.termin; $('#fzFront').className = 'fz-term';
+      $('#fzBackLbl').textContent = 'Definicja'; $('#fzBack').textContent = h.definicja; $('#fzBack').className = 'fz-def';
+      setSimple($('#fzSimpleF'), h, false); setSimple($('#fzSimpleB'), h, true);
+    }
   } else fill(cur());
 }
 function renderList() {
   const q = normalize($('#fzSearch').value), L = st.letter;
   const items = H.filter(h => (!L || letterOf(h.termin) === L) && (!q || normalize(h.termin + ' ' + h.definicja).includes(q)));
-  $('#fzList').innerHTML = items.length ? '<dl>' + items.map(h => `<div class="fz-li${st.known.includes(h.id) ? ' ok' : st.hard.includes(h.id) ? ' no' : ''}" data-id="${h.id}"><dt>${esc(h.termin)}</dt><dd>${esc(h.definicja)}</dd></div>`).join('') + '</dl>' : '<p class="fz-empty">Brak haseł.</p>';
+  $('#fzList').innerHTML = items.length ? '<dl>' + items.map(h => `<div class="fz-li${st.known.includes(h.id) ? ' ok' : st.hard.includes(h.id) ? ' no' : ''}" data-id="${h.id}"><dt>${esc(h.termin)}</dt><dd>${esc(h.definicja)}${st.simple && h.prosto ? `<span class="fz-simple">${simpleHTML(h)}</span>` : ''}</dd></div>`).join('') + '</dl>' : '<p class="fz-empty">Brak haseł.</p>';
   $('#fzList').querySelectorAll('.fz-li').forEach(el => el.onclick = () => { st.view = 'card'; jumpTo(+el.dataset.id); });
 }
 
@@ -148,7 +179,7 @@ function go(delta) {
 }
 function slide(dir, change) {
   const c = $('#fzCard');
-  const done = () => { change(); typed = null; $('#fzFb').textContent = ''; $('#fzFb').className = 'fz-fb'; $('#fzInput').value = ''; setFlip(false, false); render(); save(); };
+  const done = () => { change(); clearTyped(); setFlip(false, false); render(); save(); };
   if (reduced()) { done(); return; }
   busy = true;
   c.style.transition = 'transform .16s ease-in, opacity .16s ease-in';
@@ -165,12 +196,13 @@ function bump(dir) {
   c.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${dir > 0 ? -10 : 10}px)` }, { transform: 'translateX(0)' }], { duration: 220 });
 }
 function flip() { if (queue.length && st.view === 'card') setFlip(!flipped); }
+function clearTyped() { typed = null; $('#fzFb').textContent = ''; $('#fzFb').className = 'fz-fb'; $('#fzInput').value = ''; $('#fzArea').value = ''; $('#fzModel').classList.add('hidden'); $('#fzOverride').classList.add('hidden'); }
 function mark(ok) {
   if (!queue.length || busy) return;
   const id = queue[st.pos];
-  const k = new Set(st.known), d = new Set(st.hard);
+  const M = K(), k = new Set(M.known), d = new Set(M.hard);
   if (ok) { k.add(id); d.delete(id); } else { d.add(id); k.delete(id); }
-  st.known = [...k]; st.hard = [...d];
+  M.known = [...k]; M.hard = [...d];
   // „Jeszcze nie”: karta wraca za kilka kart w tej samej sesji
   if (!ok) { const at = Math.min(st.pos + 6, queue.length); queue.splice(at, 0, id); st.again.push({ id, at }); }
   if (st.pos >= queue.length - 1) { save(); render(); toast(ok ? 'Koniec talii – „Tasuj” zaczyna od nowa' : 'Oznaczono jako trudne'); return; }
@@ -210,27 +242,76 @@ function checkTyped(e) {
   if (!queue.length) return;
   const h = cur(), fb = $('#fzFb');
   if (typed) { mark(typed.ok); return; }           // drugi Enter = dalej
+  if (st.typeDir === 'td') return checkDef(h);
   const v = $('#fzInput').value; if (!v.trim()) return;
   const r = checkAnswer(v, h.id, index);
-  typed = { ok: r.correct };
+  typed = { ok: r.correct }; tally(r.correct);
   setFlip(true);
   fb.className = 'fz-fb ' + (r.correct ? 'ok' : 'no');
   fb.textContent = r.correct ? (r.exact ? 'Dobrze!' : `Dobrze (${r.note || 'drobna różnica'}) – poprawnie: ${h.termin}`) : `Źle. Poprawnie: ${h.termin}` + (r.other ? ` (wpisano: ${byId[r.other].termin})` : '');
   fb.textContent += ' · Enter – dalej';
 }
-function reveal() { if (!queue.length) return; typed = { ok: false }; setFlip(true); $('#fzFb').className = 'fz-fb no'; $('#fzFb').textContent = `Poprawnie: ${cur().termin} · Enter – dalej`; }
+function reveal() {
+  if (!queue.length) return; const h = cur(); typed = { ok: false }; tally(false); setFlip(true); $('#fzFb').className = 'fz-fb no';
+  if (st.typeDir === 'td' && st.view === 'type') { $('#fzFb').textContent = 'Wzorcowa odpowiedź poniżej · Enter – dalej'; showModel(h, new Set()); }
+  else $('#fzFb').textContent = `Poprawnie: ${h.termin} · Enter – dalej`;
+  render(); setFlip(true, false);
+}
+function tally(ok) { const M = K(); M.tries = (M.tries || 0) + 1; if (ok) M.good = (M.good || 0) + 1; }
+
+// ---- Pojęcie → definicja: ocena po słowach kluczowych (bez polskich znaków, z tolerancją końcówek) ----
+const STOP = new Set(('a aby albo ale bez bo by co czy dla do gdy go i ich im jak jako jej jego jest juz ku lub m in ma maja miedzy moga moze na nad nie np o od oraz po pod podczas przez przed przy sa sie sobie ta tak takze tam te tego tej ten tez to tu tych tym tymi u w we wiec z za ze zwykle ktory ktora ktore ktorych ktorym ktorej ktorego ktora ' +
+  'jeden jedna jedno jednego jednej dwa dwie danego danej dany dana dane czyli tylko taki taka takie inny inna inne innego innej wszystkie wszystkich kazdy kazda czesc razem bardzo moze sam sama samo tego swoj swoja swoje mamy mozna').split(' '));
+const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
+const words = s => fold(s).split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !STOP.has(w));
+const stem = w => w.length <= 4 ? w : w.slice(0, Math.max(4, w.length - (w.length > 7 ? 3 : 2)));
+function wmatch(a, b) { const sa = stem(a), sb = stem(b); return sa === sb || a.startsWith(sb) || b.startsWith(sa); }
+export function gradeDef(text, h) {
+  const U = [...new Set(words(text))];
+  const score = src => { const keys = [...new Set(words(src).map(stem))]; const hit = keys.filter(k => U.some(u => wmatch(u, k))); return { keys, hit, r: keys.length ? hit.length / keys.length : 0 }; };
+  const a = score(h.definicja), b = h.prosto ? score(h.prosto) : { keys: [], hit: [], r: 0 };
+  const r = Math.max(a.r, b.r);
+  return { ok: r >= 0.5, ratio: r, hits: new Set([...a.hit, ...b.hit]), orig: a, simple: b };
+}
+function hl(src, hits) { return src.split(/(\s+)/).map(t => { const w = words(t)[0]; return w && [...hits].some(k => wmatch(w, k)) ? `<mark>${esc(t)}</mark>` : esc(t); }).join(''); }
+function showModel(h, hits) {
+  const m = $('#fzModel'); m.classList.remove('hidden');
+  m.innerHTML = `<div><small>Definicja</small> ${hl(h.definicja, hits)}</div>` + (h.prosto ? `<div><small>Prościej</small> ${hl(h.prosto, hits)}</div>` : '');
+  $('#fzOverride').classList.remove('hidden');
+}
+function checkDef(h) {
+  const v = $('#fzArea').value; if (!v.trim()) return;
+  const g = gradeDef(v, h); typed = { ok: g.ok, auto: g.ok, g }; tally(g.ok);
+  setFlip(true);
+  const fb = $('#fzFb'); fb.className = 'fz-fb ' + (g.ok ? 'ok' : 'no');
+  const pct = Math.round(100 * g.ratio);
+  fb.textContent = (g.ok ? `Zaliczone – trafione słowa kluczowe: ${pct}%` : `Za mało słów kluczowych (${pct}%, potrzeba 50%)`) + ' · możesz zmienić ocenę · Enter – dalej';
+  showModel(h, g.hits); render(); setFlip(true, false);
+}
+function override(ok) {
+  if (!typed) return; const M = K();
+  if (typed.ok !== ok) { if (ok) M.good = (M.good || 0) + 1; else M.good = Math.max(0, (M.good || 0) - 1); }
+  typed.ok = ok; const fb = $('#fzFb'); fb.className = 'fz-fb ' + (ok ? 'ok' : 'no');
+  fb.textContent = (ok ? 'Zaliczone (ręcznie)' : 'Niezaliczone (ręcznie)') + ' · Enter – dalej';
+  mark(ok);
+}
 let resetArmed = null;
 function reset() {
   const b = $('#fzReset');
   if (!resetArmed) { b.textContent = 'Na pewno? Kliknij ponownie'; resetArmed = setTimeout(() => { resetArmed = null; b.textContent = 'Wyzeruj postęp'; }, 3000); return; }
   clearTimeout(resetArmed); resetArmed = null; b.textContent = 'Wyzeruj postęp';
-  const v = st.view, d = st.dir; st = defaults(); st.view = v; st.dir = d; rebuild(); setFlip(false, false); render(); save(); toast('Postęp wyzerowany');
+  const v = st.view, d = st.dir, t = st.typeDir, sm = st.simple; st = defaults(); st.view = v; st.dir = d; st.typeDir = t; st.simple = sm; rebuild(); setFlip(false, false); render(); save(); toast('Postęp wyzerowany');
 }
 function toast(t) { const el = $('#fzToast'); el.textContent = t; el.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.add('hidden'), 1600); }
 
 function keys(e) {
   if (!active) return;
   const inInput = e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) && e.target.type !== 'checkbox';
+  if (e.target && e.target.id === 'fzArea') {
+    if (e.key === 'Escape') e.target.blur();
+    else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey || typed)) { e.preventDefault(); checkTyped(); }
+    return;
+  }
   if (inInput) { if (e.key === 'Escape') e.target.blur(); return; }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (st.view === 'list') return;
@@ -264,9 +345,13 @@ export async function mount(container) {
   index = buildIndex(H.map(h => ({ id: h.id, name: h.termin, syn: synonyms(h.termin) })));
   root = container; root.innerHTML = html + '<div id="fzToast" class="toast hidden"></div>';
   $('#fzSrc').textContent = data.zrodlo; $('#fzTotal').textContent = H.length;
-  st = load(); st.known = st.known.filter(id => byId[id]); st.hard = st.hard.filter(id => byId[id]); st.again = (st.again || []).filter(a => byId[a.id]);
+  st = load(); st.known = st.known.filter(id => byId[id]); st.hard = st.hard.filter(id => byId[id]); st.tm = st.tm || {}; st.posm = st.posm || {}; st.again = (st.again || []).filter(a => byId[a.id]);
   rebuild(); renderLetters();
-  document.querySelectorAll('#fzView button').forEach(b => b.onclick = () => { st.view = b.dataset.v; st.letter = null; typed = null; $('#fzFb').textContent = ''; $('#fzInput').value = ''; setFlip(false, false); renderLetters(); render(); save(); if (st.view === 'type') $('#fzInput').focus(); });
+  const switchMode = fn => { st.posm[modeKey()] = st.pos; fn(); st.pos = st.posm[modeKey()] || 0; st.again = []; rebuild(); st.letter = null; clearTyped(); setFlip(false, false); renderLetters(); render(); save(); };
+  document.querySelectorAll('#fzView button').forEach(b => b.onclick = () => { switchMode(() => { st.view = b.dataset.v; }); if (st.view === 'type') (st.typeDir === 'td' ? $('#fzArea') : $('#fzInput')).focus(); });
+  document.querySelectorAll('#fzTDir button').forEach(b => b.onclick = () => { switchMode(() => { st.typeDir = b.dataset.t; }); (st.typeDir === 'td' ? $('#fzArea') : $('#fzInput')).focus(); });
+  $('#fzSimple').onchange = () => { st.simple = $('#fzSimple').checked; render(); save(); };
+  $('#fzPass').onclick = () => override(true); $('#fzFail').onclick = () => override(false);
   document.querySelectorAll('#fzDir button').forEach(b => b.onclick = () => { st.dir = b.dataset.d; setFlip(false, false); render(); save(); });
   $('#fzHard').onchange = () => { st.onlyHard = $('#fzHard').checked; st.pos = 0; st.again = []; rebuild(); setFlip(false, false); render(); save(); };
   $('#fzPrev').onclick = () => go(-1); $('#fzNext').onclick = () => go(1); $('#fzFlip').onclick = flip;
@@ -285,6 +370,6 @@ export async function mount(container) {
 export function setActive(v) { active = v; }
 const api = {
   get state() { return st; }, get queue() { return queue; }, get pos() { return st.pos; }, get flipped() { return flipped; }, get current() { return cur(); },
-  get count() { return H.length; }, get busy() { return busy; }, synonyms, checkTyped,
+  get count() { return H.length; }, get busy() { return busy; }, synonyms, checkTyped, gradeDef, get typed() { return typed; }, mode: () => modeKey(), stats: () => K(),
 };
 export { api };

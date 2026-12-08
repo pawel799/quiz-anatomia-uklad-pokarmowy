@@ -1,0 +1,327 @@
+[
+ {
+  "id": "p_trzon",
+  "name": "Trzon pęcherza",
+  "syn": [
+   "trzon"
+  ],
+  "parents": [
+   "Pęcherz moczowy"
+  ],
+  "region": "pecherz",
+  "group": "Części pęcherza",
+  "color": "#d98a6a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "czesci"
+ },
+ {
+  "id": "p_dno",
+  "name": "Dno pęcherza",
+  "syn": [
+   "dno"
+  ],
+  "parents": [
+   "Pęcherz moczowy"
+  ],
+  "region": "pecherz",
+  "group": "Części pęcherza",
+  "color": "#b8664c",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "czesci"
+ },
+ {
+  "id": "p_szczyt",
+  "name": "Szczyt pęcherza",
+  "syn": [
+   "szczyt",
+   "wierzchołek pęcherza"
+  ],
+  "parents": [
+   "Pęcherz moczowy"
+  ],
+  "region": "pecherz",
+  "group": "Części pęcherza",
+  "color": "#e8b090",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "czesci"
+ },
+ {
+  "id": "p_szyjka",
+  "name": "Szyjka pęcherza",
+  "syn": [
+   "szyjka"
+  ],
+  "parents": [
+   "Pęcherz moczowy"
+  ],
+  "region": "pecherz",
+  "group": "Części pęcherza",
+  "color": "#a0503c",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "czesci"
+ },
+ {
+  "id": "bl_miesniowa",
+  "name": "Błona mięśniowa pęcherza",
+  "syn": [
+   "błona mięśniowa",
+   "mięsień wypieracz",
+   "wypieracz"
+  ],
+  "parents": [
+   "Pęcherz moczowy"
+  ],
+  "region": "pecherz",
+  "group": "Ściana i wnętrze",
+  "color": "#c7745c",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "wnetrze"
+ },
+ {
+  "id": "bl_sluzowa",
+  "name": "Błona śluzowa pęcherza (fałdy)",
+  "syn": [
+   "błona śluzowa",
+   "fałdy błony śluzowej",
+   "fałdy pęcherza"
+  ],
+  "parents": [
+   "Pęcherz moczowy"
+  ],
+  "region": "pecherz",
+  "group": "Ściana i wnętrze",
+  "color": "#f0b4a0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "wnetrze"
+ },
+ {
+  "id": "trojkat",
+  "name": "Trójkąt pęcherza",
+  "syn": [
+   "trójkąt pęcherzowy",
+   "trójkąt Lieutauda"
+  ],
+  "parents": [
+   "Pęcherz moczowy"
+  ],
+  "region": "pecherz",
+  "group": "Ściana i wnętrze",
+  "color": "#f5d6a0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Gładkie pole błony śluzowej między ujściami moczowodów a ujściem wewnętrznym cewki moczowej.",
+  "view": "wnetrze"
+ },
+ {
+  "id": "ujscia_moczowodow",
+  "name": "Ujście moczowodu",
+  "syn": [
+   "ujścia moczowodów",
+   "ujście moczowodowe"
+  ],
+  "parents": [
+   "Pęcherz moczowy"
+  ],
+  "region": "pecherz",
+  "group": "Ściana i wnętrze",
+  "color": "#7a3b8f",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ],
+  "sideNames": {
+   "R": "prawe",
+   "L": "lewe"
+  },
+  "view": "wnetrze"
+ },
+ {
+  "id": "ujscie_cewki",
+  "name": "Ujście wewnętrzne cewki moczowej",
+  "syn": [
+   "ujście wewnętrzne cewki",
+   "ujście cewki"
+  ],
+  "parents": [
+   "Pęcherz moczowy"
+  ],
+  "region": "pecherz",
+  "group": "Ściana i wnętrze",
+  "color": "#3f6fb0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "wnetrze"
+ },
+ {
+  "id": "prostata",
+  "name": "Gruczoł krokowy",
+  "syn": [
+   "prostata",
+   "stercz"
+  ],
+  "parents": [],
+  "region": "okolica",
+  "group": "Narządy sąsiednie",
+  "color": "#c99a6a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "cewka_sterczowa",
+  "name": "Cewka moczowa – część sterczowa",
+  "syn": [
+   "część sterczowa cewki",
+   "cewka sterczowa",
+   "cewka moczowa"
+  ],
+  "parents": [],
+  "region": "okolica",
+  "group": "Narządy sąsiednie",
+  "color": "#e9d27f",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "pecherzyki_nasienne",
+  "name": "Pęcherzyki nasienne",
+  "syn": [
+   "pęcherzyk nasienny"
+  ],
+  "parents": [],
+  "region": "okolica",
+  "group": "Narządy sąsiednie",
+  "color": "#b6a35a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ],
+  "sideNames": {
+   "R": "prawy",
+   "L": "lewy"
+  }
+ },
+ {
+  "id": "nasieniowody",
+  "name": "Nasieniowód",
+  "syn": [
+   "nasieniowody"
+  ],
+  "parents": [],
+  "region": "okolica",
+  "group": "Narządy sąsiednie",
+  "color": "#d7c9a0",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ],
+  "sideNames": {
+   "R": "prawy",
+   "L": "lewy"
+  }
+ },
+ {
+  "id": "moczowody",
+  "name": "Moczowód",
+  "syn": [
+   "moczowody"
+  ],
+  "parents": [],
+  "region": "okolica",
+  "group": "Narządy sąsiednie",
+  "color": "#efd77c",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ],
+  "sideNames": {
+   "R": "prawy",
+   "L": "lewy"
+  }
+ }
+]

@@ -1,0 +1,212 @@
+[
+ {
+  "id": "oskrzelik_koncowy",
+  "name": "Oskrzelik końcowy",
+  "syn": [
+   "oskrzelik terminalny"
+  ],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi oddechowe",
+  "color": "#d7c2a6",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "oskrzeliki_oddechowe",
+  "name": "Oskrzeliki oddechowe",
+  "syn": [
+   "oskrzelik oddechowy"
+  ],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi oddechowe",
+  "color": "#e3cdb0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "pecherzyki",
+  "name": "Pęcherzyki płucne",
+  "syn": [
+   "pęcherzyk płucny",
+   "pęcherzyki"
+  ],
+  "parents": [],
+  "region": "pecherzyki",
+  "group": "Pęcherzyki",
+  "color": "#f3b9b0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Pokazane na ścianach oskrzelików oddechowych i w otwartym woreczku pęcherzykowym (z prawej)."
+ },
+ {
+  "id": "woreczki",
+  "name": "Woreczki pęcherzykowe",
+  "syn": [
+   "woreczek pęcherzykowy"
+  ],
+  "parents": [],
+  "region": "pecherzyki",
+  "group": "Pęcherzyki",
+  "color": "#eaa49b",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "A",
+   "B",
+   "C"
+  ],
+  "sideNames": {
+   "A": "1",
+   "B": "2",
+   "C": "3"
+  }
+ },
+ {
+  "id": "t_plucna",
+  "name": "Tętnica płucna (gałęzie)",
+  "syn": [
+   "gałęzie tętnicy płucnej",
+   "tętnica płucna",
+   "tętniczka płucna"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#4a6cc8",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Doprowadza krew odtlenowaną z prawej komory do sieci naczyń włosowatych pęcherzyków."
+ },
+ {
+  "id": "z_plucna",
+  "name": "Żyła płucna",
+  "syn": [
+   "żyłka płucna",
+   "gałęzie żyły płucnej"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#c8423a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Odprowadza krew utlenowaną do lewego przedsionka."
+ },
+ {
+  "id": "mm_gladka",
+  "name": "Mięśniówka gładka",
+  "syn": [
+   "mięśnie gładkie",
+   "mięśnie gładkie oskrzelików"
+  ],
+  "parents": [],
+  "region": "sciana",
+  "group": "Ściana i sieć",
+  "color": "#b5655a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "wl_sprezyste",
+  "name": "Włókna sprężyste",
+  "syn": [
+   "włókna elastyczne",
+   "włókna sprężyste pęcherzyków"
+  ],
+  "parents": [],
+  "region": "sciana",
+  "group": "Ściana i sieć",
+  "color": "#e4c64a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "sploty",
+  "name": "Sploty naczyń włosowatych",
+  "syn": [
+   "naczynia włosowate",
+   "sieć naczyń włosowatych",
+   "kapilary"
+  ],
+  "parents": [],
+  "region": "sciana",
+  "group": "Ściana i sieć",
+  "color": "#8a3fa0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "makrofagi",
+  "name": "Makrofagi pęcherzykowe",
+  "syn": [
+   "makrofag",
+   "komórki pyłowe",
+   "makrofagi"
+  ],
+  "parents": [],
+  "region": "pecherzyki",
+  "group": "Pęcherzyki",
+  "color": "#6d8f3a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ }
+]

@@ -1,0 +1,966 @@
+[
+ {
+  "id": "ch_tarczowata",
+  "name": "Chrząstka tarczowata",
+  "syn": [
+   "tarczowata"
+  ],
+  "parents": [
+   "Krtań"
+  ],
+  "region": "krtan",
+  "group": "Krtań",
+  "color": "#cfe0e8",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "ch_pierscieniowata",
+  "name": "Chrząstka pierścieniowata",
+  "syn": [
+   "pierścieniowata"
+  ],
+  "parents": [
+   "Krtań"
+  ],
+  "region": "krtan",
+  "group": "Krtań",
+  "color": "#b9d3df",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "ch_nalewkowate",
+  "name": "Chrząstki nalewkowate",
+  "syn": [
+   "chrząstka nalewkowata",
+   "nalewkowate"
+  ],
+  "parents": [
+   "Krtań"
+  ],
+  "region": "krtan",
+  "group": "Krtań",
+  "color": "#9cc0d2",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ],
+  "sideNames": {
+   "R": "prawa",
+   "L": "lewa"
+  }
+ },
+ {
+  "id": "naglosnia",
+  "name": "Nagłośnia (chrząstka nagłośniowa)",
+  "syn": [
+   "nagłośnia",
+   "chrząstka nagłośniowa",
+   "nagłośniowa"
+  ],
+  "parents": [
+   "Krtań"
+  ],
+  "region": "krtan",
+  "group": "Krtań",
+  "color": "#e8d88f",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "przedsionek_krtani",
+  "name": "Przedsionek krtani",
+  "syn": [
+   "przedsionek"
+  ],
+  "parents": [
+   "Krtań"
+  ],
+  "region": "krtan",
+  "group": "Krtań",
+  "color": "#f3c1c1",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Przestrzeń od wejścia do krtani do fałdów przedsionkowych (model przestrzeni powietrznej)."
+ },
+ {
+  "id": "fald_przedsionkowy",
+  "name": "Fałd przedsionkowy",
+  "syn": [
+   "fałdy przedsionkowe",
+   "fałd głosowy rzekomy",
+   "struna głosowa rzekoma"
+  ],
+  "parents": [
+   "Krtań"
+  ],
+  "region": "krtan",
+  "group": "Krtań",
+  "color": "#e59a8f",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ],
+  "sideNames": {
+   "R": "prawy",
+   "L": "lewy"
+  }
+ },
+ {
+  "id": "fald_glosowy",
+  "name": "Fałd głosowy",
+  "syn": [
+   "fałdy głosowe",
+   "struna głosowa",
+   "struny głosowe"
+  ],
+  "parents": [
+   "Krtań"
+  ],
+  "region": "krtan",
+  "group": "Krtań",
+  "color": "#f5f0e0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ],
+  "sideNames": {
+   "R": "prawy",
+   "L": "lewy"
+  }
+ },
+ {
+  "id": "jama_podglosniowa",
+  "name": "Jama podgłośniowa",
+  "syn": [
+   "podgłośnia"
+  ],
+  "parents": [
+   "Krtań"
+  ],
+  "region": "krtan",
+  "group": "Krtań",
+  "color": "#f0d2b8",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Przestrzeń poniżej fałdów głosowych do dolnego brzegu chrząstki pierścieniowatej (model przestrzeni powietrznej)."
+ },
+ {
+  "id": "tchawica",
+  "name": "Tchawica",
+  "syn": [],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi oddechowe",
+  "color": "#d7e6ee",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "blona_zewn_tchawicy",
+  "name": "Błona zewnętrzna tchawicy",
+  "syn": [
+   "przydanka tchawicy",
+   "błona zewnętrzna"
+  ],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi oddechowe",
+  "color": "#c8b59a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Pokazana jako powłoka na dolnym odcinku tchawicy (model uproszczony)."
+ },
+ {
+  "id": "oskrzele_glowne",
+  "name": "Oskrzele główne",
+  "syn": [
+   "oskrzela główne",
+   "oskrzele główne prawe",
+   "oskrzele główne lewe"
+  ],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi oddechowe",
+  "color": "#b9d0e6",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ],
+  "sideNames": {
+   "R": "prawa",
+   "L": "lewa"
+  }
+ },
+ {
+  "id": "oskrzele_gorne",
+  "name": "Oskrzele płatowe górne",
+  "syn": [
+   "oskrzela płatowe górne"
+  ],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi oddechowe",
+  "color": "#9fbfe0",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ],
+  "sideNames": {
+   "R": "prawa",
+   "L": "lewa"
+  }
+ },
+ {
+  "id": "oskrzele_srodkowe",
+  "name": "Oskrzele płatowe środkowe",
+  "syn": [
+   "oskrzela płatowe środkowe"
+  ],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi oddechowe",
+  "color": "#8fb3dc",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "oskrzele_dolne",
+  "name": "Oskrzele płatowe dolne",
+  "syn": [
+   "oskrzela płatowe dolne"
+  ],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi oddechowe",
+  "color": "#7fa7d6",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ],
+  "sideNames": {
+   "R": "prawa",
+   "L": "lewa"
+  }
+ },
+ {
+  "id": "pluco_prawe",
+  "name": "Płuco prawe",
+  "syn": [
+   "prawe płuco"
+  ],
+  "parents": [],
+  "region": "pluca",
+  "group": "Płuca",
+  "color": "#e9a7a0",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "pluca"
+ },
+ {
+  "id": "pluco_lewe",
+  "name": "Płuco lewe",
+  "syn": [
+   "lewe płuco"
+  ],
+  "parents": [],
+  "region": "pluca",
+  "group": "Płuca",
+  "color": "#e2a0b4",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "pluca"
+ },
+ {
+  "id": "plat_g_R",
+  "name": "Płat górny płuca prawego",
+  "syn": [
+   "płat górny prawy",
+   "prawy płat górny"
+  ],
+  "parents": [
+   "Płuco prawe"
+  ],
+  "region": "pluca",
+  "group": "Płaty płuc",
+  "color": "#e8b0a0",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "platy"
+ },
+ {
+  "id": "plat_s_R",
+  "name": "Płat środkowy płuca prawego",
+  "syn": [
+   "płat środkowy prawy",
+   "prawy płat środkowy"
+  ],
+  "parents": [
+   "Płuco prawe"
+  ],
+  "region": "pluca",
+  "group": "Płaty płuc",
+  "color": "#b8d6a0",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "platy"
+ },
+ {
+  "id": "plat_d_R",
+  "name": "Płat dolny płuca prawego",
+  "syn": [
+   "płat dolny prawy",
+   "prawy płat dolny"
+  ],
+  "parents": [
+   "Płuco prawe"
+  ],
+  "region": "pluca",
+  "group": "Płaty płuc",
+  "color": "#a0bce0",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "platy"
+ },
+ {
+  "id": "plat_g_L",
+  "name": "Płat górny płuca lewego",
+  "syn": [
+   "płat górny lewy",
+   "lewy płat górny"
+  ],
+  "parents": [
+   "Płuco lewe"
+  ],
+  "region": "pluca",
+  "group": "Płaty płuc",
+  "color": "#e8b0a0",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "platy"
+ },
+ {
+  "id": "plat_d_L",
+  "name": "Płat dolny płuca lewego",
+  "syn": [
+   "płat dolny lewy",
+   "lewy płat dolny"
+  ],
+  "parents": [
+   "Płuco lewe"
+  ],
+  "region": "pluca",
+  "group": "Płaty płuc",
+  "color": "#a0bce0",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "platy"
+ },
+ {
+  "id": "seg_R_S1",
+  "name": "Segment szczytowy (S1) płuca prawego",
+  "syn": [
+   "S1 prawe",
+   "S1 płuca prawego",
+   "Segment szczytowy prawe",
+   "Segment szczytowy S1 prawe"
+  ],
+  "parents": [
+   "Płat górny płuca prawego"
+  ],
+  "region": "pluca",
+  "group": "Segmenty płuc",
+  "color": "#e8a0a0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "seg_R_S2",
+  "name": "Segment tylny (S2) płuca prawego",
+  "syn": [
+   "S2 prawe",
+   "S2 płuca prawego",
+   "Segment tylny prawe",
+   "Segment tylny S2 prawe"
+  ],
+  "parents": [
+   "Płat górny płuca prawego"
+  ],
+  "region": "pluca",
+  "group": "Segmenty płuc",
+  "color": "#9fc6e8",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "seg_R_S3",
+  "name": "Segment przedni (S3) płuca prawego",
+  "syn": [
+   "S3 prawe",
+   "S3 płuca prawego",
+   "Segment przedni prawe",
+   "Segment przedni S3 prawe"
+  ],
+  "parents": [
+   "Płat górny płuca prawego"
+  ],
+  "region": "pluca",
+  "group": "Segmenty płuc",
+  "color": "#b6dca0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "seg_R_S4",
+  "name": "Segment boczny (S4) płuca prawego",
+  "syn": [
+   "S4 prawe",
+   "S4 płuca prawego",
+   "Segment boczny prawe",
+   "Segment boczny S4 prawe"
+  ],
+  "parents": [
+   "Płat środkowy płuca prawego"
+  ],
+  "region": "pluca",
+  "group": "Segmenty płuc",
+  "color": "#e8cf8f",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "seg_R_S5",
+  "name": "Segment przyśrodkowy (S5) płuca prawego",
+  "syn": [
+   "S5 prawe",
+   "S5 płuca prawego",
+   "Segment przyśrodkowy prawe",
+   "Segment przyśrodkowy S5 prawe"
+  ],
+  "parents": [
+   "Płat środkowy płuca prawego"
+  ],
+  "region": "pluca",
+  "group": "Segmenty płuc",
+  "color": "#c7a8e0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "seg_R_S6",
+  "name": "Segment górny (S6) płuca prawego",
+  "syn": [
+   "S6 prawe",
+   "S6 płuca prawego",
+   "Segment górny prawe",
+   "Segment górny S6 prawe"
+  ],
+  "parents": [
+   "Płat dolny płuca prawego"
+  ],
+  "region": "pluca",
+  "group": "Segmenty płuc",
+  "color": "#8fd6cf",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "seg_R_S8",
+  "name": "Segment podstawny przedni (S8) płuca prawego",
+  "syn": [
+   "S8 prawe",
+   "S8 płuca prawego",
+   "Segment podstawny przedni prawe",
+   "Segment podstawny przedni S8 prawe"
+  ],
+  "parents": [
+   "Płat dolny płuca prawego"
+  ],
+  "region": "pluca",
+  "group": "Segmenty płuc",
+  "color": "#f0b88a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "seg_R_S9",
+  "name": "Segment podstawny boczny (S9) płuca prawego",
+  "syn": [
+   "S9 prawe",
+   "S9 płuca prawego",
+   "Segment podstawny boczny prawe",
+   "Segment podstawny boczny S9 prawe"
+  ],
+  "parents": [
+   "Płat dolny płuca prawego"
+  ],
+  "region": "pluca",
+  "group": "Segmenty płuc",
+  "color": "#a8b4e8",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "seg_L_S1_2",
+  "name": "Segment szczytowo-tylny (S1+2) płuca lewego",
+  "syn": [
+   "S1+2 lewe",
+   "S1+2 płuca lewego",
+   "Segment szczytowo-tylny lewe",
+   "Segment szczytowo-tylny S1+2 lewe"
+  ],
+  "parents": [
+   "Płat górny płuca lewego"
+  ],
+  "region": "pluca",
+  "group": "Segmenty płuc",
+  "color": "#dca0c8",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "seg_L_S3",
+  "name": "Segment przedni (S3) płuca lewego",
+  "syn": [
+   "S3 lewe",
+   "S3 płuca lewego",
+   "Segment przedni lewe",
+   "Segment przedni S3 lewe"
+  ],
+  "parents": [
+   "Płat górny płuca lewego"
+  ],
+  "region": "pluca",
+  "group": "Segmenty płuc",
+  "color": "#cfe08f",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "seg_L_S4",
+  "name": "Segment języczkowy górny (S4) płuca lewego",
+  "syn": [
+   "S4 lewe",
+   "S4 płuca lewego",
+   "Segment języczkowy górny lewe",
+   "Segment języczkowy górny S4 lewe"
+  ],
+  "parents": [
+   "Płat górny płuca lewego"
+  ],
+  "region": "pluca",
+  "group": "Segmenty płuc",
+  "color": "#e8a0a0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "seg_L_S5",
+  "name": "Segment języczkowy dolny (S5) płuca lewego",
+  "syn": [
+   "S5 lewe",
+   "S5 płuca lewego",
+   "Segment języczkowy dolny lewe",
+   "Segment języczkowy dolny S5 lewe"
+  ],
+  "parents": [
+   "Płat górny płuca lewego"
+  ],
+  "region": "pluca",
+  "group": "Segmenty płuc",
+  "color": "#9fc6e8",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "seg_L_S6",
+  "name": "Segment górny (S6) płuca lewego",
+  "syn": [
+   "S6 lewe",
+   "S6 płuca lewego",
+   "Segment górny lewe",
+   "Segment górny S6 lewe"
+  ],
+  "parents": [
+   "Płat dolny płuca lewego"
+  ],
+  "region": "pluca",
+  "group": "Segmenty płuc",
+  "color": "#b6dca0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "seg_L_S7_8",
+  "name": "Segment podstawny przednio-przyśrodkowy (S7+8) płuca lewego",
+  "syn": [
+   "S7+8 lewe",
+   "S7+8 płuca lewego",
+   "Segment podstawny przednio-przyśrodkowy lewe",
+   "Segment podstawny przednio-przyśrodkowy S7+8 lewe"
+  ],
+  "parents": [
+   "Płat dolny płuca lewego"
+  ],
+  "region": "pluca",
+  "group": "Segmenty płuc",
+  "color": "#e8cf8f",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "seg_L_S9",
+  "name": "Segment podstawny boczny (S9) płuca lewego",
+  "syn": [
+   "S9 lewe",
+   "S9 płuca lewego",
+   "Segment podstawny boczny lewe",
+   "Segment podstawny boczny S9 lewe"
+  ],
+  "parents": [
+   "Płat dolny płuca lewego"
+  ],
+  "region": "pluca",
+  "group": "Segmenty płuc",
+  "color": "#c7a8e0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "view": "seg"
+ },
+ {
+  "id": "z_tarczowa_dolna",
+  "name": "Żyła tarczowa dolna",
+  "syn": [
+   "żyły tarczowe dolne"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#4d6fb8",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ],
+  "sideNames": {
+   "R": "prawa",
+   "L": "lewa"
+  },
+  "info": "Przebieg odtworzony schematycznie: od dolnego bieguna tarczycy do żyły ramienno-głowowej lewej."
+ },
+ {
+  "id": "t_podobojczykowa",
+  "name": "Tętnica podobojczykowa",
+  "syn": [
+   "tętnice podobojczykowe"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#d0473c",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ],
+  "sideNames": {
+   "R": "prawa",
+   "L": "lewa"
+  }
+ },
+ {
+  "id": "z_podobojczykowa",
+  "name": "Żyła podobojczykowa",
+  "syn": [
+   "żyły podobojczykowe"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#3f62b0",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ],
+  "sideNames": {
+   "R": "prawa",
+   "L": "lewa"
+  }
+ },
+ {
+  "id": "z_glowna_gorna",
+  "name": "Żyła główna górna",
+  "syn": [
+   "żyła czcza górna"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#2f56a8",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "pien_plucny",
+  "name": "Pień płucny",
+  "syn": [
+   "tętnica płucna"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#5a7fd6",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0) / BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ }
+]

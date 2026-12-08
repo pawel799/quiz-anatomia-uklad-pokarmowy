@@ -3,6 +3,7 @@ import { OrbitControls } from './vendor/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from './vendor/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from './vendor/jsm/libs/meshopt_decoder.module.js';
 import { normalize, checkAnswer, buildIndex } from './answer.js';
+import { COUNTS } from './liczby.js';
 
 const $ = (s) => document.querySelector(s);
 const FRONT = [0, 0.12, 1], BACK = [0, 0.12, -1];
@@ -42,14 +43,93 @@ const SYSTEMS = {
     title: 'Grzbiet języka i brodawki', json: 'data/grzbiet.json', glb: 'models/grzbiet.glb', ctx: 'models/grzbiet_ctx.glb', initDir: [0, 1, 0.75],
     regions: [['all', 'Wszystko']], presets: [['Z góry', [0, 1, 0.75]], ['Z przodu', [0, 0.35, 1]], ['Z boku', [1, 0.4, 0]], ['Od tyłu', [0, 0.6, -1]]],
   },
+  moczowy: {
+    title: 'Układ moczowy – topografia', json: 'data/moczowy.json', glb: 'models/moczowy.glb', ctx: 'models/moczowy_ctx.glb',
+    regions: [['all', 'Wszystko'], ['nerki', 'Nerki i nadnercza'], ['drogi', 'Drogi moczowe'], ['naczynia', 'Naczynia']],
+    presets: [['Przód', FRONT], ['Tył', BACK], ['Z prawej', [-1, 0.1, 0.2]]],
+  },
+  nerka: {
+    title: 'Nerka – przekrój', json: 'data/nerka.json', glb: 'models/nerka.glb', initDir: [0, 0, 1],
+    regions: [['all', 'Wszystko'], ['miazsz', 'Miąższ nerki'], ['drogi', 'Kielichy, miedniczka, zatoka'], ['naczynia', 'Naczynia']],
+    presets: [['Przekrój (przód)', [0, 0, 1]], ['Skos', [0.6, 0.3, 0.8]], ['Tył', [0, 0, -1]]],
+  },
+  nefron: {
+    title: 'Nefron i ciałko nerkowe (model K13)', json: 'data/nefron.json', glb: 'models/nefron.glb', ctx: 'models/nefron_ctx.glb', regionBySide: true, initDir: [0, 0.15, 1],
+    regions: [['all', 'Cały model'], ['A', 'A – Nerka'], ['B', 'B – Kora i rdzeń'], ['C', 'C – Płat nerki i nefrony'], ['D', 'D – Nefron'], ['E', 'E – Ciałko i kanaliki'], ['F', 'F – Ciałko nerkowe']],
+    presets: [['Przód', [0, 0.15, 1]], ['Skos', [0.6, 0.3, 0.8]], ['Z góry', [0, 1, 0.4]]],
+  },
+  pecherz: {
+    title: 'Pęcherz moczowy', json: 'data/pecherz.json', glb: 'models/pecherz.glb', ctx: 'models/pecherz_ctx.glb', initDir: [0.15, 0.2, 1],
+    views: [['wnetrze', 'Otwarty (wnętrze)'], ['czesci', 'Części pęcherza']],
+    regions: [['all', 'Wszystko'], ['pecherz', 'Pęcherz'], ['okolica', 'Narządy sąsiednie']],
+    presets: [['Przód', [0.15, 0.2, 1]], ['Z boku', [-1, 0.2, 0.1]], ['Tył', [0, 0.3, -1]], ['Od góry', [0, 1, 0.3]]],
+  },
+  zenski: {
+    title: 'Układ rozrodczy żeński', json: 'data/zenski.json', glb: 'models/zenski.glb', ctx: 'models/zenski_ctx.glb', initDir: [-1, 0.1, 0.05],
+    regions: [['all', 'Wszystko'], ['wewn', 'Narządy wewnętrzne'], ['zewn', 'Narządy zewnętrzne'], ['sasiednie', 'Narządy sąsiednie']],
+    presets: [['Przekrój (z prawej)', [-1, 0.1, 0.05]], ['Przód', [-0.3, 0.1, 1]], ['Z lewej', [1, 0.1, 0.05]], ['Od góry', [-0.2, 1, 0.3]]],
+  },
+  meski: {
+    title: 'Układ rozrodczy męski', json: 'data/meski.json', glb: 'models/meski.glb', ctx: 'models/meski_ctx.glb', initDir: [-1, 0.1, 0.05],
+    regions: [['all', 'Wszystko'], ['gonada', 'Jądro, drogi nasienne, gruczoły'], ['pracie', 'Prącie i moszna'], ['sasiednie', 'Narządy sąsiednie']],
+    presets: [['Przekrój (z prawej)', [-1, 0.1, 0.05]], ['Przód', [-0.3, 0.1, 1]], ['Z lewej', [1, 0.1, 0.05]]],
+  },
+  oddechowy: {
+    title: 'Układ oddechowy', json: 'data/oddechowy.json', glb: 'models/oddechowy.glb', ctx: 'models/oddechowy_ctx.glb', initDir: [0.1, 0.05, 1],
+    views: [['pluca', 'Płuca'], ['platy', 'Płaty'], ['seg', 'Segmenty']],
+    regions: [['all', 'Wszystko'], ['krtan', 'Krtań'], ['drogi', 'Tchawica i oskrzela'], ['pluca', 'Płuca'], ['naczynia', 'Naczynia']],
+    presets: [['Przód', [0.1, 0.05, 1]], ['Z prawej', [-1, 0.05, 0.1]], ['Z lewej', [1, 0.05, 0.1]], ['Tył', [0, 0.05, -1]]],
+  },
+  zaplodnienie: {
+    title: 'Zapłodnienie i pierwsze dni ciąży', json: 'data/zaplodnienie.json', glb: 'models/zaplodnienie.glb', ctx: 'models/zaplodnienie_ctx.glb', initDir: [0, 0, 1],
+    regions: [['all', 'Wszystko'], ['droga', 'Droga: jajnik → macica'], ['plemnik', 'Plemnik'], ['oocyt', 'Komórka jajowa']],
+    presets: [['Przód', [0, 0, 1]], ['Skos', [0.4, 0.3, 0.9]]],
+  },
+  hormony: {
+    title: 'Gruczoły dokrewne i hormony', json: 'data/hormony.json', glb: 'models/hormony.glb', ctx: 'models/hormony_ctx.glb', initDir: [0.15, 0.05, 1],
+    views: [['f', 'Kobieta'], ['m', 'Mężczyzna']],
+    regions: [['all', 'Całe ciało'], ['glowa', 'Głowa'], ['szyja', 'Szyja'], ['tulow', 'Klatka piersiowa'], ['brzuch', 'Jama brzuszna'], ['miednica', 'Miednica']],
+    presets: [['Przód', [0.15, 0.05, 1]], ['Z boku', [1, 0.05, 0.1]], ['Tył', [0, 0.05, -1]]],
+  },
+  pecherzyki: {
+    title: 'Pęcherzyki płucne', json: 'data/pecherzyki.json', glb: 'models/pecherzyki.glb', ctx: 'models/pecherzyki_ctx.glb', initDir: [0, 0.05, 1],
+    regions: [['all', 'Wszystko'], ['drogi', 'Oskrzeliki'], ['pecherzyki', 'Pęcherzyki i woreczki'], ['naczynia', 'Naczynia'], ['sciana', 'Mięśnie, włókna, sploty']],
+    presets: [['Przód', [0, 0.05, 1]], ['Skos', [0.6, 0.3, 0.8]], ['Tył', [0, 0.05, -1]]],
+  },
+  serce: {
+    title: 'Serce', json: 'data/serce.json', glb: 'models/serce.glb', ctx: 'models/serce_ctx.glb', initDir: [0.1, 0.1, 1],
+    regions: [['all', 'Wszystko'], ['jamy', 'Przedsionki, komory, przegroda'], ['wnetrze', 'Zastawki i aparat podzastawkowy'], ['naczynia', 'Naczynia']],
+    presets: [['Przód', [0.1, 0.1, 1]], ['Tył', [0, 0.1, -1]], ['Z lewej', [1, 0.2, 0.2]], ['Od góry', [0, 1, 0.3]]],
+  },
   miesniowy: {
     title: 'Układ mięśniowy', json: 'data/miesniowy.json', glb: 'models/miesniowy.glb', skeleton: 'models/szkielet.glb', layers: true,
     regions: [['all', 'Całe ciało'], ['glowa', 'Głowa'], ['szyja', 'Szyja'], ['tulow', 'Klatka piersiowa i brzuch'], ['grzbiet', 'Grzbiet'], ['kg', 'Kończyna górna'], ['kd', 'Kończyna dolna']],
     presets: [['Przód', FRONT], ['Tył', BACK]],
   },
 };
-const TABS = [['pokarmowy', 'Układ pokarmowy', ['pokarmowy']], ['watroba', 'Wątroba', ['watroba']], ['trzustka', 'Trzustka', ['trzustka']],
-  ['jama', 'Jama ustna i język', ['jama']], ['karta', 'Karta pracy: ściana, pierścień, język', ['sciana', 'pierscien', 'grzbiet']], ['miesniowy', 'Układ mięśniowy', ['miesniowy']], ['genetyka', 'Genetyka – fiszki', []]];
+// Działy na stronie głównej: [id, tytuł, systemy (podwidoki), grupa, krótki opis]
+const GROUPS = [['pokarmowy', 'Układ pokarmowy'], ['moczowy', 'Układ moczowy'], ['rozrodczy', 'Układ rozrodczy'], ['hormonalny', 'Układ hormonalny'],
+  ['oddechowy', 'Układ oddechowy'], ['krazenia', 'Układ krążenia'], ['miesniowy', 'Układ mięśniowy'], ['genetyka', 'Genetyka']];
+const TABS = [
+  ['pokarmowy', 'Układ pokarmowy', ['pokarmowy'], 'pokarmowy', 'Cały przewód pokarmowy z gruczołami'],
+  ['watroba', 'Wątroba', ['watroba'], 'pokarmowy', 'Płaty, segmenty, więzadła, naczynia, drogi żółciowe'],
+  ['trzustka', 'Trzustka', ['trzustka'], 'pokarmowy', 'Części trzustki, przewody, dwunastnica'],
+  ['jama', 'Jama ustna i język', ['jama'], 'pokarmowy', 'Podniebienie, ślinianki, język'],
+  ['karta', 'Karta pracy (pokarmowy)', ['sciana', 'pierscien', 'grzbiet'], 'pokarmowy', 'Ściana przewodu K23, pierścień Waldeyera, grzbiet języka'],
+  ['moczowy', 'Układ moczowy – topografia', ['moczowy'], 'moczowy', 'Nerki, nadnercza, moczowody, pęcherz, naczynia'],
+  ['nerka', 'Nerka – przekrój', ['nerka'], 'moczowy', 'Kora, rdzeń, kielichy, miedniczka'],
+  ['nefron', 'Nefron i ciałko nerkowe', ['nefron'], 'moczowy', 'Model K13: strefy A–F'],
+  ['pecherz', 'Pęcherz moczowy', ['pecherz'], 'moczowy', 'Trójkąt pęcherza, ujścia, gruczoł krokowy'],
+  ['zenski', 'Układ rozrodczy żeński', ['zenski'], 'rozrodczy', 'Miednica żeńska – przekrój pośrodkowy'],
+  ['meski', 'Układ rozrodczy męski', ['meski'], 'rozrodczy', 'Miednica męska – przekrój pośrodkowy'],
+  ['zaplodnienie', 'Zapłodnienie i pierwsze dni ciąży', ['zaplodnienie'], 'rozrodczy', 'Od owulacji do zagnieżdżenia; plemnik i komórka jajowa'],
+  ['hormony', 'Gruczoły i hormony', ['hormony'], 'hormonalny', 'Gruczoły dokrewne i ich hormony'],
+  ['oddechowy', 'Układ oddechowy', ['oddechowy'], 'oddechowy', 'Krtań, tchawica, oskrzela, płuca i segmenty'],
+  ['pecherzyki', 'Pęcherzyki płucne', ['pecherzyki'], 'oddechowy', 'Oskrzeliki, pęcherzyki, naczynia'],
+  ['serce', 'Serce', ['serce'], 'krazenia', 'Jamy serca, zastawki, naczynia'],
+  ['miesniowy', 'Układ mięśniowy', ['miesniowy'], 'miesniowy', 'Mięśnie opisane na rycinach'],
+  ['genetyka', 'Genetyka – fiszki', [], 'genetyka', '200 pojęć z genetyki'],
+];
 const SUBNAMES = { sciana: 'Ściana przewodu (4 odcinki)', pierscien: 'Pierścień limfatyczny gardła', grzbiet: 'Grzbiet języka i brodawki' };
 const viewState = {}, optState = {};
 for (const [k, c] of Object.entries(SYSTEMS)) { if (c.views) viewState[k] = c.views[0][0]; optState[k] = {}; for (const o of c.opts || []) optState[k][o[0]] = o[2]; }
@@ -125,7 +205,8 @@ async function loadSystem(name) {
         const vc = !!o.geometry.attributes.color;
         o.material = new THREE.MeshStandardMaterial({ color: vc ? 0xffffff : 0xd8c8c0, vertexColors: vc, roughness: 0.7, side: THREE.DoubleSide,
           transparent: glass, opacity: glass ? 0.28 : 1, depthWrite: !glass });
-        o.renderOrder = glass ? 3 : 0; o.geometry.computeVertexNormals(); } });
+        o.renderOrder = glass ? 3 : 0; o.geometry.computeVertexNormals();
+        const vm = /__v_(\w+)/.exec(o.name) || /__v_(\w+)/.exec(o.parent && o.parent.name || ''); if (vm) o.userData.ctxView = vm[1]; } });
       cx.scene.updateMatrixWorld(true); L.ctx.push(cx.scene); scene.add(cx.scene);
     } catch (e) { console.warn('kontekst', e); }
   }
@@ -149,7 +230,7 @@ async function setSystem(name) {
   for (const [k, v] of Object.entries(loaded)) { v.root.visible = k === name; if (v.skel) v.skel.visible = k === name && $('#optSkel').checked; for (const c of v.ctx || []) c.visible = k === name; }
   const cfg = SYSTEMS[name];
   const tab = TABS.find(t => t[2].includes(name));
-  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab[0]));
+  $('#secTitle').textContent = tab[1];
   $('#subtabs').classList.toggle('hidden', tab[2].length < 2);
   $('#subtabs').innerHTML = tab[2].length < 2 ? '' : tab[2].map(k => `<button data-sys="${k}" class="${k === name ? 'active' : ''}">${SUBNAMES[k]}</button>`).join('');
   $('#subtabs').querySelectorAll('button').forEach(b => b.onclick = () => setSystem(b.dataset.sys).catch(err));
@@ -206,6 +287,7 @@ function applyVisuals() {
     for (const mesh of o.meshes) mesh.renderOrder = opacity < 1 ? 2 : 0;
   }
   const L = loaded[sys]; if (L && L.skel) L.skel.visible = $('#optSkel').checked;
+  if (L) for (const c of L.ctx) c.traverse(o => { if (o.isMesh && o.userData.ctxView) o.visible = o.userData.ctxView === viewState[sys]; });
   updateTreeState(); updateHiddenList();
 }
 fadeEl.addEventListener('input', applyVisuals);
@@ -420,7 +502,7 @@ function showInfo(id) {
   $('#iClose').onclick = () => { if (mode === 'learn') select(null); else info.classList.add('hidden'); };
 }
 document.addEventListener('keydown', e => {
-  if (fzOn) return;
+  if (fzOn || homeOn) return;
   const typing = document.activeElement && ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName) && document.activeElement.type !== 'range' && document.activeElement.type !== 'checkbox';
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); undo(); if (selected && mode === 'learn') showInfo(selected); return; }
   if (typing) return;
@@ -489,21 +571,86 @@ function setRegion(r) {
   if (selected && !shown(byId[selected].meta)) select(null);
   applyVisuals(); frame(visibleIds());
 }
-$('#tabs').innerHTML = TABS.map(([k, t]) => `<button data-tab="${k}">${t}</button>`).join('');
-document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
-  closeSide();
-  if (b.dataset.tab === 'genetyka') { openFiszki(); return; }
-  const t = TABS.find(t => t[0] === b.dataset.tab); open3d(t[2].includes(sys) ? sys : t[2][0]);
+window.addEventListener('hashchange', () => route());
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (!h) return openHome();
+  if (h === 'genetyka') return openFiszki();
+  if (SYSTEMS[h]) return (h !== sys || fzOn || homeOn || !init3d.p) ? open3d(h) : null;
+  const t = TABS.find(t => t[0] === h);
+  if (t && t[2].length) return open3d(t[2][0]);
+  return openHome();
+}
+function openTab(id) {
+  const t = TABS.find(t => t[0] === id); if (!t) return;
+  location.hash = t[2].length ? (t[2].includes(sys) ? sys : t[2][0]) : id;
+}
+
+// ---------- strona główna: kafelki w przewijanym sliderze ----------
+let homeOn = false, homeBuilt = false;
+function thumb(id) { return (window.__EMBED && window.__EMBED.thumbs && window.__EMBED.thumbs[id]) || `thumbs/${id}.jpg`; }
+function plural(n) { return n === 1 ? 'struktura' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'struktury' : 'struktur'; }
+function buildHome() {
+  homeBuilt = true;
+  $('#homeGroups').innerHTML = GROUPS.map(([g, t]) => `<button data-g="${g}">${t}</button>`).join('');
+  $('#track').innerHTML = TABS.map(([id, title, systems, g, line]) => {
+    const n = COUNTS[id] || 0, unit = id === 'genetyka' ? 'pojęć' : plural(n);
+    return `<button class="tile" data-tab="${id}" data-g="${g}"><span class="tile-img"><img src="${thumb(id)}" alt="" loading="lazy" draggable="false"></span>` +
+      `<span class="tile-g">${GROUPS.find(x => x[0] === g)[1]}</span><span class="tile-t">${title}</span><span class="tile-l">${line}</span>` +
+      `<span class="tile-n">${n} ${unit}${systems.length > 1 ? ` · ${systems.length} widoki` : ''}</span></button>`;
+  }).join('');
+  const track = $('#track');
+  track.querySelectorAll('.tile').forEach(b => b.onclick = e => { if (track.dataset.dragged === '1') { e.preventDefault(); return; } openTab(b.dataset.tab); });
+  $('#homeGroups').querySelectorAll('button').forEach(b => b.onclick = () => { const t = track.querySelector(`.tile[data-g="${b.dataset.g}"]`); if (t) track.scrollTo({ left: t.offsetLeft - track.offsetLeft - 4, behavior: smoothB() }); });
+  $('#slPrev').onclick = () => page(-1); $('#slNext').onclick = () => page(1);
+  // przeciąganie myszą (dotyk przewija natywnie)
+  let x0 = null, s0 = 0, moved = 0;
+  track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; x0 = e.clientX; s0 = track.scrollLeft; moved = 0; track.dataset.dragged = '0'; });
+  window.addEventListener('pointermove', e => { if (x0 == null) return; const dx = e.clientX - x0; moved = Math.max(moved, Math.abs(dx)); if (moved > 6) { track.classList.add('dragging'); track.scrollLeft = s0 - dx; } });
+  window.addEventListener('pointerup', () => { if (x0 == null) return; x0 = null; if (moved > 6) { track.dataset.dragged = '1'; track.classList.remove('dragging'); snapNearest(); setTimeout(() => { track.dataset.dragged = '0'; }, 50); } });
+  track.addEventListener('scroll', () => { clearTimeout(buildHome.t); buildHome.t = setTimeout(updDots, 60); }, { passive: true });
+  window.addEventListener('resize', () => { if (homeOn) updDots(); });
+}
+function smoothB() { return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
+function perPage() { const t = $('#track'), f = t.querySelector('.tile'); if (!f) return 1; const w = f.getBoundingClientRect().width + 14; return Math.max(1, Math.floor((t.clientWidth + 14) / w)); }
+function pages() { return Math.max(1, Math.ceil(TABS.length / perPage())); }
+function curPage() { const t = $('#track'); if (t.scrollLeft + t.clientWidth >= t.scrollWidth - 4) return pages() - 1; const f = t.querySelector('.tile'); const w = f.getBoundingClientRect().width + 14; return Math.round(t.scrollLeft / (w * perPage())); }
+function goPage(p) { const t = $('#track'), f = t.querySelector('.tile'), w = f.getBoundingClientRect().width + 14; p = Math.max(0, Math.min(pages() - 1, p)); t.scrollTo({ left: p * perPage() * w, behavior: smoothB() }); }
+function page(d) { goPage(curPage() + d); }
+function snapNearest() { const t = $('#track'), f = t.querySelector('.tile'), w = f.getBoundingClientRect().width + 14; t.scrollTo({ left: Math.round(t.scrollLeft / w) * w, behavior: smoothB() }); }
+function updDots() {
+  const n = pages(), c = curPage(), d = $('#slDots');
+  if (d.children.length !== n) { d.innerHTML = Array.from({ length: n }, (_, i) => `<button aria-label="Strona ${i + 1}" data-p="${i}"></button>`).join(''); d.querySelectorAll('button').forEach(b => b.onclick = () => goPage(+b.dataset.p)); }
+  [...d.children].forEach((b, i) => b.classList.toggle('active', i === c));
+  const t = $('#track'); $('#slPrev').disabled = t.scrollLeft <= 2; $('#slNext').disabled = t.scrollLeft + t.clientWidth >= t.scrollWidth - 2;
+  // aktywna grupa = grupa pierwszego widocznego kafelka
+  const first = [...t.querySelectorAll('.tile')].find(x => x.offsetLeft - t.offsetLeft + x.offsetWidth / 2 >= t.scrollLeft);
+  $('#homeGroups').querySelectorAll('button').forEach(b => b.classList.toggle('active', first && b.dataset.g === first.dataset.g));
+}
+function openHome() {
+  homeOn = true; fzOn = false; if (fzMod) fzMod.setActive(false);
+  document.body.classList.add('home-mode'); document.body.classList.remove('fz-mode');
+  $('#layout').classList.add('hidden'); $('#fiszki').classList.add('hidden'); $('#home').classList.remove('hidden');
+  document.title = 'Anatomia 3D – strona główna';
+  if (!homeBuilt) buildHome();
+  requestAnimationFrame(updDots);
+  window.__homeReady = true;
+}
+function leaveHome() { homeOn = false; document.body.classList.remove('home-mode'); $('#home').classList.add('hidden'); }
+document.addEventListener('keydown', e => {
+  if (!homeOn) return;
+  const tag = document.activeElement && document.activeElement.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); page(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); page(-1); }
 });
-window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'genetyka') openFiszki(); else if (SYSTEMS[h] && (h !== sys || fzOn)) open3d(h); });
+$('#homeBtn').onclick = () => { closeSide(); history.pushState(null, '', location.pathname + location.search + '#'); openHome(); };
 
 // ---------- zakładka „Genetyka – fiszki” (bez 3D, moduł ładowany dopiero przy otwarciu) ----------
 let fzOn = false, fzMod = null;
 async function openFiszki() {
-  fzOn = true; document.body.classList.add('fz-mode');
+  leaveHome(); fzOn = true; document.body.classList.add('fz-mode');
   $('#layout').classList.add('hidden'); $('#fiszki').classList.remove('hidden'); $('#subtabs').classList.add('hidden');
-  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === 'genetyka'));
-  { const t = document.querySelector('#tabs button[data-tab="genetyka"]'); if (t && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+  $('#secTitle').textContent = 'Genetyka – fiszki';
   document.title = 'Genetyka – fiszki (200 pojęć)';
   if (location.hash !== '#genetyka') history.replaceState(null, '', '#genetyka');
   try {
@@ -512,13 +659,13 @@ async function openFiszki() {
   } catch (e) { $('#fiszki').textContent = 'Błąd wczytywania fiszek: ' + e.message; console.error(e); }
 }
 function open3d(name) {
-  const wasFz = fzOn;
+  const wasFz = fzOn || homeOn; leaveHome();
   fzOn = false; document.body.classList.remove('fz-mode'); if (fzMod) fzMod.setActive(false);
   $('#fiszki').classList.add('hidden'); $('#layout').classList.remove('hidden');
   if (!init3d.p) return init3d(name);
   if (name === sys && wasFz) {
     const tab = TABS.find(t => t[2].includes(name));
-    document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab[0]));
+    $('#secTitle').textContent = tab[1];
     $('#subtabs').classList.toggle('hidden', tab[2].length < 2);
     document.title = `${SYSTEMS[name].title} 3D – quiz anatomiczny`;
     history.replaceState(null, '', '#' + name); resize(); return Promise.resolve();
@@ -659,7 +806,7 @@ function escapeHtml(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;
 
 // ---------- loop & start ----------
 function tick(now) {
-  if (fzOn) { requestAnimationFrame(tick); return; }
+  if (fzOn || homeOn) { requestAnimationFrame(tick); return; }
   if (fly) {
     const t = Math.min(1, (now - fly.t0) / fly.dur), k = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     controls.target.lerpVectors(fly.fromT, fly.toT, k); camera.position.lerpVectors(fly.fromP, fly.toP, k);
@@ -672,9 +819,8 @@ function err(e) { $('#loading').classList.remove('hidden'); $('#loading').textCo
 camera.position.set(0, 0, 2.2);
 requestAnimationFrame(tick);
 resize();
-const startSys = SYSTEMS[location.hash.slice(1)] ? location.hash.slice(1) : 'pokarmowy';
 function init3d(name) { if (!init3d.p) init3d.p = setSystem(name).then(hooks3d).catch(err); return init3d.p; }
-if (location.hash === '#genetyka') openFiszki(); else init3d(startSys);
+route();
 function hooks3d() {
   window.__app = {
     get byId() { return byId; }, get S() { return S; }, get sys() { return sys; }, get quiz() { return quiz; }, get selected() { return selected; },
@@ -698,6 +844,6 @@ function hooks3d() {
     },
     view: (az) => { const t = controls.target.clone(), d = camera.position.distanceTo(t); camera.position.set(t.x + d * Math.sin(az), t.y, t.z + d * Math.cos(az)); controls.update(); },
   };
-  window.__app.openFiszki = openFiszki; window.__app.open3d = open3d;
+  window.__app.openFiszki = openFiszki; window.__app.open3d = open3d; window.__app.openHome = openHome; window.__app.openTab = openTab;
   window.__ready = true;
 }

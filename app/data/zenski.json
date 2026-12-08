@@ -1,0 +1,501 @@
+[
+ {
+  "id": "jajnik",
+  "name": "Jajnik",
+  "syn": [
+   "jajniki"
+  ],
+  "parents": [],
+  "region": "wewn",
+  "group": "Narządy płciowe wewnętrzne",
+  "color": "#e9c27a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "jajowod",
+  "name": "Jajowód",
+  "syn": [
+   "jajowody",
+   "trąbka maciczna"
+  ],
+  "parents": [],
+  "region": "wewn",
+  "group": "Narządy płciowe wewnętrzne",
+  "color": "#e48fb0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "lejek",
+  "name": "Lejek jajowodu",
+  "syn": [
+   "lejek"
+  ],
+  "parents": [
+   "Jajowód"
+  ],
+  "region": "wewn",
+  "group": "Narządy płciowe wewnętrzne",
+  "color": "#d070a0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "strzepki",
+  "name": "Strzępki jajowodu",
+  "syn": [
+   "strzępki"
+  ],
+  "parents": [
+   "Jajowód"
+  ],
+  "region": "wewn",
+  "group": "Narządy płciowe wewnętrzne",
+  "color": "#b65a90",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "wiez_jajnika",
+  "name": "Więzadło właściwe jajnika",
+  "syn": [
+   "więzadło jajnika"
+  ],
+  "parents": [],
+  "region": "wewn",
+  "group": "Narządy płciowe wewnętrzne",
+  "color": "#8fb08a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "dno_macicy",
+  "name": "Dno macicy",
+  "syn": [
+   "dno"
+  ],
+  "parents": [
+   "Macica"
+  ],
+  "region": "wewn",
+  "group": "Narządy płciowe wewnętrzne",
+  "color": "#d0706a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "trzon_macicy",
+  "name": "Trzon macicy",
+  "syn": [
+   "trzon"
+  ],
+  "parents": [
+   "Macica"
+  ],
+  "region": "wewn",
+  "group": "Narządy płciowe wewnętrzne",
+  "color": "#c45f5a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "szyjka_macicy",
+  "name": "Szyjka macicy",
+  "syn": [
+   "szyjka"
+  ],
+  "parents": [
+   "Macica"
+  ],
+  "region": "wewn",
+  "group": "Narządy płciowe wewnętrzne",
+  "color": "#a84f4c",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "endometrium",
+  "name": "Błona śluzowa macicy",
+  "syn": [
+   "endometrium",
+   "błona śluzowa"
+  ],
+  "parents": [
+   "Macica"
+  ],
+  "region": "wewn",
+  "group": "Narządy płciowe wewnętrzne",
+  "color": "#f3a0a8",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "pochwa",
+  "name": "Pochwa",
+  "syn": [],
+  "parents": [],
+  "region": "wewn",
+  "group": "Narządy płciowe wewnętrzne",
+  "color": "#e3a39a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "sklepienie",
+  "name": "Sklepienie przednie pochwy",
+  "syn": [
+   "sklepienie pochwy"
+  ],
+  "parents": [
+   "Pochwa"
+  ],
+  "region": "wewn",
+  "group": "Narządy płciowe wewnętrzne",
+  "color": "#f0c070",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "ujscie_pochwy",
+  "name": "Ujście pochwy",
+  "syn": [
+   "wejście do pochwy"
+  ],
+  "parents": [
+   "Pochwa"
+  ],
+  "region": "zewn",
+  "group": "Narządy płciowe zewnętrzne",
+  "color": "#9a5ab0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "lechtaczka",
+  "name": "Łechtaczka",
+  "syn": [],
+  "parents": [],
+  "region": "zewn",
+  "group": "Narządy płciowe zewnętrzne",
+  "color": "#e07a9a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "wargi_mniejsze",
+  "name": "Wargi sromowe mniejsze",
+  "syn": [
+   "warga sromowa mniejsza"
+  ],
+  "parents": [],
+  "region": "zewn",
+  "group": "Narządy płciowe zewnętrzne",
+  "color": "#e8a8a0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "bartholin",
+  "name": "Gruczoł przedsionkowy większy (Bartholina)",
+  "syn": [
+   "gruczoł Bartholina",
+   "gruczoł przedsionkowy większy"
+  ],
+  "parents": [],
+  "region": "zewn",
+  "group": "Narządy płciowe zewnętrzne",
+  "color": "#8a7fc8",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "zyla_lechtaczki",
+  "name": "Żyła grzbietowa głęboka łechtaczki",
+  "syn": [
+   "żyła grzbietowa łechtaczki"
+  ],
+  "parents": [],
+  "region": "zewn",
+  "group": "Narządy płciowe zewnętrzne",
+  "color": "#3f62b0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "pecherz",
+  "name": "Pęcherz moczowy",
+  "syn": [
+   "pęcherz"
+  ],
+  "parents": [],
+  "region": "sasiednie",
+  "group": "Narządy sąsiednie",
+  "color": "#d9a06a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "cewka",
+  "name": "Cewka moczowa",
+  "syn": [
+   "cewka"
+  ],
+  "parents": [],
+  "region": "sasiednie",
+  "group": "Narządy sąsiednie",
+  "color": "#f0d84a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "ujscie_cewki",
+  "name": "Ujście zewnętrzne cewki moczowej",
+  "syn": [
+   "ujście cewki",
+   "ujście zewnętrzne cewki"
+  ],
+  "parents": [],
+  "region": "zewn",
+  "group": "Narządy płciowe zewnętrzne",
+  "color": "#3f8fb0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "kosc_lonowa",
+  "name": "Kość łonowa",
+  "syn": [
+   "kość łonowa lewa"
+  ],
+  "parents": [],
+  "region": "sasiednie",
+  "group": "Narządy sąsiednie",
+  "color": "#e9dfc6",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "spojenie",
+  "name": "Spojenie łonowe",
+  "syn": [
+   "spojenie"
+  ],
+  "parents": [],
+  "region": "sasiednie",
+  "group": "Narządy sąsiednie",
+  "color": "#9fc4d8",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "odbytnica",
+  "name": "Odbytnica",
+  "syn": [
+   "bańka odbytnicy"
+  ],
+  "parents": [],
+  "region": "sasiednie",
+  "group": "Narządy sąsiednie",
+  "color": "#b98a7a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "odbyt",
+  "name": "Odbyt (kanał odbytu)",
+  "syn": [
+   "odbyt",
+   "kanał odbytu"
+  ],
+  "parents": [],
+  "region": "sasiednie",
+  "group": "Narządy sąsiednie",
+  "color": "#9c6a5e",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "esica",
+  "name": "Esica",
+  "syn": [
+   "okrężnica esowata"
+  ],
+  "parents": [],
+  "region": "sasiednie",
+  "group": "Narządy sąsiednie",
+  "color": "#c9a06a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "n_biodrowe",
+  "name": "Naczynia biodrowe zewnętrzne",
+  "syn": [
+   "tętnica biodrowa zewnętrzna",
+   "żyła biodrowa zewnętrzna",
+   "naczynia biodrowe"
+  ],
+  "parents": [],
+  "region": "sasiednie",
+  "group": "Narządy sąsiednie",
+  "color": "#c0504a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model uproszczony (opracowanie własne) w miednicy BodyParts3D 4.0 (CC BY-SA 2.1 JP)",
+  "alt": null,
+  "sides": [
+   "A",
+   "V"
+  ],
+  "sideNames": {
+   "A": "tętnica",
+   "V": "żyła"
+  }
+ }
+]

@@ -1,0 +1,601 @@
+[
+ {
+  "id": "jajnik",
+  "name": "Jajnik",
+  "syn": [],
+  "parents": [],
+  "region": "droga",
+  "group": "Narządy",
+  "color": "#e9c27a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "pech_graafa",
+  "name": "Pęcherzyk dojrzały (Graafa)",
+  "syn": [
+   "pęcherzyk Graafa",
+   "pęcherzyk dojrzały"
+  ],
+  "parents": [
+   "Jajnik"
+  ],
+  "region": "droga",
+  "group": "Etapy (oś czasu)",
+  "color": "#f2dd9a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Etap 1: dojrzały pęcherzyk jajnikowy tuż przed owulacją."
+ },
+ {
+  "id": "pech_dojrzewajace",
+  "name": "Pęcherzyki dojrzewające",
+  "syn": [
+   "pęcherzyk dojrzewający",
+   "pęcherzyki jajnikowe"
+  ],
+  "parents": [
+   "Jajnik"
+  ],
+  "region": "droga",
+  "group": "Etapy (oś czasu)",
+  "color": "#f5eac0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "uwolniona",
+  "name": "Uwolniona komórka jajowa",
+  "syn": [
+   "owulacja",
+   "komórka jajowa uwolniona"
+  ],
+  "parents": [],
+  "region": "droga",
+  "group": "Etapy (oś czasu)",
+  "color": "#fbe3c8",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Etap 2: owulacja – komórka jajowa trafia do lejka jajowodu."
+ },
+ {
+  "id": "lejek",
+  "name": "Lejek jajowodu",
+  "syn": [
+   "lejek",
+   "strzępki"
+  ],
+  "parents": [
+   "Jajowód"
+  ],
+  "region": "droga",
+  "group": "Narządy",
+  "color": "#d070a0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "jajowod",
+  "name": "Jajowód",
+  "syn": [
+   "jajowody"
+  ],
+  "parents": [],
+  "region": "droga",
+  "group": "Narządy",
+  "color": "#e48fb0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "zaplodnienie",
+  "name": "Zapłodnienie",
+  "syn": [
+   "zapłodnienie w bańce jajowodu"
+  ],
+  "parents": [],
+  "region": "droga",
+  "group": "Etapy (oś czasu)",
+  "color": "#f7c46a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Etap 3: zwykle w bańce jajowodu, do ok. 24 h po owulacji."
+ },
+ {
+  "id": "zygota",
+  "name": "Zygota (ok. 30 h)",
+  "syn": [
+   "zygota",
+   "zygota 30 h"
+  ],
+  "parents": [],
+  "region": "droga",
+  "group": "Etapy (oś czasu)",
+  "color": "#f0a860",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Etap 4: zygota – po ok. 30 h pierwszy podział."
+ },
+ {
+  "id": "dzien23",
+  "name": "Bruzdkowanie: 2–3 dzień",
+  "syn": [
+   "2–3 dzień",
+   "2-3 dzień",
+   "dzień 2–3",
+   "bruzdkowanie",
+   "stadium 4 blastomerów"
+  ],
+  "parents": [],
+  "region": "droga",
+  "group": "Etapy (oś czasu)",
+  "color": "#e8904a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Etap 5: kolejne podziały (blastomery), zarodek wędruje jajowodem."
+ },
+ {
+  "id": "dzien4",
+  "name": "Morula: 4 dzień",
+  "syn": [
+   "4 dzień",
+   "dzień 4",
+   "morula"
+  ],
+  "parents": [],
+  "region": "droga",
+  "group": "Etapy (oś czasu)",
+  "color": "#d9783a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Etap 6: morula dociera do macicy."
+ },
+ {
+  "id": "blastocysta",
+  "name": "Blastocysta: 5 dzień",
+  "syn": [
+   "5 dzień",
+   "dzień 5",
+   "blastocysta",
+   "blastocysta 5 dzień"
+  ],
+  "parents": [],
+  "region": "droga",
+  "group": "Etapy (oś czasu)",
+  "color": "#c9682e",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Etap 7: blastocysta (trofoblast + węzeł zarodkowy) w jamie macicy."
+ },
+ {
+  "id": "zagniezdzenie",
+  "name": "Zagnieżdżenie: 7–8 dzień",
+  "syn": [
+   "zagnieżdżenie",
+   "implantacja",
+   "7–8 dzień",
+   "7-8 dzień",
+   "nidacja"
+  ],
+  "parents": [],
+  "region": "droga",
+  "group": "Etapy (oś czasu)",
+  "color": "#b0562a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Etap 8: blastocysta zagnieżdża się w błonie śluzowej macicy."
+ },
+ {
+  "id": "trzon",
+  "name": "Trzon macicy",
+  "syn": [
+   "trzon"
+  ],
+  "parents": [
+   "Macica"
+  ],
+  "region": "droga",
+  "group": "Narządy",
+  "color": "#c45f5a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "szyjka",
+  "name": "Szyjka macicy",
+  "syn": [
+   "szyjka"
+  ],
+  "parents": [
+   "Macica"
+  ],
+  "region": "droga",
+  "group": "Narządy",
+  "color": "#a84f4c",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "endometrium",
+  "name": "Błona śluzowa macicy",
+  "syn": [
+   "endometrium",
+   "błona śluzowa"
+  ],
+  "parents": [
+   "Macica"
+  ],
+  "region": "droga",
+  "group": "Narządy",
+  "color": "#f3a0a8",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "pochwa",
+  "name": "Pochwa",
+  "syn": [],
+  "parents": [],
+  "region": "droga",
+  "group": "Narządy",
+  "color": "#e3a39a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "akrosom",
+  "name": "Akrosom",
+  "syn": [
+   "akrosom plemnika"
+  ],
+  "parents": [
+   "Plemnik",
+   "Główka"
+  ],
+  "region": "plemnik",
+  "group": "Plemnik",
+  "color": "#7fb0e0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "glowka",
+  "name": "Główka plemnika",
+  "syn": [
+   "główka"
+  ],
+  "parents": [
+   "Plemnik"
+  ],
+  "region": "plemnik",
+  "group": "Plemnik",
+  "color": "#e8eef5",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "jadro_plemnika",
+  "name": "Jądro plemnika",
+  "syn": [
+   "jądro komórkowe plemnika"
+  ],
+  "parents": [
+   "Plemnik",
+   "Główka"
+  ],
+  "region": "plemnik",
+  "group": "Plemnik",
+  "color": "#4a5fa8",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "szyjka_plemnika",
+  "name": "Szyjka plemnika",
+  "syn": [],
+  "parents": [
+   "Plemnik"
+  ],
+  "region": "plemnik",
+  "group": "Plemnik",
+  "color": "#a0a8b8",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "wstawka",
+  "name": "Wstawka",
+  "syn": [
+   "wstawka plemnika",
+   "część środkowa"
+  ],
+  "parents": [
+   "Plemnik"
+  ],
+  "region": "plemnik",
+  "group": "Plemnik",
+  "color": "#c9b48a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "mitochondria",
+  "name": "Mitochondria (wstawki)",
+  "syn": [
+   "mitochondria",
+   "mitochondria plemnika"
+  ],
+  "parents": [
+   "Plemnik",
+   "Wstawka"
+  ],
+  "region": "plemnik",
+  "group": "Plemnik",
+  "color": "#d0603a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "witka",
+  "name": "Witka",
+  "syn": [
+   "witka plemnika",
+   "ogonek"
+  ],
+  "parents": [
+   "Plemnik"
+  ],
+  "region": "plemnik",
+  "group": "Plemnik",
+  "color": "#cfd6e0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "oslonka",
+  "name": "Osłonka przejrzysta",
+  "syn": [
+   "zona pellucida"
+  ],
+  "parents": [
+   "Komórka jajowa"
+  ],
+  "region": "oocyt",
+  "group": "Komórka jajowa",
+  "color": "#cfe6f0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "wieniec",
+  "name": "Wieniec promienisty",
+  "syn": [
+   "corona radiata",
+   "komórki wieńca promienistego"
+  ],
+  "parents": [
+   "Komórka jajowa"
+  ],
+  "region": "oocyt",
+  "group": "Komórka jajowa",
+  "color": "#e8c890",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "cytoplazma",
+  "name": "Cytoplazma komórki jajowej",
+  "syn": [
+   "cytoplazma",
+   "ooplazma"
+  ],
+  "parents": [
+   "Komórka jajowa"
+  ],
+  "region": "oocyt",
+  "group": "Komórka jajowa",
+  "color": "#f6dcc8",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "jadro_oocytu",
+  "name": "Jądro komórki jajowej",
+  "syn": [
+   "jądro",
+   "jądro komórkowe"
+  ],
+  "parents": [
+   "Komórka jajowa"
+  ],
+  "region": "oocyt",
+  "group": "Komórka jajowa",
+  "color": "#8a5fb0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "cialko",
+  "name": "Pierwsze ciałko kierunkowe",
+  "syn": [
+   "ciałko kierunkowe",
+   "ciałko biegunowe"
+  ],
+  "parents": [
+   "Komórka jajowa"
+  ],
+  "region": "oocyt",
+  "group": "Komórka jajowa",
+  "color": "#b0c870",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Model schematyczny (opracowanie własne wg ryciny podręcznikowej)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ }
+]

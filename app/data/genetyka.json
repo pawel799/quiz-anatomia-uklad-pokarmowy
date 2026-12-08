@@ -5,1002 +5,1202 @@
   {
    "id": 1,
    "termin": "Aberracja chromosomowa",
-   "definicja": "mutacja zmieniająca budowę lub liczbę chromosomów."
+   "definicja": "mutacja zmieniająca budowę lub liczbę chromosomów.",
+   "prosto": "Zmiana, która psuje budowę chromosomu albo zmienia liczbę chromosomów w komórce."
   },
   {
    "id": 2,
    "termin": "Adenina (A)",
-   "definicja": "zasada azotowa (puryna) występująca w DNA i RNA."
+   "definicja": "zasada azotowa (puryna) występująca w DNA i RNA.",
+   "prosto": "Jedna z czterech „liter” zapisu genetycznego, obecna zarówno w DNA, jak i w RNA."
   },
   {
    "id": 3,
    "termin": "Allel",
-   "definicja": "jedna z wersji tego samego genu."
+   "definicja": "jedna z wersji tego samego genu.",
+   "prosto": "Jeden z wariantów tego samego genu – np. wersja dająca oczy niebieskie albo brązowe."
   },
   {
    "id": 4,
    "termin": "Allel dominujący",
-   "definicja": "allel ujawniający się w fenotypie zarówno u homozygot, jak i heterozygot."
+   "definicja": "allel ujawniający się w fenotypie zarówno u homozygot, jak i heterozygot.",
+   "prosto": "Wariant genu, który „wygrywa” – widać jego efekt nawet wtedy, gdy mamy tylko jedną jego kopię."
   },
   {
    "id": 5,
    "termin": "Allel recesywny",
-   "definicja": "allel ujawniający się w fenotypie tylko u homozygot recesywnych."
+   "definicja": "allel ujawniający się w fenotypie tylko u homozygot recesywnych.",
+   "prosto": "Wariant genu, który „przegrywa” – jego efekt widać tylko wtedy, gdy mamy dwie takie same kopie."
   },
   {
    "id": 6,
    "termin": "Aminoacylo-tRNA",
-   "definicja": "cząsteczka tRNA połączona z odpowiednim aminokwasem."
+   "definicja": "cząsteczka tRNA połączona z odpowiednim aminokwasem.",
+   "prosto": "tRNA, które ma już przyczepiony swój aminokwas i jest gotowe dostarczyć go do budowy białka."
   },
   {
    "id": 7,
    "termin": "Antykodon",
-   "definicja": "trójka nukleotydów w tRNA komplementarna do kodonu w mRNA."
+   "definicja": "trójka nukleotydów w tRNA komplementarna do kodonu w mRNA.",
+   "prosto": "Trzy „litery” na tRNA, które pasują do trzech liter kodonu w mRNA jak klucz do zamka."
   },
   {
    "id": 8,
    "termin": "Antyrównoległość nici DNA",
-   "definicja": "przeciwny kierunek przebiegu obu nici w podwójnej helisie (5'→3' i 3'→5')."
+   "definicja": "przeciwny kierunek przebiegu obu nici w podwójnej helisie (5'→3' i 3'→5').",
+   "prosto": "Dwie nici DNA biegną w przeciwnych kierunkach – jedna „w górę”, druga „w dół”."
   },
   {
    "id": 9,
    "termin": "Autosomy",
-   "definicja": "wszystkie chromosomy z wyjątkiem chromosomów płci."
+   "definicja": "wszystkie chromosomy z wyjątkiem chromosomów płci.",
+   "prosto": "Wszystkie chromosomy oprócz tych, które decydują o płci (X i Y)."
   },
   {
    "id": 10,
    "termin": "Białka histonowe",
-   "definicja": "zasadowe białka organizujące i upakowujące DNA w chromatynę."
+   "definicja": "zasadowe białka organizujące i upakowujące DNA w chromatynę.",
+   "prosto": "Białka, na które DNA nawija się jak nitka na szpulkę, dzięki czemu mieści się w jądrze."
   },
   {
    "id": 11,
    "termin": "Białka niehistonowe",
-   "definicja": "białka chromatyny regulujące m.in. replikację, transkrypcję i strukturę chromosomu."
+   "definicja": "białka chromatyny regulujące m.in. replikację, transkrypcję i strukturę chromosomu.",
+   "prosto": "Pozostałe białka chromatyny – pomagają kierować kopiowaniem i odczytywaniem DNA oraz kształtem chromosomu."
   },
   {
    "id": 12,
    "termin": "Cecha kumulatywna",
-   "definicja": "cecha warunkowana przez współdziałanie wielu genów, których efekty się sumują."
+   "definicja": "cecha warunkowana przez współdziałanie wielu genów, których efekty się sumują.",
+   "prosto": "Cecha, na którą działa wiele genów naraz, a ich efekty się dodają – im więcej „dodających” alleli, tym silniej cecha się ujawnia."
   },
   {
    "id": 13,
    "termin": "Cechy ilościowe",
-   "definicja": "cechy mierzalne o ciągłym rozkładzie (np. wzrost), zależne zwykle od wielu genów i środowiska."
+   "definicja": "cechy mierzalne o ciągłym rozkładzie (np. wzrost), zależne zwykle od wielu genów i środowiska.",
+   "prosto": "Cechy, które da się zmierzyć i które mają wiele stopni pośrednich, np. wzrost; zależą od wielu genów i od otoczenia."
   },
   {
    "id": 14,
    "termin": "Cechy jakościowe",
-   "definicja": "cechy wyraźnie rozdzielne na kategorie (np. grupa krwi), zależne zwykle od pojedynczych genów."
+   "definicja": "cechy wyraźnie rozdzielne na kategorie (np. grupa krwi), zależne zwykle od pojedynczych genów.",
+   "prosto": "Cechy, które mają kilka wyraźnych wersji bez stanów pośrednich, np. grupa krwi; zwykle zależą od jednego genu."
   },
   {
    "id": 15,
    "termin": "Centromer",
-   "definicja": "przewężenie chromosomu łączące chromatydy siostrzane i miejsce przyczepu wrzeciona podziałowego."
+   "definicja": "przewężenie chromosomu łączące chromatydy siostrzane i miejsce przyczepu wrzeciona podziałowego.",
+   "prosto": "„Talia” chromosomu – miejsce, które trzyma razem dwie siostrzane kopie i do którego przyczepia się wrzeciono podziałowe."
   },
   {
    "id": 16,
    "termin": "Chromatosom",
-   "definicja": "nukleosom połączony z histonem łącznikowym H1."
+   "definicja": "nukleosom połączony z histonem łącznikowym H1.",
+   "prosto": "Nukleosom (DNA nawinięte na histony) razem z dodatkowym histonem H1, który go „spina”."
   },
   {
    "id": 17,
    "termin": "Chromatyda siostrzana",
-   "definicja": "jedna z dwóch identycznych kopii zreplikowanego chromosomu połączonych centromerem."
+   "definicja": "jedna z dwóch identycznych kopii zreplikowanego chromosomu połączonych centromerem.",
+   "prosto": "Jedna z dwóch identycznych kopii chromosomu powstałych po skopiowaniu DNA; obie trzyma razem centromer."
   },
   {
    "id": 18,
    "termin": "Chromatyna",
-   "definicja": "kompleks DNA i białek budujący chromosomy w jądrze komórkowym."
+   "definicja": "kompleks DNA i białek budujący chromosomy w jądrze komórkowym.",
+   "prosto": "DNA razem z białkami, na które jest nawinięte – materiał, z którego zbudowane są chromosomy."
   },
   {
    "id": 19,
    "termin": "Chromosom",
-   "definicja": "silnie skondensowana forma chromatyny widoczna podczas podziału komórki."
+   "definicja": "silnie skondensowana forma chromatyny widoczna podczas podziału komórki.",
+   "prosto": "Mocno zwinięta chromatyna – w takiej postaci widać ją pod mikroskopem w czasie podziału komórki."
   },
   {
    "id": 20,
    "termin": "Chromosom akrocentryczny",
-   "definicja": "chromosom z centromerem położonym blisko jednego z końców."
+   "definicja": "chromosom z centromerem położonym blisko jednego z końców.",
+   "prosto": "Chromosom, którego „talia” (centromer) leży tuż przy jednym końcu."
   },
   {
    "id": 21,
    "termin": "Chromosom metacentryczny",
-   "definicja": "chromosom z centromerem położonym pośrodku (ramiona równej długości)."
+   "definicja": "chromosom z centromerem położonym pośrodku (ramiona równej długości).",
+   "prosto": "Chromosom z „talią” (centromerem) dokładnie w środku – oba ramiona są równe."
   },
   {
    "id": 22,
    "termin": "Chromosom submetacentryczny",
-   "definicja": "chromosom z centromerem przesuniętym nieco od środka (ramiona nierównej długości)."
+   "definicja": "chromosom z centromerem przesuniętym nieco od środka (ramiona nierównej długości).",
+   "prosto": "Chromosom z „talią” (centromerem) trochę przesuniętą od środka – jedno ramię jest dłuższe."
   },
   {
    "id": 23,
    "termin": "Chromosom telocentryczny",
-   "definicja": "chromosom z centromerem na samym końcu (brak jednego ramienia)."
+   "definicja": "chromosom z centromerem na samym końcu (brak jednego ramienia).",
+   "prosto": "Chromosom z „talią” (centromerem) na samym końcu – ma tylko jedno ramię."
   },
   {
    "id": 24,
    "termin": "Chromosomowa teoria dziedziczności",
-   "definicja": "teoria mówiąca, że geny leżą liniowo na chromosomach."
+   "definicja": "teoria mówiąca, że geny leżą liniowo na chromosomach.",
+   "prosto": "Teoria, że geny leżą na chromosomach jeden za drugim, jak koraliki na nitce."
   },
   {
    "id": 25,
    "termin": "Chromosomy homologiczne",
-   "definicja": "para chromosomów o tym samym kształcie i zestawie genów (jeden od matki, drugi od ojca)."
+   "definicja": "para chromosomów o tym samym kształcie i zestawie genów (jeden od matki, drugi od ojca).",
+   "prosto": "Para „bliźniaczych” chromosomów o tym samym kształcie i tych samych genach – jeden od mamy, drugi od taty."
   },
   {
    "id": 26,
    "termin": "Crossing-over",
-   "definicja": "wymiana odcinków chromatyd między chromosomami homologicznymi podczas mejozy."
+   "definicja": "wymiana odcinków chromatyd między chromosomami homologicznymi podczas mejozy.",
+   "prosto": "Dwa podobne chromosomy wymieniają się kawałkami podczas mejozy, więc powstają nowe zestawy genów."
   },
   {
    "id": 27,
    "termin": "Cytogenetyka",
-   "definicja": "dział genetyki badający chromosomy i ich związek z dziedziczeniem."
+   "definicja": "dział genetyki badający chromosomy i ich związek z dziedziczeniem.",
+   "prosto": "Dział genetyki, który bada chromosomy i to, jak wiążą się z dziedziczeniem."
   },
   {
    "id": 28,
    "termin": "Cytokineza",
-   "definicja": "podział cytoplazmy komórki kończący podział komórkowy."
+   "definicja": "podział cytoplazmy komórki kończący podział komórkowy.",
+   "prosto": "Podział cytoplazmy na dwie komórki – ostatni krok podziału komórki."
   },
   {
    "id": 29,
    "termin": "Cytozyna (C)",
-   "definicja": "zasada azotowa (pirymidyna) występująca w DNA i RNA."
+   "definicja": "zasada azotowa (pirymidyna) występująca w DNA i RNA.",
+   "prosto": "Jedna z czterech „liter” zapisu genetycznego, obecna zarówno w DNA, jak i w RNA."
   },
   {
    "id": 30,
    "termin": "Delecja",
-   "definicja": "mutacja polegająca na utracie fragmentu DNA lub odcinka chromosomu."
+   "definicja": "mutacja polegająca na utracie fragmentu DNA lub odcinka chromosomu.",
+   "prosto": "Zmiana, w której znika kawałek DNA albo fragment chromosomu."
   },
   {
    "id": 31,
    "termin": "Deoksyryboza",
-   "definicja": "pięciowęglowy cukier (pentoza) wchodzący w skład DNA."
+   "definicja": "pięciowęglowy cukier (pentoza) wchodzący w skład DNA.",
+   "prosto": "Cukier zbudowany z pięciu atomów węgla, który jest częścią DNA."
   },
   {
    "id": 32,
    "termin": "Diploid (2n)",
-   "definicja": "komórka lub organizm posiadający podwójny zestaw chromosomów."
+   "definicja": "komórka lub organizm posiadający podwójny zestaw chromosomów.",
+   "prosto": "Komórka lub organizm, który ma dwa zestawy chromosomów – jeden od każdego z rodziców."
   },
   {
    "id": 33,
    "termin": "Dobór naturalny (selekcja naturalna)",
-   "definicja": "mechanizm ewolucji faworyzujący osobniki lepiej przystosowane do środowiska."
+   "definicja": "mechanizm ewolucji faworyzujący osobniki lepiej przystosowane do środowiska.",
+   "prosto": "Przyroda „wybiera” osobniki lepiej dopasowane do otoczenia – to one częściej przeżywają i mają potomstwo."
   },
   {
    "id": 34,
    "termin": "Dobór sztuczny (selekcja sztuczna)",
-   "definicja": "celowe rozmnażanie przez człowieka osobników o pożądanych cechach."
+   "definicja": "celowe rozmnażanie przez człowieka osobników o pożądanych cechach.",
+   "prosto": "Człowiek celowo rozmnaża osobniki o cechach, które chce zachować, np. krowy dające dużo mleka."
   },
   {
    "id": 35,
    "termin": "Dryft genetyczny",
-   "definicja": "losowe zmiany częstości alleli w małej populacji."
+   "definicja": "losowe zmiany częstości alleli w małej populacji.",
+   "prosto": "Przypadkowe zmiany częstości wariantów genów, najbardziej widoczne w małej populacji."
   },
   {
    "id": 36,
    "termin": "Duplikacja",
-   "definicja": "podwojenie fragmentu DNA lub odcinka chromosomu."
+   "definicja": "podwojenie fragmentu DNA lub odcinka chromosomu.",
+   "prosto": "Zmiana, w której kawałek DNA lub fragment chromosomu zostaje skopiowany i występuje dwa razy."
   },
   {
    "id": 37,
    "termin": "Dziedziczenie",
-   "definicja": "przekazywanie informacji genetycznej z pokolenia na pokolenie."
+   "definicja": "przekazywanie informacji genetycznej z pokolenia na pokolenie.",
+   "prosto": "Przekazywanie genów od rodziców dzieciom, z pokolenia na pokolenie."
   },
   {
    "id": 38,
    "termin": "Dziedziczenie matczyne",
-   "definicja": "przekazywanie genów wyłącznie przez matkę (np. przez DNA mitochondrialne)."
+   "definicja": "przekazywanie genów wyłącznie przez matkę (np. przez DNA mitochondrialne).",
+   "prosto": "Geny przechodzą tylko od matki, np. DNA z mitochondriów."
   },
   {
    "id": 39,
    "termin": "Dziedziczenie sprzężone z płcią",
-   "definicja": "dziedziczenie genów zlokalizowanych na chromosomach płci."
+   "definicja": "dziedziczenie genów zlokalizowanych na chromosomach płci.",
+   "prosto": "Dziedziczenie genów leżących na chromosomach płci (X lub Y)."
   },
   {
    "id": 40,
    "termin": "Efekt wąskiego gardła",
-   "definicja": "nagły spadek liczebności populacji zmniejszający jej różnorodność genetyczną."
+   "definicja": "nagły spadek liczebności populacji zmniejszający jej różnorodność genetyczną.",
+   "prosto": "Gdy populacja nagle bardzo się zmniejsza, zostaje mniej różnych wariantów genów."
   },
   {
    "id": 41,
    "termin": "Efekt założyciela",
-   "definicja": "powstanie nowej populacji z niewielkiej grupy osobników o ograniczonej puli genowej."
+   "definicja": "powstanie nowej populacji z niewielkiej grupy osobników o ograniczonej puli genowej.",
+   "prosto": "Nowa populacja zakładana przez małą grupę osobników ma tylko część wariantów genów populacji, z której pochodzi."
   },
   {
    "id": 42,
    "termin": "Ekson (egzon)",
-   "definicja": "odcinek genu zawierający sekwencję kodującą, pozostający w dojrzałym mRNA."
+   "definicja": "odcinek genu zawierający sekwencję kodującą, pozostający w dojrzałym mRNA.",
+   "prosto": "Fragment genu, który zawiera instrukcję do budowy białka i zostaje w gotowym mRNA."
   },
   {
    "id": 43,
    "termin": "Ekspresja genów",
-   "definicja": "odczytanie informacji z genu i wytworzenie na jej podstawie białka lub funkcjonalnego RNA."
+   "definicja": "odczytanie informacji z genu i wytworzenie na jej podstawie białka lub funkcjonalnego RNA.",
+   "prosto": "Odczytanie przepisu z genu i zrobienie na jego podstawie białka albo potrzebnego RNA."
   },
   {
    "id": 44,
    "termin": "Enhancer (wzmacniacz)",
-   "definicja": "sekwencja DNA zwiększająca tempo transkrypcji genu."
+   "definicja": "sekwencja DNA zwiększająca tempo transkrypcji genu.",
+   "prosto": "Fragment DNA, który „podkręca” odczytywanie genu, żeby szło szybciej."
   },
   {
    "id": 45,
    "termin": "Epigenetyka",
-   "definicja": "nauka o dziedzicznych zmianach ekspresji genów niewynikających ze zmian sekwencji DNA."
+   "definicja": "nauka o dziedzicznych zmianach ekspresji genów niewynikających ze zmian sekwencji DNA.",
+   "prosto": "Nauka o zmianach w działaniu genów, które mogą być dziedziczone, choć sam zapis DNA się nie zmienia."
   },
   {
    "id": 46,
    "termin": "Epistaza",
-   "definicja": "oddziaływanie między genami, w którym jeden gen maskuje ekspresję innego genu."
+   "definicja": "oddziaływanie między genami, w którym jeden gen maskuje ekspresję innego genu.",
+   "prosto": "Jeden gen „zagłusza” działanie innego genu."
   },
   {
    "id": 47,
    "termin": "Euchromatyna",
-   "definicja": "luźno upakowana, aktywna transkrypcyjnie forma chromatyny."
+   "definicja": "luźno upakowana, aktywna transkrypcyjnie forma chromatyny.",
+   "prosto": "Luźno zwinięta chromatyna – z niej geny dają się łatwo odczytywać."
   },
   {
    "id": 48,
    "termin": "Ewolucja",
-   "definicja": "proces stopniowych zmian cech populacji organizmów w kolejnych pokoleniach."
+   "definicja": "proces stopniowych zmian cech populacji organizmów w kolejnych pokoleniach.",
+   "prosto": "Powolne zmiany cech populacji, które zachodzą przez wiele pokoleń."
   },
   {
    "id": 49,
    "termin": "Fenotyp",
-   "definicja": "zespół obserwowalnych cech organizmu wynikający z genotypu i wpływu środowiska."
+   "definicja": "zespół obserwowalnych cech organizmu wynikający z genotypu i wpływu środowiska.",
+   "prosto": "Wszystkie cechy organizmu, które widać lub da się zbadać; zależą od genów i od otoczenia."
   },
   {
    "id": 50,
    "termin": "Fenotyp Bombay",
-   "definicja": "rzadki fenotyp polegający na braku antygenu H, przez co osoba z genami A lub B ma grupę krwi 0."
+   "definicja": "rzadki fenotyp polegający na braku antygenu H, przez co osoba z genami A lub B ma grupę krwi 0.",
+   "prosto": "Rzadki przypadek: brakuje antygenu H, więc ktoś, kto ma geny grupy A lub B, ma w badaniu grupę 0."
   },
   {
    "id": 51,
    "termin": "Fenotyp pośredni",
-   "definicja": "cecha heterozygoty będąca stanem pośrednim między cechami obu homozygot."
+   "definicja": "cecha heterozygoty będąca stanem pośrednim między cechami obu homozygot.",
+   "prosto": "Heterozygota wygląda „pośrodku” między dwiema homozygotami, np. kwiat różowy zamiast czerwonego lub białego."
   },
   {
    "id": 52,
    "termin": "Fragmenty Okazaki",
-   "definicja": "krótkie odcinki DNA syntetyzowane na nici opóźnionej podczas replikacji."
+   "definicja": "krótkie odcinki DNA syntetyzowane na nici opóźnionej podczas replikacji.",
+   "prosto": "Krótkie kawałki DNA tworzone po kolei na jednej z nici podczas kopiowania DNA."
   },
   {
    "id": 53,
    "termin": "Gameta",
-   "definicja": "haploidalna komórka rozrodcza (komórka jajowa lub plemnik)."
+   "definicja": "haploidalna komórka rozrodcza (komórka jajowa lub plemnik).",
+   "prosto": "Komórka rozrodcza (komórka jajowa albo plemnik) z jednym zestawem chromosomów."
   },
   {
    "id": 54,
    "termin": "Gatunek",
-   "definicja": "grupa osobników podobnych do siebie, mogących krzyżować się i wydawać płodne potomstwo."
+   "definicja": "grupa osobników podobnych do siebie, mogących krzyżować się i wydawać płodne potomstwo.",
+   "prosto": "Grupa podobnych osobników, które mogą się ze sobą rozmnażać i mieć płodne potomstwo."
   },
   {
    "id": 55,
    "termin": "Gen",
-   "definicja": "podstawowa jednostka dziedziczności; odcinek DNA kodujący białko lub RNA."
+   "definicja": "podstawowa jednostka dziedziczności; odcinek DNA kodujący białko lub RNA.",
+   "prosto": "Podstawowa jednostka dziedziczenia – kawałek DNA z przepisem na białko albo RNA."
   },
   {
    "id": 56,
    "termin": "Gen niesprzężony",
-   "definicja": "gen leżący na innym chromosomie niż badany gen (dziedziczy się niezależnie)."
+   "definicja": "gen leżący na innym chromosomie niż badany gen (dziedziczy się niezależnie).",
+   "prosto": "Gen leżący na innym chromosomie niż drugi gen, więc dziedziczy się od niego niezależnie."
   },
   {
    "id": 57,
    "termin": "Gen sprzężony",
-   "definicja": "gen leżący na tym samym chromosomie co inny gen i dziedziczony razem z nim."
+   "definicja": "gen leżący na tym samym chromosomie co inny gen i dziedziczony razem z nim.",
+   "prosto": "Gen leżący na tym samym chromosomie co inny gen, więc zwykle przechodzą do potomstwa razem."
   },
   {
    "id": 58,
    "termin": "Genetyka",
-   "definicja": "nauka o dziedziczności i zmienności organizmów."
+   "definicja": "nauka o dziedziczności i zmienności organizmów.",
+   "prosto": "Nauka o tym, jak cechy przechodzą z rodziców na dzieci i skąd biorą się różnice między organizmami."
   },
   {
    "id": 59,
    "termin": "Genetyka klasyczna",
-   "definicja": "dział genetyki badający prawa dziedziczenia na podstawie analizy krzyżówek."
+   "definicja": "dział genetyki badający prawa dziedziczenia na podstawie analizy krzyżówek.",
+   "prosto": "Część genetyki, która poznaje prawa dziedziczenia, analizując wyniki krzyżówek."
   },
   {
    "id": 60,
    "termin": "Genetyka populacyjna",
-   "definicja": "dział genetyki badający częstość alleli i genotypów w populacjach."
+   "definicja": "dział genetyki badający częstość alleli i genotypów w populacjach.",
+   "prosto": "Część genetyki, która liczy, jak często warianty genów i genotypy występują w populacji."
   },
   {
    "id": 61,
    "termin": "Genom",
-   "definicja": "kompletna informacja genetyczna danego organizmu."
+   "definicja": "kompletna informacja genetyczna danego organizmu.",
+   "prosto": "Cały materiał genetyczny organizmu – komplet jego „instrukcji”."
   },
   {
    "id": 62,
    "termin": "Genom chloroplastowy",
-   "definicja": "materiał genetyczny znajdujący się w chloroplastach."
+   "definicja": "materiał genetyczny znajdujący się w chloroplastach.",
+   "prosto": "Materiał genetyczny znajdujący się w chloroplastach."
   },
   {
    "id": 63,
    "termin": "Genom jądrowy",
-   "definicja": "materiał genetyczny zlokalizowany w jądrze komórkowym."
+   "definicja": "materiał genetyczny zlokalizowany w jądrze komórkowym.",
+   "prosto": "Materiał genetyczny znajdujący się w jądrze komórkowym."
   },
   {
    "id": 64,
    "termin": "Genom mitochondrialny (mtDNA)",
-   "definicja": "materiał genetyczny znajdujący się w mitochondriach."
+   "definicja": "materiał genetyczny znajdujący się w mitochondriach.",
+   "prosto": "Materiał genetyczny znajdujący się w mitochondriach."
   },
   {
    "id": 65,
    "termin": "Genomika",
-   "definicja": "dziedzina biologii badająca strukturę, funkcję i ewolucję całych genomów."
+   "definicja": "dziedzina biologii badająca strukturę, funkcję i ewolucję całych genomów.",
+   "prosto": "Dziedzina, która bada całe genomy naraz: ich budowę, działanie i ewolucję."
   },
   {
    "id": 66,
    "termin": "Genotyp",
-   "definicja": "zespół wszystkich genów danego organizmu lub układ alleli określonego genu."
+   "definicja": "zespół wszystkich genów danego organizmu lub układ alleli określonego genu.",
+   "prosto": "Zestaw genów organizmu albo para wariantów (alleli), jakie ma dla danego genu."
   },
   {
    "id": 67,
    "termin": "Grupa fosforanowa",
-   "definicja": "reszta kwasu fosforowego łącząca cukry w szkielecie kwasów nukleinowych."
+   "definicja": "reszta kwasu fosforowego łącząca cukry w szkielecie kwasów nukleinowych.",
+   "prosto": "Fragment kwasu fosforowego, który łączy kolejne cukry w „kręgosłupie” DNA i RNA."
   },
   {
    "id": 68,
    "termin": "Guanina (G)",
-   "definicja": "zasada azotowa (puryna) występująca w DNA i RNA."
+   "definicja": "zasada azotowa (puryna) występująca w DNA i RNA.",
+   "prosto": "Jedna z czterech „liter” zapisu genetycznego, obecna zarówno w DNA, jak i w RNA."
   },
   {
    "id": 69,
    "termin": "Haploid (n)",
-   "definicja": "komórka lub organizm posiadający pojedynczy zestaw chromosomów."
+   "definicja": "komórka lub organizm posiadający pojedynczy zestaw chromosomów.",
+   "prosto": "Komórka lub organizm, który ma tylko jeden zestaw chromosomów."
   },
   {
    "id": 70,
    "termin": "Helikaza",
-   "definicja": "enzym rozplatający podwójną helisę DNA podczas replikacji."
+   "definicja": "enzym rozplatający podwójną helisę DNA podczas replikacji.",
+   "prosto": "Enzym, który rozplata podwójną helisę DNA, żeby można ją było skopiować."
   },
   {
    "id": 71,
    "termin": "Heterochromatyna",
-   "definicja": "silnie skondensowana, zwykle nieaktywna transkrypcyjnie forma chromatyny."
+   "definicja": "silnie skondensowana, zwykle nieaktywna transkrypcyjnie forma chromatyny.",
+   "prosto": "Mocno zwinięta chromatyna – geny w niej zwykle są „wyłączone”."
   },
   {
    "id": 72,
    "termin": "Heterochromatyna centromerowa",
-   "definicja": "heterochromatyna zlokalizowana w rejonie centromeru."
+   "definicja": "heterochromatyna zlokalizowana w rejonie centromeru.",
+   "prosto": "Mocno zwinięta chromatyna w okolicy „talii” chromosomu (centromeru)."
   },
   {
    "id": 73,
    "termin": "Heterochromatyna fakultatywna",
-   "definicja": "chromatyna, która ulega kondensacji i wyciszeniu tylko w określonych komórkach lub etapach rozwoju."
+   "definicja": "chromatyna, która ulega kondensacji i wyciszeniu tylko w określonych komórkach lub etapach rozwoju.",
+   "prosto": "Chromatyna, która zwija się i „wyłącza” tylko w niektórych komórkach albo tylko na pewnym etapie rozwoju."
   },
   {
    "id": 74,
    "termin": "Heterochromatyna interkalarna",
-   "definicja": "pasma heterochromatyny rozmieszczone wewnątrz ramion chromosomów."
+   "definicja": "pasma heterochromatyny rozmieszczone wewnątrz ramion chromosomów.",
+   "prosto": "Pasma mocno zwiniętej chromatyny leżące wewnątrz ramion chromosomu."
   },
   {
    "id": 75,
    "termin": "Heterochromatyna konstytutywna",
-   "definicja": "chromatyna stale skondensowana i nieaktywna we wszystkich komórkach."
+   "definicja": "chromatyna stale skondensowana i nieaktywna we wszystkich komórkach.",
+   "prosto": "Chromatyna, która zawsze jest mocno zwinięta i „wyłączona” – w każdej komórce."
   },
   {
    "id": 76,
    "termin": "Heterochromatyna telomerowa",
-   "definicja": "heterochromatyna znajdująca się na końcach chromosomów (w telomerach)."
+   "definicja": "heterochromatyna znajdująca się na końcach chromosomów (w telomerach).",
+   "prosto": "Mocno zwinięta chromatyna na końcach chromosomów (w telomerach)."
   },
   {
    "id": 77,
    "termin": "Heterosomy (allosomy)",
-   "definicja": "chromosomy płci (np. X i Y)."
+   "definicja": "chromosomy płci (np. X i Y).",
+   "prosto": "Chromosomy, które decydują o płci, np. X i Y."
   },
   {
    "id": 78,
    "termin": "Heterozygota",
-   "definicja": "osobnik posiadający dwa różne allele danego genu (np. Aa)."
+   "definicja": "osobnik posiadający dwa różne allele danego genu (np. Aa).",
+   "prosto": "Osobnik, który ma dwa różne warianty danego genu, np. Aa."
   },
   {
    "id": 79,
    "termin": "Histony",
-   "definicja": "białka wchodzące w skład nukleosomów, wokół których nawija się DNA."
+   "definicja": "białka wchodzące w skład nukleosomów, wokół których nawija się DNA.",
+   "prosto": "Białka, na które DNA nawija się jak nitka na szpulkę – razem tworzą nukleosomy."
   },
   {
    "id": 80,
    "termin": "Homozygota",
-   "definicja": "osobnik posiadający dwa identyczne allele danego genu (np. AA lub aa)."
+   "definicja": "osobnik posiadający dwa identyczne allele danego genu (np. AA lub aa).",
+   "prosto": "Osobnik, który ma dwa takie same warianty danego genu, np. AA albo aa."
   },
   {
    "id": 81,
    "termin": "Homozygota dominująca",
-   "definicja": "osobnik z dwoma allelami dominującymi danego genu (AA)."
+   "definicja": "osobnik z dwoma allelami dominującymi danego genu (AA).",
+   "prosto": "Osobnik z dwiema kopiami „wygrywającego” wariantu genu (AA)."
   },
   {
    "id": 82,
    "termin": "Homozygota recesywna",
-   "definicja": "osobnik z dwoma allelami recesywnymi danego genu (aa)."
+   "definicja": "osobnik z dwoma allelami recesywnymi danego genu (aa).",
+   "prosto": "Osobnik z dwiema kopiami „przegrywającego” wariantu genu (aa)."
   },
   {
    "id": 83,
    "termin": "Imprinting genomowy",
-   "definicja": "zjawisko ekspresji genu zależne od tego, od którego z rodziców został odziedziczony."
+   "definicja": "zjawisko ekspresji genu zależne od tego, od którego z rodziców został odziedziczony.",
+   "prosto": "To, czy gen działa, zależy od tego, czy dostaliśmy go od mamy, czy od taty."
   },
   {
    "id": 84,
    "termin": "Inaktywacja chromosomu X",
-   "definicja": "trwałe wyciszenie jednego z dwóch chromosomów X w komórkach somatycznych samic ssaków."
+   "definicja": "trwałe wyciszenie jednego z dwóch chromosomów X w komórkach somatycznych samic ssaków.",
+   "prosto": "U samic ssaków jeden z dwóch chromosomów X zostaje na stałe „wyłączony” w komórkach ciała."
   },
   {
    "id": 85,
    "termin": "Insercja",
-   "definicja": "mutacja polegająca na wstawieniu dodatkowego nukleotydu lub odcinka DNA."
+   "definicja": "mutacja polegająca na wstawieniu dodatkowego nukleotydu lub odcinka DNA.",
+   "prosto": "Zmiana, w której do DNA zostaje wstawiony dodatkowy kawałek (jeden lub więcej nukleotydów)."
   },
   {
    "id": 86,
    "termin": "Intron",
-   "definicja": "niekodujący odcinek genu usuwany z pre-mRNA podczas splicingu."
+   "definicja": "niekodujący odcinek genu usuwany z pre-mRNA podczas splicingu.",
+   "prosto": "Fragment genu bez instrukcji do budowy białka – zostaje wycięty z pre-mRNA podczas splicingu."
   },
   {
    "id": 87,
    "termin": "Inwersja",
-   "definicja": "mutacja polegająca na odwróceniu odcinka chromosomu o 180 stopni."
+   "definicja": "mutacja polegająca na odwróceniu odcinka chromosomu o 180 stopni.",
+   "prosto": "Zmiana, w której fragment chromosomu zostaje „obrócony do góry nogami” i wstawiony z powrotem."
   },
   {
    "id": 88,
    "termin": "Karcynogen",
-   "definicja": "czynnik rakotwórczy wywołujący mutacje prowadzące do nowotworów."
+   "definicja": "czynnik rakotwórczy wywołujący mutacje prowadzące do nowotworów.",
+   "prosto": "Czynnik, który może wywołać raka, bo uszkadza DNA i powoduje mutacje."
   },
   {
    "id": 89,
    "termin": "Kariogram",
-   "definicja": "graficzne zestawienie sfotografowanych i uporządkowanych parami chromosomów komórki."
+   "definicja": "graficzne zestawienie sfotografowanych i uporządkowanych parami chromosomów komórki.",
+   "prosto": "Zdjęcie chromosomów jednej komórki ułożonych parami i po kolei."
   },
   {
    "id": 90,
    "termin": "Kariokineza",
-   "definicja": "podział jądra komórkowego (mitoza lub mejoza)."
+   "definicja": "podział jądra komórkowego (mitoza lub mejoza).",
+   "prosto": "Podział jądra komórkowego (w mitozie albo mejozie)."
   },
   {
    "id": 91,
    "termin": "Kariotyp",
-   "definicja": "kompletny zestaw chromosomów komórki somatycznej charakterystyczny dla danego gatunku."
+   "definicja": "kompletny zestaw chromosomów komórki somatycznej charakterystyczny dla danego gatunku.",
+   "prosto": "Komplet chromosomów w komórce ciała, typowy dla danego gatunku (ich liczba i wygląd)."
   },
   {
    "id": 92,
    "termin": "Kinetochor",
-   "definicja": "struktura białkowa na centromerze, do której przyczepiają się mikrotubule wrzeciona podziałowego."
+   "definicja": "struktura białkowa na centromerze, do której przyczepiają się mikrotubule wrzeciona podziałowego.",
+   "prosto": "Białkowy „uchwyt” na centromerze, do którego przyczepiają się nitki wrzeciona podziałowego."
   },
   {
    "id": 93,
    "termin": "Klastogen",
-   "definicja": "czynnik fizyczny lub chemiczny powodujący pęknięcia chromosomów."
+   "definicja": "czynnik fizyczny lub chemiczny powodujący pęknięcia chromosomów.",
+   "prosto": "Czynnik (np. promieniowanie albo substancja chemiczna), który łamie chromosomy."
   },
   {
    "id": 94,
    "termin": "Kod genetyczny",
-   "definicja": "reguła zapisu kolejności aminokwasów w białku za pomocą trójek nukleotydów w DNA/mRNA."
+   "definicja": "reguła zapisu kolejności aminokwasów w białku za pomocą trójek nukleotydów w DNA/mRNA.",
+   "prosto": "„Słownik”, według którego trójki liter w DNA/mRNA tłumaczy się na kolejne aminokwasy białka."
   },
   {
    "id": 95,
    "termin": "Kodominacja",
-   "definicja": "równorzędna ekspresja obu alleli danego genu w fenotypie heterozygoty (np. grupa krwi AB)."
+   "definicja": "równorzędna ekspresja obu alleli danego genu w fenotypie heterozygoty (np. grupa krwi AB).",
+   "prosto": "Oba warianty genu działają tak samo mocno i oba widać naraz, np. grupa krwi AB."
   },
   {
    "id": 96,
    "termin": "Kodon (triplet)",
-   "definicja": "trójka nukleotydów w mRNA kodująca jeden aminokwas lub koniec translacji."
+   "definicja": "trójka nukleotydów w mRNA kodująca jeden aminokwas lub koniec translacji.",
+   "prosto": "Trzy „litery” w mRNA, które oznaczają jeden aminokwas albo sygnał „stop”."
   },
   {
    "id": 97,
    "termin": "Komórka somatyczna",
-   "definicja": "każda komórka budująca ciało organizmu z wyjątkiem komórek rozrodczych."
+   "definicja": "każda komórka budująca ciało organizmu z wyjątkiem komórek rozrodczych.",
+   "prosto": "Każda komórka ciała oprócz komórek rozrodczych."
   },
   {
    "id": 98,
    "termin": "Komplementarność par zasad",
-   "definicja": "zasada ścisłego parowania zasad azotowych (A z T/U oraz C z G)."
+   "definicja": "zasada ścisłego parowania zasad azotowych (A z T/U oraz C z G).",
+   "prosto": "Zasady w DNA łączą się tylko w stałe pary: A z T (w RNA z U) i C z G."
   },
   {
    "id": 99,
    "termin": "Krzyżówka testowa",
-   "definicja": "skrzyżowanie osobnika o fenotypie dominującym z homozygotą recesywną w celu ustalenia jego genotypu."
+   "definicja": "skrzyżowanie osobnika o fenotypie dominującym z homozygotą recesywną w celu ustalenia jego genotypu.",
+   "prosto": "Krzyżujemy osobnika o cesze dominującej z homozygotą recesywną, żeby sprawdzić, jaki ma genotyp."
   },
   {
    "id": 100,
    "termin": "Krzyżówka wsteczna",
-   "definicja": "skrzyżowanie potomka z jednym z osobników rodzicielskich."
+   "definicja": "skrzyżowanie potomka z jednym z osobników rodzicielskich.",
+   "prosto": "Krzyżujemy potomka z jednym z jego rodziców."
   },
   {
    "id": 101,
    "termin": "Kwas deoksyrybonukleinowy (DNA)",
-   "definicja": "dwuniciowy kwas nukleinowy będący głównym nośnikiem informacji genetycznej."
+   "definicja": "dwuniciowy kwas nukleinowy będący głównym nośnikiem informacji genetycznej.",
+   "prosto": "Dwuniciowa cząsteczka, w której zapisana jest większość informacji genetycznej."
   },
   {
    "id": 102,
    "termin": "Kwas nukleinowy",
-   "definicja": "biopolimer zbudowany z nukleotydów (DNA lub RNA)."
+   "definicja": "biopolimer zbudowany z nukleotydów (DNA lub RNA).",
+   "prosto": "Długa cząsteczka zbudowana z połączonych nukleotydów – czyli DNA albo RNA."
   },
   {
    "id": 103,
    "termin": "Kwas rybonukleinowy (RNA)",
-   "definicja": "zwykle jednoniciowy kwas nukleinowy uczestniczący w ekspresji genów."
+   "definicja": "zwykle jednoniciowy kwas nukleinowy uczestniczący w ekspresji genów.",
+   "prosto": "Zwykle jednoniciowa cząsteczka, która pomaga odczytać geny i zrobić białka."
   },
   {
    "id": 104,
    "termin": "Locus",
-   "definicja": "ściśle określone miejsce zajmowane przez dany gen na chromosomie."
+   "definicja": "ściśle określone miejsce zajmowane przez dany gen na chromosomie.",
+   "prosto": "Dokładny „adres” genu na chromosomie."
   },
   {
    "id": 105,
    "termin": "Mapowanie genetyczne",
-   "definicja": "określanie kolejności i względnych odległości między genami na chromosomie."
+   "definicja": "określanie kolejności i względnych odległości między genami na chromosomie.",
+   "prosto": "Ustalanie, w jakiej kolejności leżą geny na chromosomie i jak daleko są od siebie."
   },
   {
    "id": 106,
    "termin": "Materiał genetyczny",
-   "definicja": "substancja (DNA lub RNA) przechowująca i przekazująca informację genetyczną."
+   "definicja": "substancja (DNA lub RNA) przechowująca i przekazująca informację genetyczną.",
+   "prosto": "Substancja (DNA albo RNA), w której zapisane są informacje genetyczne i która je przekazuje dalej."
   },
   {
    "id": 107,
    "termin": "Matryca DNA",
-   "definicja": "nić DNA służąca jako wzór do syntezy nowej nici DNA lub cząsteczki RNA."
+   "definicja": "nić DNA służąca jako wzór do syntezy nowej nici DNA lub cząsteczki RNA.",
+   "prosto": "Nić DNA, która służy jako wzór do zbudowania nowej nici DNA albo RNA."
   },
   {
    "id": 108,
    "termin": "Metylacja DNA",
-   "definicja": "przyłączanie grup metylowych do DNA, zazwyczaj prowadzące do wyciszenia genu."
+   "definicja": "przyłączanie grup metylowych do DNA, zazwyczaj prowadzące do wyciszenia genu.",
+   "prosto": "Do DNA przyczepiają się małe grupy metylowe, co zwykle „wyłącza” gen."
   },
   {
    "id": 109,
    "termin": "mRNA (matrycowy/informacyjny RNA)",
-   "definicja": "rodzaj RNA przenoszący informację o budowie białka z DNA na rybosomy."
+   "definicja": "rodzaj RNA przenoszący informację o budowie białka z DNA na rybosomy.",
+   "prosto": "RNA, które przenosi przepis na białko z DNA do rybosomów."
   },
   {
    "id": 110,
    "termin": "Mutacja",
-   "definicja": "nagła, skokowa zmiana w materiale genetycznym."
+   "definicja": "nagła, skokowa zmiana w materiale genetycznym.",
+   "prosto": "Nagła zmiana w materiale genetycznym."
   },
   {
    "id": 111,
    "termin": "Mutacja chromosomowa liczbowa",
-   "definicja": "zmiana liczby pojedynczych chromosomów (aneuploidia) lub całych ich zestawów (poliploidia)."
+   "definicja": "zmiana liczby pojedynczych chromosomów (aneuploidia) lub całych ich zestawów (poliploidia).",
+   "prosto": "Zmienia się liczba chromosomów – brakuje lub jest za dużo pojedynczych chromosomów albo całych zestawów."
   },
   {
    "id": 112,
    "termin": "Mutacja chromosomowa strukturalna",
-   "definicja": "zmiana w budowie chromosomu (delecja, duplikacja, inwersja, translokacja)."
+   "definicja": "zmiana w budowie chromosomu (delecja, duplikacja, inwersja, translokacja).",
+   "prosto": "Zmienia się budowa chromosomu – np. gubi, podwaja, odwraca albo przenosi on swój fragment."
   },
   {
    "id": 113,
    "termin": "Mutacja generatywna",
-   "definicja": "mutacja zachodząca w komórkach rozrodczych, przekazywana potomstwu."
+   "definicja": "mutacja zachodząca w komórkach rozrodczych, przekazywana potomstwu.",
+   "prosto": "Mutacja w komórkach rozrodczych, więc może przejść na dzieci."
   },
   {
    "id": 114,
    "termin": "Mutacja genowa",
-   "definicja": "zmiana w sekwencji nukleotydów w obrębie jednego genu."
+   "definicja": "zmiana w sekwencji nukleotydów w obrębie jednego genu.",
+   "prosto": "Zmiana w kolejności „liter” (nukleotydów) w obrębie jednego genu."
   },
   {
    "id": 115,
    "termin": "Mutacja indukowana",
-   "definicja": "mutacja wywołana działaniem zewnętrznego czynnika mutagennego."
+   "definicja": "mutacja wywołana działaniem zewnętrznego czynnika mutagennego.",
+   "prosto": "Mutacja wywołana przez czynnik z zewnątrz, np. promieniowanie albo chemikalia."
   },
   {
    "id": 116,
    "termin": "Mutacja punktowa",
-   "definicja": "mutacja obejmująca pojedynczy nukleotyd lub kilka sąsiednich nukleotydów."
+   "definicja": "mutacja obejmująca pojedynczy nukleotyd lub kilka sąsiednich nukleotydów.",
+   "prosto": "Mutacja dotycząca jednej albo kilku sąsiednich „liter” (nukleotydów)."
   },
   {
    "id": 117,
    "termin": "Mutacja somatyczna",
-   "definicja": "mutacja w komórkach ciała, niedziedziczona płciowo przez potomstwo."
+   "definicja": "mutacja w komórkach ciała, niedziedziczona płciowo przez potomstwo.",
+   "prosto": "Mutacja w komórkach ciała – nie przechodzi na dzieci."
   },
   {
    "id": 118,
    "termin": "Mutacja spontaniczna",
-   "definicja": "mutacja powstająca samorzutnie (np. wskutek błędów replikacji)."
+   "definicja": "mutacja powstająca samorzutnie (np. wskutek błędów replikacji).",
+   "prosto": "Mutacja, która pojawia się sama, np. przez pomyłkę przy kopiowaniu DNA."
   },
   {
    "id": 119,
    "termin": "Mutagen",
-   "definicja": "czynnik fizyczny, chemiczny lub biologiczny wywołujący mutacje."
+   "definicja": "czynnik fizyczny, chemiczny lub biologiczny wywołujący mutacje.",
+   "prosto": "Czynnik (fizyczny, chemiczny albo biologiczny), który powoduje mutacje."
   },
   {
    "id": 120,
    "termin": "Mutageneza",
-   "definicja": "proces powstawania mutacji."
+   "definicja": "proces powstawania mutacji.",
+   "prosto": "Proces, w którym powstają mutacje."
   },
   {
    "id": 121,
    "termin": "Mutant",
-   "definicja": "organizm lub komórka posiadająca mutację."
+   "definicja": "organizm lub komórka posiadająca mutację.",
+   "prosto": "Organizm albo komórka z mutacją."
   },
   {
    "id": 122,
    "termin": "Nić opóźniona",
-   "definicja": "nić DNA syntetyzowana podczas replikacji nieciągle (fragmentami Okazaki) w kierunku przeciwnym do ruchu widełek."
+   "definicja": "nić DNA syntetyzowana podczas replikacji nieciągle (fragmentami Okazaki) w kierunku przeciwnym do ruchu widełek.",
+   "prosto": "Nić DNA kopiowana „na raty”, krótkimi kawałkami (fragmentami Okazaki), w kierunku przeciwnym do ruchu widełek."
   },
   {
    "id": 123,
    "termin": "Nić wiodąca",
-   "definicja": "nić DNA syntetyzowana podczas replikacji w sposób ciągły w kierunku przesuwania się widełek."
+   "definicja": "nić DNA syntetyzowana podczas replikacji w sposób ciągły w kierunku przesuwania się widełek.",
+   "prosto": "Nić DNA kopiowana jednym ciągiem, w tym samym kierunku, w którym przesuwają się widełki."
   },
   {
    "id": 124,
    "termin": "Niepełna dominacja (dominacja niezupełna)",
-   "definicja": "brak pełnej dominacji jednego allelu nad drugim, skutkujący pośrednim fenotypem heterozygoty."
+   "definicja": "brak pełnej dominacji jednego allelu nad drugim, skutkujący pośrednim fenotypem heterozygoty.",
+   "prosto": "Żaden wariant genu nie „wygrywa” całkowicie, więc heterozygota ma cechę pośrednią."
   },
   {
    "id": 125,
    "termin": "Nukleaza",
-   "definicja": "enzym rozcinający wiązania fosfodiestrowe w kwasach nukleinowych."
+   "definicja": "enzym rozcinający wiązania fosfodiestrowe w kwasach nukleinowych.",
+   "prosto": "Enzym, który przecina DNA lub RNA, rozcinając wiązania między nukleotydami."
   },
   {
    "id": 126,
    "termin": "Nukleosom",
-   "definicja": "podstawowa jednostka strukturalna chromatyny (odcinek DNA nawinięty na oktamer histonowy)."
+   "definicja": "podstawowa jednostka strukturalna chromatyny (odcinek DNA nawinięty na oktamer histonowy).",
+   "prosto": "Podstawowy „koralik” chromatyny – kawałek DNA nawinięty na rdzeń z ośmiu histonów."
   },
   {
    "id": 127,
    "termin": "Nukleotyd",
-   "definicja": "podstawowy element budulcowy DNA i RNA (zasada azotowa + pentoza + reszta fosforanowa)."
+   "definicja": "podstawowy element budulcowy DNA i RNA (zasada azotowa + pentoza + reszta fosforanowa).",
+   "prosto": "Podstawowy „klocek” DNA i RNA: zasada azotowa + cukier (pentoza) + fosforan."
   },
   {
    "id": 128,
    "termin": "Nukleozyd",
-   "definicja": "związek złożony z zasady azotowej i pentozy (nukleotyd bez reszty fosforanowej)."
+   "definicja": "związek złożony z zasady azotowej i pentozy (nukleotyd bez reszty fosforanowej).",
+   "prosto": "Zasada azotowa połączona z cukrem (pentozą) – czyli nukleotyd bez fosforanu."
   },
   {
    "id": 129,
    "termin": "Obróbka potranskrypcyjna",
-   "definicja": "modyfikacje pierwotnego transkryptu RNA prowadzące do powstania dojrzałego RNA."
+   "definicja": "modyfikacje pierwotnego transkryptu RNA prowadzące do powstania dojrzałego RNA.",
+   "prosto": "Poprawki, które zmieniają świeżo przepisane RNA w jego gotową, dojrzałą postać."
   },
   {
    "id": 130,
    "termin": "Odwrotna transkrypcja",
-   "definicja": "synteza nici DNA na matrycy RNA."
+   "definicja": "synteza nici DNA na matrycy RNA.",
+   "prosto": "Budowanie DNA na wzorze z RNA – odwrotnie niż zwykle."
   },
   {
    "id": 131,
    "termin": "Odwrotna transkryptaza",
-   "definicja": "enzym przeprowadzający odwrotną transkrypcję."
+   "definicja": "enzym przeprowadzający odwrotną transkrypcję.",
+   "prosto": "Enzym, który na wzorze RNA buduje DNA."
   },
   {
    "id": 132,
    "termin": "Ogon poli-A",
-   "definicja": "łańcuch reszt adeninowych dodawany na końcu 3' mRNA u eukariontów."
+   "definicja": "łańcuch reszt adeninowych dodawany na końcu 3' mRNA u eukariontów.",
+   "prosto": "Długi „ogonek” z adenin doczepiany na końcu 3' mRNA u eukariontów."
   },
   {
    "id": 133,
    "termin": "Oktamer histonowy",
-   "definicja": "rdzeń białkowy nukleosomu złożony z 8 cząsteczek histonów."
+   "definicja": "rdzeń białkowy nukleosomu złożony z 8 cząsteczek histonów.",
+   "prosto": "Białkowy rdzeń nukleosomu z ośmiu histonów, na który nawija się DNA."
   },
   {
    "id": 134,
    "termin": "Operon",
-   "definicja": "jednostka transkrypcyjna u prokariontów złożona z promotora, operatora i genów struktury."
+   "definicja": "jednostka transkrypcyjna u prokariontów złożona z promotora, operatora i genów struktury.",
+   "prosto": "U bakterii grupa genów odczytywanych razem, z jednym promotorem i operatorem, który je włącza lub wyłącza."
   },
   {
    "id": 135,
    "termin": "Organizator jąderka (NOR)",
-   "definicja": "region chromosomu zawierający geny kodujące rRNA, wokół którego tworzy się jąderko."
+   "definicja": "region chromosomu zawierający geny kodujące rRNA, wokół którego tworzy się jąderko.",
+   "prosto": "Miejsce na chromosomie z genami do rRNA, wokół którego powstaje jąderko."
   },
   {
    "id": 136,
    "termin": "Pirymidyny",
-   "definicja": "zasady azotowe o jednym pierścieniu: cytozyna, tymina i uracyl."
+   "definicja": "zasady azotowe o jednym pierścieniu: cytozyna, tymina i uracyl.",
+   "prosto": "Zasady azotowe z jednym pierścieniem: cytozyna, tymina i uracyl."
   },
   {
    "id": 137,
    "termin": "Plastyczność fenotypowa",
-   "definicja": "zdolność jednego genotypu do wytwarzania różnych fenotypów pod wpływem środowiska."
+   "definicja": "zdolność jednego genotypu do wytwarzania różnych fenotypów pod wpływem środowiska.",
+   "prosto": "Te same geny mogą dać różny wygląd czy cechy organizmu – zależnie od warunków otoczenia."
   },
   {
    "id": 138,
    "termin": "Plejotropizm",
-   "definicja": "zjawisko warunkowania wielu różnych cech przez jeden gen."
+   "definicja": "zjawisko warunkowania wielu różnych cech przez jeden gen.",
+   "prosto": "Jeden gen wpływa na wiele różnych cech."
   },
   {
    "id": 139,
    "termin": "Polarność nici DNA",
-   "definicja": "chemiczna kierunkowość nici DNA wyznaczona przez końce 5' i 3'."
+   "definicja": "chemiczna kierunkowość nici DNA wyznaczona przez końce 5' i 3'.",
+   "prosto": "Każda nić DNA ma „początek” i „koniec” (końce 5' i 3'), więc ma swój kierunek."
   },
   {
    "id": 140,
    "termin": "Poliadenylacja",
-   "definicja": "dołączenie ogona poli-A do końca 3' cząsteczki pre-mRNA."
+   "definicja": "dołączenie ogona poli-A do końca 3' cząsteczki pre-mRNA.",
+   "prosto": "Doczepienie „ogonka” z adenin (poli-A) do końca 3' pre-mRNA."
   },
   {
    "id": 141,
    "termin": "Polimeraza",
-   "definicja": "enzym syntetyzujący łańcuchy DNA lub RNA."
+   "definicja": "enzym syntetyzujący łańcuchy DNA lub RNA.",
+   "prosto": "Enzym, który buduje nowe nici DNA albo RNA."
   },
   {
    "id": 142,
    "termin": "Polimorfizm",
-   "definicja": "występowanie wielu wariantów (alleli) danego genu lub sekwencji DNA w populacji."
+   "definicja": "występowanie wielu wariantów (alleli) danego genu lub sekwencji DNA w populacji.",
+   "prosto": "W populacji jeden gen (albo fragment DNA) występuje w wielu różnych wersjach."
   },
   {
    "id": 143,
    "termin": "Polinukleotyd",
-   "definicja": "długi łańcuch złożony z połączonych ze sobą nukleotydów."
+   "definicja": "długi łańcuch złożony z połączonych ze sobą nukleotydów.",
+   "prosto": "Długi łańcuch z połączonych nukleotydów."
   },
   {
    "id": 144,
    "termin": "Polipeptyd",
-   "definicja": "łańcuch aminokwasów połączonych wiązaniami peptydowymi."
+   "definicja": "łańcuch aminokwasów połączonych wiązaniami peptydowymi.",
+   "prosto": "Łańcuch połączonych ze sobą aminokwasów – z takich łańcuchów powstają białka."
   },
   {
    "id": 145,
    "termin": "Populacja",
-   "definicja": "grupa osobników tego samego gatunku zamieszkująca ten sam obszar i mogąca się krzyżować."
+   "definicja": "grupa osobników tego samego gatunku zamieszkująca ten sam obszar i mogąca się krzyżować.",
+   "prosto": "Osobniki jednego gatunku żyjące w tym samym miejscu, które mogą się ze sobą rozmnażać."
   },
   {
    "id": 146,
    "termin": "Populacja mendlowska",
-   "definicja": "populacja osobników rozmnażających się płciowo ze wspólną pulą genową."
+   "definicja": "populacja osobników rozmnażających się płciowo ze wspólną pulą genową.",
+   "prosto": "Osobniki rozmnażające się płciowo, które mają wspólną pulę genów."
   },
   {
    "id": 147,
    "termin": "Populacja panmiktyczna",
-   "definicja": "populacja, w której kojarzenie osobników zachodzi całkowicie losowo."
+   "definicja": "populacja, w której kojarzenie osobników zachodzi całkowicie losowo.",
+   "prosto": "Populacja, w której osobniki dobierają się w pary zupełnie przypadkowo."
   },
   {
    "id": 148,
    "termin": "Prawa Mendla",
-   "definicja": "podstawowe reguły dziedziczenia cech (prawo czystości gamet i prawo niezależnej segregacji)."
+   "definicja": "podstawowe reguły dziedziczenia cech (prawo czystości gamet i prawo niezależnej segregacji).",
+   "prosto": "Podstawowe zasady dziedziczenia: do gamety trafia tylko jeden allel danego genu, a różne cechy dziedziczą się niezależnie od siebie."
   },
   {
    "id": 149,
    "termin": "Prawo Hardy’ego-Weinberga",
-   "definicja": "zasada mówiąca o stałości częstości alleli i genotypów w populacji w stanie równowagi."
+   "definicja": "zasada mówiąca o stałości częstości alleli i genotypów w populacji w stanie równowagi.",
+   "prosto": "Jeśli populacja jest w równowadze, częstości alleli i genotypów nie zmieniają się z pokolenia na pokolenie."
   },
   {
    "id": 150,
    "termin": "Pre-mRNA",
-   "definicja": "niedojrzały transkrypt RNA powstający bezpośrednio po transkrypcji, zawierający introny i eksony."
+   "definicja": "niedojrzały transkrypt RNA powstający bezpośrednio po transkrypcji, zawierający introny i eksony.",
+   "prosto": "Świeżo przepisane, jeszcze „nieobrobione” RNA, które ma zarówno introny, jak i eksony."
   },
   {
    "id": 151,
    "termin": "Promotor",
-   "definicja": "sekwencja DNA, do której wiąże się polimeraza RNA, inicjując transkrypcję."
+   "definicja": "sekwencja DNA, do której wiąże się polimeraza RNA, inicjując transkrypcję.",
+   "prosto": "Fragment DNA na początku genu, w którym siada polimeraza RNA i zaczyna przepisywanie."
   },
   {
    "id": 152,
    "termin": "Promotor nowotworu",
-   "definicja": "czynnik stymulujący podziały komórek zmutowanych i rozwój nowotworu."
+   "definicja": "czynnik stymulujący podziały komórek zmutowanych i rozwój nowotworu.",
+   "prosto": "Czynnik, który pobudza zmutowane komórki do dzielenia się i sprzyja rozwojowi nowotworu."
   },
   {
    "id": 153,
    "termin": "Przewężenie pierwotne",
-   "definicja": "inna nazwa centromeru."
+   "definicja": "inna nazwa centromeru.",
+   "prosto": "Inna nazwa centromeru – „talii” chromosomu."
   },
   {
    "id": 154,
    "termin": "Przewężenie wtórne",
-   "definicja": "przewężenie na chromosomie inne niż centromer, często związane z organizatorem jąderka."
+   "definicja": "przewężenie na chromosomie inne niż centromer, często związane z organizatorem jąderka.",
+   "prosto": "Dodatkowe przewężenie na chromosomie (nie centromer), często tam, gdzie powstaje jąderko."
   },
   {
    "id": 155,
    "termin": "Pseudogen",
-   "definicja": "niefunkcjonalna kopia genu, która utraciła zdolność do ekspresji."
+   "definicja": "niefunkcjonalna kopia genu, która utraciła zdolność do ekspresji.",
+   "prosto": "„Zepsuta” kopia genu, która już nie działa."
   },
   {
    "id": 156,
    "termin": "Pula genowa",
-   "definicja": "zbiór wszystkich alleli wszystkich genów występujących w danej populacji."
+   "definicja": "zbiór wszystkich alleli wszystkich genów występujących w danej populacji.",
+   "prosto": "Wszystkie warianty wszystkich genów, jakie są w danej populacji."
   },
   {
    "id": 157,
    "termin": "Puryny",
-   "definicja": "zasady azotowe o dwóch pierścieniach: adenina i guanina."
+   "definicja": "zasady azotowe o dwóch pierścieniach: adenina i guanina.",
+   "prosto": "Zasady azotowe z dwoma pierścieniami: adenina i guanina."
   },
   {
    "id": 158,
    "termin": "Ramiona chromosomu",
-   "definicja": "odcinki chromatyd rozciągające się po obu stronach centromeru."
+   "definicja": "odcinki chromatyd rozciągające się po obu stronach centromeru.",
+   "prosto": "Części chromosomu po obu stronach „talii” (centromeru)."
   },
   {
    "id": 159,
    "termin": "Redagowanie RNA",
-   "definicja": "zmiana sekwencji nukleotydów w cząsteczce RNA już po zajściu transkrypcji."
+   "definicja": "zmiana sekwencji nukleotydów w cząsteczce RNA już po zajściu transkrypcji.",
+   "prosto": "Zmiana „liter” w RNA już po tym, jak zostało przepisane z DNA."
   },
   {
    "id": 160,
    "termin": "Replikacja DNA",
-   "definicja": "proces podwojenia (skopiowania) cząsteczki DNA przed podziałem komórki."
+   "definicja": "proces podwojenia (skopiowania) cząsteczki DNA przed podziałem komórki.",
+   "prosto": "Kopiowanie DNA przed podziałem komórki, tak żeby każda nowa komórka dostała pełny komplet."
   },
   {
    "id": 161,
    "termin": "Replikon",
-   "definicja": "odcinek DNA podlegający replikacji z jednego miejsca startu (origin)."
+   "definicja": "odcinek DNA podlegający replikacji z jednego miejsca startu (origin).",
+   "prosto": "Odcinek DNA, który jest kopiowany od jednego miejsca startu."
   },
   {
    "id": 162,
    "termin": "Retrotranspozon",
-   "definicja": "ruchomy element genetyczny przemieszczający się w genomie za pośrednictwem RNA (metodą „kopiuj-wklej”)."
+   "definicja": "ruchomy element genetyczny przemieszczający się w genomie za pośrednictwem RNA (metodą „kopiuj-wklej”).",
+   "prosto": "„Skaczący” fragment DNA, który przenosi się w inne miejsce przez RNA – metodą „kopiuj-wklej”."
   },
   {
    "id": 163,
    "termin": "Rodzina genów",
-   "definicja": "grupa genów o podobnej sekwencji i funkcji, powstała przez duplikację wspólnego genu przodka."
+   "definicja": "grupa genów o podobnej sekwencji i funkcji, powstała przez duplikację wspólnego genu przodka.",
+   "prosto": "Grupa podobnych genów o podobnej funkcji, powstałych przez kopiowanie jednego dawnego genu."
   },
   {
    "id": 164,
    "termin": "rRNA (rybosomowy RNA)",
-   "definicja": "rodzaj RNA będący głównym składnikiem strukturalnym i katalitycznym rybosomów."
+   "definicja": "rodzaj RNA będący głównym składnikiem strukturalnym i katalitycznym rybosomów.",
+   "prosto": "RNA, z którego głównie zbudowane są rybosomy i które pomaga im łączyć aminokwasy."
   },
   {
    "id": 165,
    "termin": "Ryboza",
-   "definicja": "pięciowęglowy cukier (pentoza) wchodzący w skład RNA."
+   "definicja": "pięciowęglowy cukier (pentoza) wchodzący w skład RNA.",
+   "prosto": "Cukier zbudowany z pięciu atomów węgla, który jest częścią RNA."
   },
   {
    "id": 166,
    "termin": "Satelita chromosomowy (trabant)",
-   "definicja": "mały fragment na końcu ramienia chromosomu oddzielony przewężeniem wtórnym."
+   "definicja": "mały fragment na końcu ramienia chromosomu oddzielony przewężeniem wtórnym.",
+   "prosto": "Mały kawałek na końcu ramienia chromosomu, oddzielony dodatkowym przewężeniem."
   },
   {
    "id": 167,
    "termin": "Sekwencje tandemowe",
-   "definicja": "krótkie odcinki DNA powtarzające się wielokrotnie bezpośrednio jeden za drugim."
+   "definicja": "krótkie odcinki DNA powtarzające się wielokrotnie bezpośrednio jeden za drugim.",
+   "prosto": "Krótkie fragmenty DNA powtórzone wiele razy, jeden zaraz za drugim."
   },
   {
    "id": 168,
    "termin": "Sekwencjonowanie genomu",
-   "definicja": "odczytanie dokładnej kolejności wszystkich nukleotydów w genomie."
+   "definicja": "odczytanie dokładnej kolejności wszystkich nukleotydów w genomie.",
+   "prosto": "Odczytanie po kolei wszystkich „liter” (nukleotydów) w całym genomie."
   },
   {
    "id": 169,
    "termin": "Silencer (wyciszacz)",
-   "definicja": "sekwencja DNA hamująca tempo transkrypcji genu."
+   "definicja": "sekwencja DNA hamująca tempo transkrypcji genu.",
+   "prosto": "Fragment DNA, który „przycisza” gen – spowalnia jego odczytywanie."
   },
   {
    "id": 170,
    "termin": "Solenoid",
-   "definicja": "struktura chromatyny o średnicy 30 nm powstała przez spiralne zwinięcie nukleosomów."
+   "definicja": "struktura chromatyny o średnicy 30 nm powstała przez spiralne zwinięcie nukleosomów.",
+   "prosto": "Nukleosomy zwinięte w spiralę – gruba nić chromatyny o średnicy 30 nm."
   },
   {
    "id": 171,
    "termin": "Splicing",
-   "definicja": "wycinanie intronów i łączenie eksonów podczas dojrzewania pre-mRNA."
+   "definicja": "wycinanie intronów i łączenie eksonów podczas dojrzewania pre-mRNA.",
+   "prosto": "Wycinanie intronów i sklejanie eksonów, żeby z pre-mRNA powstało gotowe mRNA."
   },
   {
    "id": 172,
    "termin": "Struktura drugorzędowa DNA",
-   "definicja": "przestrzenna forma podwójnej helisy DNA."
+   "definicja": "przestrzenna forma podwójnej helisy DNA.",
+   "prosto": "Kształt, jaki przyjmuje DNA w przestrzeni – podwójna helisa."
   },
   {
    "id": 173,
    "termin": "Struktura pierwszorzędowa DNA",
-   "definicja": "liniowa kolejność (sekwencja) nukleotydów w nici DNA."
+   "definicja": "liniowa kolejność (sekwencja) nukleotydów w nici DNA.",
+   "prosto": "Kolejność „liter” (nukleotydów) w nici DNA."
   },
   {
    "id": 174,
    "termin": "Substytucja",
-   "definicja": "mutacja punktowa polegająca na zamianie jednego nukleotydu na inny."
+   "definicja": "mutacja punktowa polegająca na zamianie jednego nukleotydu na inny.",
+   "prosto": "Zmiana, w której jedna „litera” DNA zostaje zamieniona na inną."
   },
   {
    "id": 175,
    "termin": "Szachownica Punnetta",
-   "definicja": "tabela ułatwiająca przewidywanie genotypów i fenotypów potomstwa z krzyżówki."
+   "definicja": "tabela ułatwiająca przewidywanie genotypów i fenotypów potomstwa z krzyżówki.",
+   "prosto": "Tabelka, w której łatwo przewidzieć, jakie genotypy i cechy może mieć potomstwo z krzyżówki."
   },
   {
    "id": 176,
    "termin": "Telomer",
-   "definicja": "fragment DNA na końcu chromosomu zabezpieczający go przed skracaniem i uszkodzeniem."
+   "definicja": "fragment DNA na końcu chromosomu zabezpieczający go przed skracaniem i uszkodzeniem.",
+   "prosto": "Ochronna „końcówka” chromosomu, która chroni go przed skracaniem i uszkodzeniem."
   },
   {
    "id": 177,
    "termin": "Telomeraza",
-   "definicja": "enzym odbudowujący skracające się telomery na końcach chromosomów."
+   "definicja": "enzym odbudowujący skracające się telomery na końcach chromosomów.",
+   "prosto": "Enzym, który odbudowuje skracające się końcówki chromosomów (telomery)."
   },
   {
    "id": 178,
    "termin": "Teratogen",
-   "definicja": "czynnik wywołujący wady rozwojowe zarodka lub płodu."
+   "definicja": "czynnik wywołujący wady rozwojowe zarodka lub płodu.",
+   "prosto": "Czynnik, który może spowodować wady rozwojowe u zarodka albo płodu."
   },
   {
    "id": 179,
    "termin": "Terminator",
-   "definicja": "sekwencja DNA sygnalizująca zakończenie transkrypcji."
+   "definicja": "sekwencja DNA sygnalizująca zakończenie transkrypcji.",
+   "prosto": "Fragment DNA, który mówi: „tu kończymy przepisywanie”."
   },
   {
    "id": 180,
    "termin": "Transkrypcja",
-   "definicja": "proces przepisywania informacji genetycznej z DNA na RNA."
+   "definicja": "proces przepisywania informacji genetycznej z DNA na RNA.",
+   "prosto": "Przepisywanie informacji z DNA na RNA."
   },
   {
    "id": 181,
    "termin": "Transkrypt RNA",
-   "definicja": "cząsteczka RNA powstała w wyniku transkrypcji."
+   "definicja": "cząsteczka RNA powstała w wyniku transkrypcji.",
+   "prosto": "RNA powstałe w wyniku przepisywania DNA (transkrypcji)."
   },
   {
    "id": 182,
    "termin": "Translacja",
-   "definicja": "proces syntezy łańcucha polipeptydowego (białka) na matrycy mRNA."
+   "definicja": "proces syntezy łańcucha polipeptydowego (białka) na matrycy mRNA.",
+   "prosto": "Budowanie białka na rybosomie według przepisu z mRNA."
   },
   {
    "id": 183,
    "termin": "Translokacja",
-   "definicja": "przeniesienie fragmentu chromosomu na inny chromosom niehomologiczny."
+   "definicja": "przeniesienie fragmentu chromosomu na inny chromosom niehomologiczny.",
+   "prosto": "Fragment chromosomu odrywa się i przyczepia do innego chromosomu, który nie jest jego parą."
   },
   {
    "id": 184,
    "termin": "Transpozon",
-   "definicja": "ruchomy odcinek DNA mogący zmieniać swoje położenie w genomie („skaczący gen”)."
+   "definicja": "ruchomy odcinek DNA mogący zmieniać swoje położenie w genomie („skaczący gen”).",
+   "prosto": "„Skaczący gen” – fragment DNA, który może zmieniać swoje miejsce w genomie."
   },
   {
    "id": 185,
    "termin": "Transpozycja",
-   "definicja": "proces przemieszczania się transpozonów w obrębie genomu."
+   "definicja": "proces przemieszczania się transpozonów w obrębie genomu.",
+   "prosto": "Przeskakiwanie transpozonów z jednego miejsca genomu w inne."
   },
   {
    "id": 186,
    "termin": "Transwersja",
-   "definicja": "substytucja, w której puryna zastępuje pirymidynę lub odwrotnie."
+   "definicja": "substytucja, w której puryna zastępuje pirymidynę lub odwrotnie.",
+   "prosto": "Zamiana „litery” na literę innego typu: puryny na pirymidynę albo odwrotnie."
   },
   {
    "id": 187,
    "termin": "Tranzycja",
-   "definicja": "substytucja puryny na inną purynę lub pirymidyny na inną pirymidynę."
+   "definicja": "substytucja puryny na inną purynę lub pirymidyny na inną pirymidynę.",
+   "prosto": "Zamiana „litery” na literę tego samego typu: puryny na inną purynę albo pirymidyny na inną pirymidynę."
   },
   {
    "id": 188,
    "termin": "tRNA (transportujący RNA)",
-   "definicja": "rodzaj RNA dostarczający odpowiednie aminokwasy do rybosomu podczas translacji."
+   "definicja": "rodzaj RNA dostarczający odpowiednie aminokwasy do rybosomu podczas translacji.",
+   "prosto": "RNA, które przynosi do rybosomu właściwe aminokwasy podczas budowania białka."
   },
   {
    "id": 189,
    "termin": "Tymina (T)",
-   "definicja": "zasada azotowa (pirymidyna) występująca wyłącznie w DNA."
+   "definicja": "zasada azotowa (pirymidyna) występująca wyłącznie w DNA.",
+   "prosto": "„Litera” zapisu genetycznego występująca tylko w DNA."
   },
   {
    "id": 190,
    "termin": "Uracyl (U)",
-   "definicja": "zasada azotowa (pirymidyna) występująca w RNA zamiast tyminy."
+   "definicja": "zasada azotowa (pirymidyna) występująca w RNA zamiast tyminy.",
+   "prosto": "„Litera” zapisu genetycznego występująca w RNA zamiast tyminy."
   },
   {
    "id": 191,
    "termin": "Widełki replikacyjne",
-   "definicja": "miejsce rozplatania podwójnej helisy DNA, w którym zachodzi replikacja."
+   "definicja": "miejsce rozplatania podwójnej helisy DNA, w którym zachodzi replikacja.",
+   "prosto": "Miejsce, w którym podwójna helisa jest rozplatana i kopiowana – wygląda jak rozwidlenie."
   },
   {
    "id": 192,
    "termin": "Zmienność",
-   "definicja": "występowanie różnic w cechach między osobnikami tego samego gatunku."
+   "definicja": "występowanie różnic w cechach między osobnikami tego samego gatunku.",
+   "prosto": "Osobniki jednego gatunku różnią się od siebie cechami."
   },
   {
    "id": 193,
    "termin": "Zmienność ciągła",
-   "definicja": "zmienność cech ilościowych przyjmujących dowolne wartości z pewnego zakresu (np. masa ciała)."
+   "definicja": "zmienność cech ilościowych przyjmujących dowolne wartości z pewnego zakresu (np. masa ciała).",
+   "prosto": "Cecha może przyjmować dowolną wartość z pewnego zakresu, np. masa ciała."
   },
   {
    "id": 194,
    "termin": "Zmienność fluktuacyjna",
-   "definicja": "niedziedziczna zmienność wywołana wpływem czynników środowiskowych."
+   "definicja": "niedziedziczna zmienność wywołana wpływem czynników środowiskowych.",
+   "prosto": "Różnice wywołane przez otoczenie, które nie przechodzą na potomstwo."
   },
   {
    "id": 195,
    "termin": "Zmienność genetyczna",
-   "definicja": "zmienność wynikająca z różnic w materiale genetycznym osobników."
+   "definicja": "zmienność wynikająca z różnic w materiale genetycznym osobników.",
+   "prosto": "Różnice między osobnikami wynikające z tego, że mają różne geny."
   },
   {
    "id": 196,
    "termin": "Zmienność mutacyjna",
-   "definicja": "zmienność genetyczna wywołana powstawaniem mutacji."
+   "definicja": "zmienność genetyczna wywołana powstawaniem mutacji.",
+   "prosto": "Różnice między osobnikami spowodowane przez mutacje."
   },
   {
    "id": 197,
    "termin": "Zmienność nieciągła",
-   "definicja": "zmienność cech jakościowych występujących w wyraźnie odrębnych wariantach (np. kolor oczu)."
+   "definicja": "zmienność cech jakościowych występujących w wyraźnie odrębnych wariantach (np. kolor oczu).",
+   "prosto": "Cecha ma kilka wyraźnie różnych wersji bez stanów pośrednich, np. kolor oczu."
   },
   {
    "id": 198,
    "termin": "Zmienność osobnicza",
-   "definicja": "zróżnicowanie cech między poszczególnymi osobnikami w obrębie populacji."
+   "definicja": "zróżnicowanie cech między poszczególnymi osobnikami w obrębie populacji.",
+   "prosto": "Każdy osobnik w populacji jest trochę inny od pozostałych."
   },
   {
    "id": 199,
    "termin": "Zmienność rekombinacyjna",
-   "definicja": "zmienność wynikająca z tasowania istniejących genów podczas mejozy i zapłodnienia."
+   "definicja": "zmienność wynikająca z tasowania istniejących genów podczas mejozy i zapłodnienia.",
+   "prosto": "Różnice powstające przez „tasowanie” genów rodziców podczas mejozy i zapłodnienia."
   },
   {
    "id": 200,
    "termin": "Zmienność środowiskowa (fluktuacyjna)",
-   "definicja": "zróżnicowanie fenotypowe organizmów o tym samym genotypie spowodowane warunkami środowiska."
+   "definicja": "zróżnicowanie fenotypowe organizmów o tym samym genotypie spowodowane warunkami środowiska.",
+   "prosto": "Organizmy o takich samych genach wyglądają różnie, bo żyją w różnych warunkach."
   }
  ]
 }

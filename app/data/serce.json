@@ -1,0 +1,321 @@
+[
+ {
+  "id": "przedsionek_prawy",
+  "name": "Przedsionek prawy",
+  "syn": [
+   "prawy przedsionek"
+  ],
+  "parents": [],
+  "region": "jamy",
+  "group": "Jamy serca",
+  "color": "#5d7fc9",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0); płatki przednie zastawek: BodyParts3D 4.0",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "przedsionek_lewy",
+  "name": "Przedsionek lewy",
+  "syn": [
+   "lewy przedsionek"
+  ],
+  "parents": [],
+  "region": "jamy",
+  "group": "Jamy serca",
+  "color": "#d0675e",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0); płatki przednie zastawek: BodyParts3D 4.0",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "komora_prawa",
+  "name": "Komora prawa",
+  "syn": [
+   "prawa komora"
+  ],
+  "parents": [],
+  "region": "jamy",
+  "group": "Jamy serca",
+  "color": "#7c97d6",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0); płatki przednie zastawek: BodyParts3D 4.0",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "komora_lewa",
+  "name": "Komora lewa",
+  "syn": [
+   "lewa komora"
+  ],
+  "parents": [],
+  "region": "jamy",
+  "group": "Jamy serca",
+  "color": "#c4473d",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0); płatki przednie zastawek: BodyParts3D 4.0",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "przegroda",
+  "name": "Przegroda międzykomorowa",
+  "syn": [
+   "przegroda komorowa",
+   "przegroda międzykomorowa serca"
+  ],
+  "parents": [],
+  "region": "jamy",
+  "group": "Jamy serca",
+  "color": "#a83a5a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0); płatki przednie zastawek: BodyParts3D 4.0",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Wyznaczona jako część ściany lewej komory przylegająca do prawej komory."
+ },
+ {
+  "id": "aorta",
+  "name": "Aorta",
+  "syn": [
+   "aorta wstępująca",
+   "łuk aorty",
+   "tętnica główna"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#d63a2f",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0); płatki przednie zastawek: BodyParts3D 4.0",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "pien_plucny",
+  "name": "Pień płucny",
+  "syn": [
+   "pień płucny serca",
+   "tętnica płucna"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#4b6fd0",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0); płatki przednie zastawek: BodyParts3D 4.0",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "zyla_glowna_gorna",
+  "name": "Żyła główna górna",
+  "syn": [
+   "żyła czcza górna"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#2f56a8",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0); płatki przednie zastawek: BodyParts3D 4.0",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "zyla_glowna_dolna",
+  "name": "Żyła główna dolna",
+  "syn": [
+   "żyła czcza dolna"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#2f56a8",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0); płatki przednie zastawek: BodyParts3D 4.0",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "zyly_plucne",
+  "name": "Żyły płucne",
+  "syn": [
+   "żyła płucna",
+   "żyły płucne prawe",
+   "żyły płucne lewe"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#d9625a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0); płatki przednie zastawek: BodyParts3D 4.0",
+  "alt": null,
+  "sides": [
+   "P",
+   "L"
+  ],
+  "sideNames": {
+   "P": "prawe",
+   "L": "lewe"
+  }
+ },
+ {
+  "id": "t_wiencowe",
+  "name": "Tętnice wieńcowe",
+  "syn": [
+   "tętnica wieńcowa",
+   "tętnica wieńcowa prawa",
+   "tętnica wieńcowa lewa",
+   "naczynia wieńcowe"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#ff5a3c",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0); płatki przednie zastawek: BodyParts3D 4.0",
+  "alt": null,
+  "sides": [
+   "P",
+   "L"
+  ],
+  "sideNames": {
+   "P": "prawa",
+   "L": "lewa"
+  }
+ },
+ {
+  "id": "zastawka_trojdzielna",
+  "name": "Zastawka trójdzielna",
+  "syn": [
+   "zastawka przedsionkowo-komorowa prawa",
+   "zastawka trójdzielna serca"
+  ],
+  "parents": [],
+  "region": "wnetrze",
+  "group": "Wnętrze serca",
+  "color": "#f1e4c4",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0); płatki przednie zastawek: BodyParts3D 4.0",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "zastawka_dwudzielna",
+  "name": "Zastawka dwudzielna",
+  "syn": [
+   "zastawka mitralna",
+   "zastawka przedsionkowo-komorowa lewa"
+  ],
+  "parents": [],
+  "region": "wnetrze",
+  "group": "Wnętrze serca",
+  "color": "#f1e4c4",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0); płatki przednie zastawek: BodyParts3D 4.0",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "m_brodawkowate",
+  "name": "Mięśnie brodawkowate",
+  "syn": [
+   "mięsień brodawkowaty"
+  ],
+  "parents": [],
+  "region": "wnetrze",
+  "group": "Wnętrze serca",
+  "color": "#b23a3a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0); płatki przednie zastawek: BodyParts3D 4.0",
+  "alt": null,
+  "sides": [
+   "P",
+   "L"
+  ],
+  "sideNames": {
+   "P": "prawa komora",
+   "L": "lewa komora"
+  }
+ },
+ {
+  "id": "struny",
+  "name": "Struny ścięgniste",
+  "syn": [
+   "nici ścięgniste",
+   "struna ścięgnista"
+  ],
+  "parents": [],
+  "region": "wnetrze",
+  "group": "Wnętrze serca",
+  "color": "#e0b84a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "Z-Anatomy (CC BY-SA 4.0); płatki przednie zastawek: BodyParts3D 4.0",
+  "alt": null,
+  "sides": [
+   "P",
+   "L"
+  ],
+  "sideNames": {
+   "P": "prawa komora",
+   "L": "lewa komora"
+  },
+  "info": "Wydzielone z siatek płatków zastawek (część bliżej mięśni brodawkowatych)."
+ }
+]

@@ -9,12 +9,19 @@ Wersja „serwerowa” (to samo, osobne pliki, modele ładowane dopiero przy wyb
   macOS/Linux:  ./uruchom-mac-linux.sh
   albo ręcznie: python -m http.server 8765   lub   npx serve .   i otwórz http://localhost:8765
 
-Zakładki u góry: Układ pokarmowy · Wątroba · Trzustka · Jama ustna i język ·
-Karta pracy: ściana, pierścień, język (3 podwidoki: ściana przewodu – model K23, pierścień limfatyczny gardła,
-grzbiet języka i brodawki) · Układ mięśniowy (tylko mięśnie opisane na rycinach) ·
+Strona główna: kafelki w sliderze – strzałki ‹ ›, przeciągnięcie myszą / palcem, kropki, klawisze ← →,
+filtr grup. Kliknij kafelek, aby wejść do działu; przycisk „Strona główna” wraca do kafelków.
+Działy: Układ pokarmowy · Wątroba · Trzustka · Jama ustna i język · Karta pracy (ściana – model K23, pierścień
+limfatyczny gardła, grzbiet języka) · Układ moczowy · Nerka – przekrój · Nefron i ciałko nerkowe (K13) ·
+Pęcherz moczowy · Układ rozrodczy żeński · Układ rozrodczy męski · Zapłodnienie i pierwsze dni ciąży ·
+Gruczoły dokrewne i hormony · Układ oddechowy (płuca / płaty / segmenty) · Pęcherzyki płucne · Serce ·
+Układ mięśniowy (tylko mięśnie opisane na rycinach) ·
 Genetyka – fiszki (200 pojęć z „Bazy pojęć i terminów z zakresu genetyki”: odwracanie kartą lub spacją,
-← / → poprzednia / następna, 1 – umiem, 2 – jeszcze nie, tasowanie, tylko trudne, lista haseł, tryb „Wpisz hasło”;
-postęp zapisuje się w przeglądarce).
+← / → poprzednia / następna, 1 – umiem, 2 – jeszcze nie, tasowanie, tylko trudne, lista haseł;
+„Prościej:” – uproszczona definicja prostymi słowami (można ukryć);
+Wpisz: „Definicja → pojęcie” albo „Pojęcie → definicja” (łagodna ocena po słowach kluczowych, od ok. 50%,
+zaznaczone trafione słowa, przyciski Zaliczam / Nie zaliczam); postęp zapisuje się osobno dla każdego trybu).
+Linki: #serce, #nefron, #genetyka itd. otwierają dział od razu; # – strona główna.
 Sekcja „Widok”: gotowe ustawienia kamery (np. przód / tył (komórki), powierzchnia przeponowa / trzewna),
 w Wątrobie przełącznik Płaty ↔ Segmenty I–VIII, w Jamie ustnej – przełącznik mięśni języka.
 

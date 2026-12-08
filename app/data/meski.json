@@ -1,0 +1,452 @@
+[
+ {
+  "id": "jadro",
+  "name": "Jądro",
+  "syn": [
+   "jądra"
+  ],
+  "parents": [],
+  "region": "gonada",
+  "group": "Gonada i drogi nasienne",
+  "color": "#e7d4a8",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Pokazano lewe jądro (przekrój pośrodkowy – lewa połowa ciała)."
+ },
+ {
+  "id": "najadrze",
+  "name": "Najądrze",
+  "syn": [],
+  "parents": [],
+  "region": "gonada",
+  "group": "Gonada i drogi nasienne",
+  "color": "#c6a35c",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "nasieniowod",
+  "name": "Nasieniowód",
+  "syn": [
+   "nasieniowody"
+  ],
+  "parents": [],
+  "region": "gonada",
+  "group": "Gonada i drogi nasienne",
+  "color": "#d7c9a0",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "pecherzyk_nasienny",
+  "name": "Pęcherzyk nasienny",
+  "syn": [
+   "pęcherzyki nasienne"
+  ],
+  "parents": [],
+  "region": "gonada",
+  "group": "Gonada i drogi nasienne",
+  "color": "#b6a35a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "prostata",
+  "name": "Gruczoł krokowy",
+  "syn": [
+   "prostata",
+   "stercz"
+  ],
+  "parents": [],
+  "region": "gonada",
+  "group": "Gonada i drogi nasienne",
+  "color": "#c99a6a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "cowper",
+  "name": "Gruczoł opuszkowo-cewkowy (Cowpera)",
+  "syn": [
+   "gruczoł opuszkowo-cewkowy",
+   "gruczoł Cowpera",
+   "gruczoły Cowpera"
+  ],
+  "parents": [],
+  "region": "gonada",
+  "group": "Gonada i drogi nasienne",
+  "color": "#a07ac0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "cewka",
+  "name": "Cewka moczowa",
+  "syn": [
+   "cewka"
+  ],
+  "parents": [],
+  "region": "gonada",
+  "group": "Gonada i drogi nasienne",
+  "color": "#f0d84a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "cialo_jamiste",
+  "name": "Ciało jamiste prącia",
+  "syn": [
+   "ciała jamiste",
+   "ciało jamiste"
+  ],
+  "parents": [
+   "Prącie"
+  ],
+  "region": "pracie",
+  "group": "Prącie i moszna",
+  "color": "#c86a6a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "cialo_gabczaste",
+  "name": "Ciało gąbczaste prącia",
+  "syn": [
+   "ciało gąbczaste"
+  ],
+  "parents": [
+   "Prącie"
+  ],
+  "region": "pracie",
+  "group": "Prącie i moszna",
+  "color": "#e09a8a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "zoladz",
+  "name": "Żołądź prącia",
+  "syn": [
+   "żołądź"
+  ],
+  "parents": [
+   "Prącie"
+  ],
+  "region": "pracie",
+  "group": "Prącie i moszna",
+  "color": "#e8a0a8",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "pracie",
+  "name": "Prącie",
+  "syn": [
+   "penis",
+   "skóra prącia"
+  ],
+  "parents": [],
+  "region": "pracie",
+  "group": "Prącie i moszna",
+  "color": "#e3c0a8",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Zaznaczone jako powłoka skórna trzonu; wewnątrz ciała jamiste i ciało gąbczaste."
+ },
+ {
+  "id": "napletek",
+  "name": "Napletek",
+  "syn": [],
+  "parents": [
+   "Prącie"
+  ],
+  "region": "pracie",
+  "group": "Prącie i moszna",
+  "color": "#d8a890",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "moszna",
+  "name": "Moszna",
+  "syn": [],
+  "parents": [],
+  "region": "pracie",
+  "group": "Prącie i moszna",
+  "color": "#cfa58e",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Model uproszczony: worek skórny otaczający jądro i najądrze."
+ },
+ {
+  "id": "pecherz",
+  "name": "Pęcherz moczowy",
+  "syn": [
+   "pęcherz"
+  ],
+  "parents": [],
+  "region": "sasiednie",
+  "group": "Narządy sąsiednie",
+  "color": "#d98a6a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "moczowod",
+  "name": "Moczowód",
+  "syn": [
+   "moczowody"
+  ],
+  "parents": [],
+  "region": "sasiednie",
+  "group": "Narządy sąsiednie",
+  "color": "#efd77c",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "kosc_lonowa",
+  "name": "Kość łonowa",
+  "syn": [
+   "kość łonowa lewa"
+  ],
+  "parents": [],
+  "region": "sasiednie",
+  "group": "Narządy sąsiednie",
+  "color": "#e9dfc6",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "spojenie",
+  "name": "Spojenie łonowe",
+  "syn": [
+   "spojenie"
+  ],
+  "parents": [],
+  "region": "sasiednie",
+  "group": "Narządy sąsiednie",
+  "color": "#9fc4d8",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "wiez_wieszadlowe",
+  "name": "Więzadło wieszadłowe prącia",
+  "syn": [
+   "więzadło wieszadłowe"
+  ],
+  "parents": [],
+  "region": "sasiednie",
+  "group": "Narządy sąsiednie",
+  "color": "#7fb08a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "wiez_lonowe_dolne",
+  "name": "Więzadło łonowe dolne",
+  "syn": [
+   "więzadło łukowate łonowe",
+   "więzadło łonowe łukowate"
+  ],
+  "parents": [],
+  "region": "sasiednie",
+  "group": "Narządy sąsiednie",
+  "color": "#5f9a8a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "cialo_krocza",
+  "name": "Ciało krocza",
+  "syn": [
+   "środek ścięgnisty krocza"
+  ],
+  "parents": [],
+  "region": "sasiednie",
+  "group": "Narządy sąsiednie",
+  "color": "#8a7fb8",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "odbytnica",
+  "name": "Odbytnica",
+  "syn": [
+   "bańka odbytnicy"
+  ],
+  "parents": [],
+  "region": "sasiednie",
+  "group": "Narządy sąsiednie",
+  "color": "#b98a7a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "odbyt",
+  "name": "Odbyt (kanał odbytu)",
+  "syn": [
+   "odbyt",
+   "kanał odbytu",
+   "kanał odbytniczy"
+  ],
+  "parents": [],
+  "region": "sasiednie",
+  "group": "Narządy sąsiednie",
+  "color": "#9c6a5e",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "esica",
+  "name": "Esica",
+  "syn": [
+   "okrężnica esowata"
+  ],
+  "parents": [],
+  "region": "sasiednie",
+  "group": "Narządy sąsiednie",
+  "color": "#c9a06a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ }
+]

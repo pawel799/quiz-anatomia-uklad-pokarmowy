@@ -1,0 +1,261 @@
+[
+ {
+  "id": "torebka",
+  "name": "Torebka włóknista nerki",
+  "syn": [
+   "torebka nerki",
+   "torebka włóknista"
+  ],
+  "parents": [],
+  "region": "miazsz",
+  "group": "Miąższ nerki",
+  "color": "#ddd0c2",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny – przekrój czołowy nerki (ryc. 5.2, plansza, model 3B K13 – strefa A)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "kora",
+  "name": "Kora nerki",
+  "syn": [
+   "istota korowa",
+   "istota korowa nerki",
+   "kora"
+  ],
+  "parents": [],
+  "region": "miazsz",
+  "group": "Miąższ nerki",
+  "color": "#c4614e",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny – przekrój czołowy nerki (ryc. 5.2, plansza, model 3B K13 – strefa A)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "promienie",
+  "name": "Promienie rdzeniowe",
+  "syn": [
+   "promienie rdzenne",
+   "promień rdzeniowy"
+  ],
+  "parents": [],
+  "region": "miazsz",
+  "group": "Miąższ nerki",
+  "color": "#eaa08a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny – przekrój czołowy nerki (ryc. 5.2, plansza, model 3B K13 – strefa A)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "piramidy",
+  "name": "Rdzeń nerki (piramidy nerkowe)",
+  "syn": [
+   "rdzeń nerki",
+   "piramidy nerkowe",
+   "piramida nerkowa",
+   "istota rdzenna",
+   "piramidy"
+  ],
+  "parents": [],
+  "region": "miazsz",
+  "group": "Miąższ nerki",
+  "color": "#93332c",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny – przekrój czołowy nerki (ryc. 5.2, plansza, model 3B K13 – strefa A)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "brodawka",
+  "name": "Brodawka nerkowa",
+  "syn": [
+   "brodawki nerkowe"
+  ],
+  "parents": [],
+  "region": "miazsz",
+  "group": "Miąższ nerki",
+  "color": "#6a211d",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny – przekrój czołowy nerki (ryc. 5.2, plansza, model 3B K13 – strefa A)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "slup",
+  "name": "Słup nerkowy",
+  "syn": [
+   "słupy nerkowe",
+   "słupy Bertina"
+  ],
+  "parents": [],
+  "region": "miazsz",
+  "group": "Miąższ nerki",
+  "color": "#d98a72",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny – przekrój czołowy nerki (ryc. 5.2, plansza, model 3B K13 – strefa A)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "kielich_mniejszy",
+  "name": "Kielich nerkowy mniejszy",
+  "syn": [
+   "kielichy nerkowe mniejsze",
+   "kielich mniejszy"
+  ],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi moczowe",
+  "color": "#f2d98a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny – przekrój czołowy nerki (ryc. 5.2, plansza, model 3B K13 – strefa A)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "kielich_wiekszy",
+  "name": "Kielich nerkowy większy",
+  "syn": [
+   "kielichy nerkowe większe",
+   "kielich większy"
+  ],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi moczowe",
+  "color": "#e6c25a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny – przekrój czołowy nerki (ryc. 5.2, plansza, model 3B K13 – strefa A)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "miedniczka",
+  "name": "Miedniczka nerkowa",
+  "syn": [
+   "miedniczka"
+  ],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi moczowe",
+  "color": "#d3a53b",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny – przekrój czołowy nerki (ryc. 5.2, plansza, model 3B K13 – strefa A)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "moczowod",
+  "name": "Moczowód",
+  "syn": [],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi moczowe",
+  "color": "#e0bd68",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny – przekrój czołowy nerki (ryc. 5.2, plansza, model 3B K13 – strefa A)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "zatoka",
+  "name": "Zatoka nerkowa",
+  "syn": [
+   "zatoka nerki",
+   "tkanka tłuszczowa zatoki nerkowej"
+  ],
+  "parents": [],
+  "region": "drogi",
+  "group": "Drogi moczowe",
+  "color": "#f7f1dc",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny – przekrój czołowy nerki (ryc. 5.2, plansza, model 3B K13 – strefa A)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "t_nerkowa",
+  "name": "Tętnica nerkowa",
+  "syn": [
+   "tętnice nerkowe",
+   "gałęzie tętnicy nerkowej"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#d63a2f",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny – przekrój czołowy nerki (ryc. 5.2, plansza, model 3B K13 – strefa A)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ },
+ {
+  "id": "z_nerkowa",
+  "name": "Żyła nerkowa",
+  "syn": [
+   "żyły nerkowe",
+   "dopływy żyły nerkowej"
+  ],
+  "parents": [],
+  "region": "naczynia",
+  "group": "Naczynia",
+  "color": "#3561c4",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny – przekrój czołowy nerki (ryc. 5.2, plansza, model 3B K13 – strefa A)",
+  "alt": null,
+  "sides": [
+   "C"
+  ]
+ }
+]

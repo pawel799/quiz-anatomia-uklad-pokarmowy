@@ -11,3 +11,7 @@ Modele `app/models/pokarmowy.glb`, `miesniowy.glb` i `szkielet.glb` to utwory za
 Szczegóły, w tym lista struktur zamodelowanych („granice przybliżone”), są w `app/credits.html`.
 
 Modele z zakładki „Karta pracy” (ściana przewodu wzorowana na modelu 3B Scientific K23, pierścień limfatyczny gardła, grzbiet języka) są schematami zbudowanymi proceduralnie (`pipeline/build_karta.py`), CC BY-SA 4.0.
+
+Nowe działy (układ moczowy, nerka, nefron, pęcherz moczowy, układ rozrodczy żeński i męski, zapłodnienie, gruczoły dokrewne, układ oddechowy, pęcherzyki płucne, serce) łączą siatki BodyParts3D i Z-Anatomy ze strukturami zbudowanymi proceduralnie (`pipeline/s5_*.py`, `pipeline/lib5.py`). Struktury proceduralne i wyznaczone geometrycznie mają w aplikacji dopisek „granice przybliżone”; pełna lista jest w `app/credits.html` i README. Działy „Zapłodnienie i pierwsze dni ciąży” i „Pęcherzyki płucne” oraz prawie cały układ żeński to schematy, nie skany. CC BY-SA 4.0.
+
+Fiszki z genetyki: definicje z „BAZY POJĘĆ I TERMINÓW Z ZAKRESU GENETYKI” bez zmian; wersje „Prościej” to własne uproszczenia tych definicji (`pipeline/genetyka_prosto.json`).

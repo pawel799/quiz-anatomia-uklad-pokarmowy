@@ -1,0 +1,237 @@
+[
+ {
+  "id": "szyszynka",
+  "name": "Szyszynka",
+  "syn": [
+   "gruczoł szyszynkowy",
+   "epifiza"
+  ],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa i szyja",
+  "color": "#b07cc6",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Hormon: melatonina – reguluje rytm dobowy (sen i czuwanie)."
+ },
+ {
+  "id": "przysadka",
+  "name": "Przysadka",
+  "syn": [
+   "przysadka mózgowa",
+   "hipofiza"
+  ],
+  "parents": [],
+  "region": "glowa",
+  "group": "Głowa i szyja",
+  "color": "#7f63c9",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Hormony: GH (hormon wzrostu), TSH, ACTH, FSH, LH, prolaktyna; z tylnego płata uwalniane są oksytocyna i wazopresyna (wytwarzane w podwzgórzu)."
+ },
+ {
+  "id": "tarczyca",
+  "name": "Tarczyca",
+  "syn": [
+   "gruczoł tarczowy"
+  ],
+  "parents": [],
+  "region": "szyja",
+  "group": "Głowa i szyja",
+  "color": "#c9544a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Hormony: tyroksyna (T4), trójjodotyronina (T3), kalcytonina."
+ },
+ {
+  "id": "przytarczyce",
+  "name": "Przytarczyce",
+  "syn": [
+   "gruczoły przytarczyczne",
+   "przytarczyca"
+  ],
+  "parents": [],
+  "region": "szyja",
+  "group": "Głowa i szyja",
+  "color": "#e8b04a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ],
+  "sideNames": {
+   "R": "prawe",
+   "L": "lewe"
+  },
+  "info": "Hormon: parathormon (PTH) – podnosi stężenie wapnia we krwi."
+ },
+ {
+  "id": "grasica",
+  "name": "Grasica",
+  "syn": [],
+  "parents": [],
+  "region": "tulow",
+  "group": "Klatka piersiowa",
+  "color": "#d9a58f",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Hormon: tymozyna – wpływa na dojrzewanie limfocytów T; grasica zanika po okresie dojrzewania."
+ },
+ {
+  "id": "sutki",
+  "name": "Gruczoły sutkowe (sutki)",
+  "syn": [
+   "sutki",
+   "sutek",
+   "gruczoł sutkowy",
+   "pierś",
+   "piersi"
+  ],
+  "parents": [],
+  "region": "tulow",
+  "group": "Klatka piersiowa",
+  "color": "#efb3a6",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ],
+  "sideNames": {
+   "R": "prawy",
+   "L": "lewy"
+  },
+  "info": "Gruczoł sutkowy nie jest gruczołem dokrewnym – to narząd docelowy hormonów (prolaktyna pobudza wytwarzanie mleka, oksytocyna jego wypływ). Model uproszczony.",
+  "view": "f"
+ },
+ {
+  "id": "nadnercza",
+  "name": "Nadnercza",
+  "syn": [
+   "nadnercze",
+   "gruczoły nadnerczowe"
+  ],
+  "parents": [],
+  "region": "brzuch",
+  "group": "Jama brzuszna",
+  "color": "#e0a63a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ],
+  "sideNames": {
+   "R": "prawe",
+   "L": "lewe"
+  },
+  "info": "Hormony: adrenalina i noradrenalina (rdzeń), kortyzol i aldosteron (kora)."
+ },
+ {
+  "id": "trzustka",
+  "name": "Trzustka",
+  "syn": [
+   "wyspy trzustkowe",
+   "wyspy Langerhansa"
+  ],
+  "parents": [],
+  "region": "brzuch",
+  "group": "Jama brzuszna",
+  "color": "#e7c07a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "info": "Hormony (wyspy trzustkowe): insulina, glukagon."
+ },
+ {
+  "id": "jajniki",
+  "name": "Jajniki",
+  "syn": [
+   "jajnik"
+  ],
+  "parents": [],
+  "region": "miednica",
+  "group": "Gonady",
+  "color": "#e48fb0",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ],
+  "sideNames": {
+   "R": "prawy",
+   "L": "lewy"
+  },
+  "info": "Hormony: estrogeny, progesteron. Model uproszczony.",
+  "view": "f"
+ },
+ {
+  "id": "jadra",
+  "name": "Jądra",
+  "syn": [
+   "jądro"
+  ],
+  "parents": [],
+  "region": "miednica",
+  "group": "Gonady",
+  "color": "#6fa0d8",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)",
+  "alt": null,
+  "sides": [
+   "R",
+   "L"
+  ],
+  "sideNames": {
+   "R": "prawy",
+   "L": "lewy"
+  },
+  "info": "Hormon: testosteron.",
+  "view": "m"
+ }
+]

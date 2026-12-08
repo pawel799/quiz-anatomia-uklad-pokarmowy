@@ -1,0 +1,1231 @@
+[
+ {
+  "id": "torebka",
+  "name": "Torebka włóknista nerki",
+  "syn": [
+   "torebka nerki",
+   "torebka włóknista"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Strefa A – nerka",
+  "color": "#ddd0c2",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "A"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "kora",
+  "name": "Kora nerki",
+  "syn": [
+   "istota korowa",
+   "istota korowa nerki",
+   "kora"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Strefa A – nerka",
+  "color": "#c4614e",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "A",
+   "B",
+   "C"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "promienie",
+  "name": "Promienie rdzeniowe",
+  "syn": [
+   "promienie rdzenne",
+   "promień rdzeniowy"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Strefa A – nerka",
+  "color": "#eaa08a",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "A",
+   "B"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "piramidy",
+  "name": "Rdzeń nerki (piramidy nerkowe)",
+  "syn": [
+   "rdzeń nerki",
+   "piramidy nerkowe",
+   "piramida nerkowa",
+   "istota rdzenna",
+   "piramidy"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Strefa A – nerka",
+  "color": "#93332c",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "A",
+   "B",
+   "C"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "brodawka",
+  "name": "Brodawka nerkowa",
+  "syn": [
+   "brodawki nerkowe"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Strefa A – nerka",
+  "color": "#6a211d",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "A"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "slup",
+  "name": "Słup nerkowy",
+  "syn": [
+   "słupy nerkowe",
+   "słupy Bertina"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Strefa A – nerka",
+  "color": "#d98a72",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "A"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "kielich_mniejszy",
+  "name": "Kielich nerkowy mniejszy",
+  "syn": [
+   "kielichy nerkowe mniejsze",
+   "kielich mniejszy"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Strefa A – nerka",
+  "color": "#f2d98a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "A"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "kielich_wiekszy",
+  "name": "Kielich nerkowy większy",
+  "syn": [
+   "kielichy nerkowe większe",
+   "kielich większy"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Strefa A – nerka",
+  "color": "#e6c25a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "A"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "miedniczka",
+  "name": "Miedniczka nerkowa",
+  "syn": [
+   "miedniczka"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Strefa A – nerka",
+  "color": "#d3a53b",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "A"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "moczowod",
+  "name": "Moczowód",
+  "syn": [],
+  "parents": [],
+  "region": "all",
+  "group": "Strefa A – nerka",
+  "color": "#e0bd68",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "A"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "zatoka",
+  "name": "Zatoka nerkowa",
+  "syn": [
+   "zatoka nerki",
+   "tkanka tłuszczowa zatoki nerkowej"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Strefa A – nerka",
+  "color": "#f7f1dc",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "A"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "t_nerkowa",
+  "name": "Tętnica nerkowa",
+  "syn": [
+   "tętnice nerkowe",
+   "gałęzie tętnicy nerkowej"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Strefa A – nerka",
+  "color": "#d63a2f",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "A"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "z_nerkowa",
+  "name": "Żyła nerkowa",
+  "syn": [
+   "żyły nerkowe",
+   "dopływy żyły nerkowej"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Strefa A – nerka",
+  "color": "#3561c4",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "A"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "labirynt",
+  "name": "Labirynt korowy (labirynt nerkowy)",
+  "syn": [
+   "labirynt korowy",
+   "labirynt nerkowy",
+   "labirynt kory nerki"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#c96a58",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "B"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "cialko",
+  "name": "Ciałko nerkowe",
+  "syn": [
+   "ciałka nerkowe",
+   "ciałko nerkowe Malpighiego",
+   "ciałko Malpighiego"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#c0392b",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "B",
+   "C",
+   "D"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "t_lukowata",
+  "name": "Tętnica łukowata",
+  "syn": [
+   "tętnice łukowate"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#d23a2f",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "C",
+   "D"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "z_lukowata",
+  "name": "Żyła łukowata",
+  "syn": [
+   "żyły łukowate"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#3b63c4",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "C",
+   "D"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "t_miedzyzrazikowa",
+  "name": "Tętnica międzyzrazikowa",
+  "syn": [
+   "tętnice międzyzrazikowe"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#d23a2f",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "C",
+   "D"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "z_miedzyzrazikowa",
+  "name": "Żyła międzyzrazikowa",
+  "syn": [
+   "żyły międzyzrazikowe"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#3b63c4",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "C",
+   "D"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "k_blizszy",
+  "name": "Kanalik bliższy",
+  "syn": [
+   "kanalik proksymalny",
+   "cewka bliższa",
+   "kanaliki bliższe"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#d8d2c6",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "C",
+   "F"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "odcinek_cienki",
+  "name": "Odcinek cienki kanalika",
+  "syn": [
+   "odcinek cienki",
+   "odcinek cienki pętli nefronu",
+   "cienka część pętli Henlego",
+   "kanalik cienki"
+  ],
+  "parents": [
+   "Pętla nefronu (Henlego)"
+  ],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#a9bf6e",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "C",
+   "D",
+   "E"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  },
+  "info": "Część pętli nefronu (Henlego): kanalik prosty bliższy → odcinek cienki (ramię zstępujące i wstępujące) → kanalik prosty dalszy."
+ },
+ {
+  "id": "k_dalszy",
+  "name": "Kanalik dalszy",
+  "syn": [
+   "kanalik dystalny",
+   "cewka dalsza",
+   "kanaliki dalsze"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#e6b13a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "C",
+   "F"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "k_laczacy",
+  "name": "Kanalik łączący",
+  "syn": [
+   "kanaliki łączące",
+   "odcinek łączący"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#f0d27a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "C",
+   "D"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "torebka_bowmana",
+  "name": "Torebka Bowmana",
+  "syn": [
+   "torebka kłębuszka",
+   "torebka kłębuszka nerkowego",
+   "torebka Bowmana-Szumlańskiego"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#e2bd62",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "C",
+   "E",
+   "F"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "klebuszek",
+  "name": "Kłębuszek nerkowy",
+  "syn": [
+   "kłębuszek",
+   "kłębek naczyniowy",
+   "sieć naczyń włosowatych kłębuszka"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#c8463a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "C",
+   "E",
+   "F"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "k_zbiorcze",
+  "name": "Kanaliki zbiorcze",
+  "syn": [
+   "kanalik zbiorczy",
+   "cewki zbiorcze",
+   "kanaliki zbierające"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#f6f2ea",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "C",
+   "D"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "przewod_brodawkowy",
+  "name": "Przewód brodawkowy",
+  "syn": [
+   "przewody brodawkowe",
+   "przewód Belliniego"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#fbf8f0",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "naczynia_proste",
+  "name": "Naczynia proste",
+  "syn": [
+   "naczynia proste rdzenia",
+   "vasa recta"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#b04050",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "C"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "k_kretty_blizszy",
+  "name": "Kanalik kręty bliższy",
+  "syn": [
+   "część kręta kanalika bliższego",
+   "kanalik proksymalny kręty",
+   "cewka kręta bliższa",
+   "kanalik kręty I rzędu"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#d8d2c6",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "D",
+   "E"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "k_prosty_blizszy",
+  "name": "Kanalik prosty bliższy",
+  "syn": [
+   "część prosta kanalika bliższego",
+   "gruba część zstępująca pętli nefronu"
+  ],
+  "parents": [
+   "Ramię zstępujące pętli nefronu",
+   "Pętla nefronu (Henlego)"
+  ],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#d8d2c6",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "D",
+   "E"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  },
+  "info": "Ramię zstępujące pętli nefronu (Henlego) tworzą kanalik prosty bliższy i zstępująca część odcinka cienkiego."
+ },
+ {
+  "id": "k_prosty_dalszy",
+  "name": "Kanalik prosty dalszy",
+  "syn": [
+   "część prosta kanalika dalszego",
+   "gruba część wstępująca pętli nefronu"
+  ],
+  "parents": [
+   "Ramię wstępujące pętli nefronu",
+   "Pętla nefronu (Henlego)"
+  ],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#e6b13a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "D",
+   "E"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  },
+  "info": "Ramię wstępujące pętli nefronu (Henlego) tworzą wstępująca część odcinka cienkiego i kanalik prosty dalszy."
+ },
+ {
+  "id": "k_kretty_dalszy",
+  "name": "Kanalik kręty dalszy",
+  "syn": [
+   "część kręta kanalika dalszego",
+   "kanalik dystalny kręty",
+   "cewka kręta dalsza",
+   "kanalik kręty II rzędu"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#e6b13a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "D",
+   "E"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "naczynia_wlosowate",
+  "name": "Naczynia włosowate",
+  "syn": [
+   "naczynia włosowate okołokanalikowe",
+   "sieć naczyń włosowatych",
+   "kapilary"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#a8456a",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "D"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "t_doprowadzajaca",
+  "name": "Tętniczka doprowadzająca",
+  "syn": [
+   "naczynie doprowadzające",
+   "tętniczka doprowadzająca kłębuszka"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#d23a2f",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "E",
+   "F"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "t_odprowadzajaca",
+  "name": "Tętniczka odprowadzająca",
+  "syn": [
+   "naczynie odprowadzające",
+   "tętniczka odprowadzająca kłębuszka"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#d23a2f",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "E",
+   "F"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "blona_podstawna",
+  "name": "Błona podstawna",
+  "syn": [
+   "błona podstawna kanalika",
+   "błona podstawna nabłonka"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#f3e9c8",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "E"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "rabek",
+  "name": "Rąbek szczoteczkowy",
+  "syn": [
+   "rąbek szczoteczkowy kanalika bliższego",
+   "mikrokosmki",
+   "brzeżek szczoteczkowy"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#f6d6e0",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "E"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "podocyty",
+  "name": "Podocyty",
+  "syn": [
+   "podocyt",
+   "komórki podocytarne",
+   "blaszka trzewna torebki",
+   "komórki nabłonka trzewnego"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#f1ece1",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "F"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "plamka_gesta",
+  "name": "Plamka gęsta",
+  "syn": [
+   "macula densa",
+   "plamka gęsta kanalika dalszego"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#d98f2b",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "F"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "mezangium_zewn",
+  "name": "Komórki mezangialne zewnątrzkłębuszkowe",
+  "syn": [
+   "komórki mezangium zewnątrzkłębuszkowego",
+   "komórki Goormaghtigha",
+   "komórki mezangialne pozakłębuszkowe",
+   "komórki mezangialne"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#9b6fb5",
+  "approx": false,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "F"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  }
+ },
+ {
+  "id": "biegun_naczyniowy",
+  "name": "Biegun naczyniowy",
+  "syn": [
+   "biegun naczyniowy ciałka nerkowego"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#ff8f6b",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "F"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  },
+  "info": "Miejsce, w którym do ciałka wchodzi tętniczka doprowadzająca i wychodzi tętniczka odprowadzająca."
+ },
+ {
+  "id": "biegun_moczowy",
+  "name": "Biegun moczowy",
+  "syn": [
+   "biegun moczowy ciałka nerkowego",
+   "biegun kanalikowy"
+  ],
+  "parents": [],
+  "region": "all",
+  "group": "Struktury",
+  "color": "#ffd36b",
+  "approx": true,
+  "hidden": false,
+  "muscle": false,
+  "src": "model schematyczny wzorowany na modelu 3B Scientific K13 (strefy A–F)",
+  "alt": null,
+  "sides": [
+   "F"
+  ],
+  "sideNames": {
+   "A": "strefa A",
+   "B": "strefa B",
+   "C": "strefa C",
+   "D": "strefa D",
+   "E": "strefa E",
+   "F": "strefa F"
+  },
+  "info": "Miejsce, w którym z torebki Bowmana odchodzi kanalik bliższy."
+ }
+]
