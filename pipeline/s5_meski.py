@@ -47,6 +47,58 @@ def clipz(m, z0=None, z1=None):
     if z0 is not None: m = slice_keep(m, [0, 0, z0], [0, 0, 1])
     if z1 is not None: m = slice_keep(m, [0, 0, z1], [0, 0, -1])
     return m
+
+# ---- odbytnica, kanał odbytu, esica – modele uproszczone (r6): odbytnica tuż przed kością krzyżową i guziczną, za pęcherzem,
+# pęcherzykami nasiennymi i gruczołem krokowym; esica nad odbytnicą, za pęcherzem (karta pracy s. 3: przekrój pośrodkowy miednicy męskiej) ----
+def _seg_frames(pth):
+    Tn = np.gradient(pth, axis=0); Tn /= np.linalg.norm(Tn, axis=1)[:, None] + 1e-12
+    U = np.tile([1.0, 0, 0], (len(pth), 1))
+    N = np.cross(Tn, U); N /= np.linalg.norm(N, axis=1)[:, None] + 1e-12
+    return U, N
+def _prof(v, prof):
+    if np.isscalar(prof): return np.full_like(v, float(prof))
+    a = np.asarray(prof, float); return np.interp(v, a[:, 0], a[:, 1])
+def bowel_masks(Pb, spec, n=16):
+    """spec: (ścieżka BP, promień AP zewn., promień x zewn., grubość ściany). Promienie: liczba albo [(t,r)..].
+    Zwraca (outer, inner) – bryła zewnętrzna i światło (zamknięte zaokrąglonymi końcami)."""
+    outer = np.zeros(len(Pb), bool); inner = np.zeros(len(Pb), bool)
+    for path, r_ap, r_x, wall in spec:
+        pth = catmull(np.asarray(path, float), n)
+        seg = np.linalg.norm(np.diff(pth, axis=0), axis=1); cum = np.r_[0, np.cumsum(seg)]; cum /= cum[-1]
+        U, N = _seg_frames(pth)
+        best = np.full(len(Pb), np.inf); qn = np.zeros(len(Pb)); qu = np.zeros(len(Pb)); qax = np.zeros(len(Pb)); tv = np.zeros(len(Pb))
+        for i in range(len(pth) - 1):
+            a = pth[i]; d = pth[i + 1] - a; L2 = d @ d
+            t = np.clip(((Pb - a) @ d) / L2, 0, 1)
+            q = a + t[:, None] * d; dv = Pb - q
+            dd = np.linalg.norm(dv, axis=1)
+            nn = dv @ N[i]; uu = dv @ U[i]
+            ax = np.sqrt(np.maximum(dd ** 2 - nn ** 2 - uu ** 2, 0))
+            m = dd < best
+            best[m] = dd[m]; qn[m] = nn[m]; qu[m] = uu[m]; qax[m] = ax[m]; tv[m] = cum[i] + t[m] * (cum[i + 1] - cum[i])
+        ra = _prof(tv, r_ap); rx = _prof(tv, r_x)
+        ro = (qn / ra) ** 2 + (qu / rx) ** 2 + (qax / np.minimum(ra, rx)) ** 2
+        ia = np.maximum(ra - wall, 0.6); ix = np.maximum(rx - wall, 0.6)
+        ri = (qn / ia) ** 2 + (qu / ix) ** 2 + (qax / np.minimum(ia, ix)) ** 2
+        outer |= ro <= 1; inner |= ri <= 1
+    return outer, inner
+
+GX, GY, GZ, gorg, _ = grid(np.array([-2.0, -95, 722]), np.array([42.0, 8, 890]), h); GP = np.c_[GX.ravel(), GY.ravel(), GZ.ravel()]
+def gmask(m):
+    vx = m.voxelized(h); M = np.pad(vx.matrix, 3)
+    M = ndi.binary_erosion(ndi.binary_fill_holes(ndi.binary_dilation(M, iterations=2)), iterations=2) | M
+    pts = vx.indices_to_points(np.argwhere(M) - 3); ijk = np.round((pts - gorg) / h).astype(int)
+    ok = np.all((ijk >= 0) & (ijk < np.array(GX.shape)), 1); ijk = ijk[ok]; O = np.zeros(GX.shape, bool); O[ijk[:, 0], ijk[:, 1], ijk[:, 2]] = True; return O
+RECT = [([[0, -38, 738], [0, -44, 750], [0, -47, 764], [0, -44, 782], [0, -38, 805], [0, -33, 828], [0, -32, 842], [0, -36, 856]], [[0, 8], [0.1, 13.5], [1, 13]], [[0, 9], [0.1, 16], [1, 16]], 4.0)]
+SIGP = [([[0, -36, 856], [12, -38, 868], [26, -48, 872], [26, -64, 867], [12, -68, 864], [0, -60, 867], [-12, -50, 869]], 14, 14, 4.5)]
+ro_, ri_ = bowel_masks(GP, RECT); so_, si_ = bowel_masks(GP, SIGP)
+al_, _ = bowel_masks(GP, [([[0, -44, 782], [0, -46, 762], [0, -41, 746], [0, -34, 728]], 3.2, 4.5, 0)])
+KO = ndi.binary_dilation(gmask(bp('FJ3149')) | gmask(bp('FJ3139')) | gmask(bp('FJ3137')) | gmask(perin), iterations=2)
+sh = GX.shape; ro_, ri_, so_, si_, al_ = [a.reshape(sh) for a in (ro_, ri_, so_, si_, al_)]
+RO = ro_ & ~so_ & ~KO; SO = so_ & ~KO
+ANAL = RO & ~ri_ & ~al_ & (GZ < 752); RECTW = RO & ~ri_ & ~si_ & (GZ >= 752); SIGW = SO & ~si_ & ~RO
+def GM(mask, s=0.7):
+    m = vol_mesh(mask & (GX >= 0), gorg, h, sigma=s); return smooth(m, 3)
 CTR = np.array([0.0, -95, 770]); C = CTR
 T = lambda m: bp2t(m, C)
 S = Sec('meski', src='BodyParts3D 4.0 (CC BY-SA 2.1 JP) / Z-Anatomy (CC BY-SA 4.0)', cap=7000)
@@ -73,9 +125,9 @@ S.add('spojenie', 'Spojenie łonowe', T(half(symph)), '#9fc4d8', ['spojenie'], r
 S.add('wiez_wieszadlowe', 'Więzadło wieszadłowe prącia', T(half(lig_susp)), '#7fb08a', ['więzadło wieszadłowe'], region='sasiednie', group=G3, approx=True)
 S.add('wiez_lonowe_dolne', 'Więzadło łonowe dolne', T(half(lig_inf)), '#5f9a8a', ['więzadło łukowate łonowe', 'więzadło łonowe łukowate'], region='sasiednie', group=G3, approx=True)
 S.add('cialo_krocza', 'Ciało krocza', T(half(perin)), '#8a7fb8', ['środek ścięgnisty krocza'], region='sasiednie', group=G3, approx=True)
-S.add('odbytnica', 'Odbytnica', T(half(cat([S4['odbytnica']['mesh'], S4['banka_odbytnicy']['mesh']]))), '#b98a7a', ['bańka odbytnicy'], region='sasiednie', group=G3)
-S.add('odbyt', 'Odbyt (kanał odbytu)', T(half(S4['kanal_odbytu']['mesh'])), '#9c6a5e', ['odbyt', 'kanał odbytu', 'kanał odbytniczy'], region='sasiednie', group=G3)
-S.add('esica', 'Esica', T(clipz(S4['okreznica_esowata']['mesh'], None, 880)), '#c9a06a', ['okrężnica esowata'], region='sasiednie', group=G3)
+S.add('odbytnica', 'Odbytnica', T(GM(RECTW)), '#c98a62', ['bańka odbytnicy'], region='sasiednie', group=G3, approx=True)
+S.add('odbyt', 'Odbyt (kanał odbytu)', T(GM(ANAL)), '#9c6a5e', ['odbyt', 'kanał odbytu', 'kanał odbytniczy'], region='sasiednie', group=G3, approx=True)
+S.add('esica', 'Esica', T(GM(SIGW)), '#d6a46a', ['okrężnica esowata'], region='sasiednie', group=G3, approx=True)
 S.context(T(slice_keep(pub.submesh([np.where(~keep)[0]], append=True), [0, 0, 760], [0, 0, 1])), '#e9dfc6', glass=True, cap=6000)
 S.context(T(bp('FJ3393')), '#e9dfc6', glass=True, cap=6000)
 S.export()
