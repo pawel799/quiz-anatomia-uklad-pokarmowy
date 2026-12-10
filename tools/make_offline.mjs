@@ -14,6 +14,10 @@ const parts = SYS.map(k => `${k}:{json:${json(k + '.json')},glb:${uri(k + '.glb'
 for (const k of SYS) if (fs.existsSync(APP + 'models/' + k + '_ctx.glb')) parts.push(`${k}_ctx:${uri(k + '_ctx.glb')}`);
 parts.push(`szkielet:${uri('szkielet.glb')}`);
 parts.push(`genetyka:${json('genetyka.json')}`);
+parts.push(`zdjecia:${json('zdjecia.json')}`);
+const zi = fs.readdirSync(APP + 'zdjecia').filter(f => f.endsWith('.webp'))
+  .map(f => `${JSON.stringify(f.slice(0, -5))}:"data:image/webp;base64,${fs.readFileSync(APP + 'zdjecia/' + f).toString('base64')}"`);
+parts.push(`zdjecia_img:{${zi.join(',')}}`);
 const th = fs.readdirSync(APP + 'thumbs').filter(f => f.endsWith('.jpg'))
   .map(f => `${JSON.stringify(f.slice(0, -4))}:"data:image/jpeg;base64,${fs.readFileSync(APP + 'thumbs/' + f).toString('base64')}"`);
 parts.push(`thumbs:{${th.join(',')}}`);

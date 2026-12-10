@@ -1,0 +1,278 @@
+// Test na zdjęciach: zdjęcia i ryciny z zajęć z zasłoniętymi podpisami; znacznik na zdjęciu, wpisujesz nazwę.
+// Bez 3D – osobny moduł ładowany dopiero po otwarciu zakładki (jak fiszki).
+import { checkAnswer, buildIndex } from './answer.js';
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+let D = null, index = null, root = null, active = false;
+let sec = 'all', mode = 'quiz', count = '20';
+let photo = null;                 // bieżące zdjęcie
+let Q = [], qi = 0, score = 0, wrong = [], answered = false, results = {};
+let view = { s: 1, tx: 0, ty: 0, fit: 1 };
+let learnSel = -1, showNames = false;
+
+const html = `
+<div class="zd-wrap">
+  <div class="zd-bar">
+    <label class="zd-lab">Dział <select id="zdSec"></select></label>
+    <div class="seg" id="zdMode"><button data-m="learn">Nauka</button><button data-m="quiz">Quiz losowy</button><button data-m="seq">Po kolei</button></div>
+    <label class="zd-lab" id="zdCountL">Pytań <select id="zdCount"><option>10</option><option selected>20</option><option>40</option><option value="all">wszystkie</option></select></label>
+    <button id="zdNew" class="primary">Nowy test</button>
+  </div>
+  <div class="zd-main">
+    <div class="zd-view" id="zdView" tabindex="-1">
+      <div class="zd-pan" id="zdPan"><img id="zdImg" alt="" draggable="false"><div id="zdMarks"></div></div>
+      <div class="zd-cap" id="zdCap"></div>
+      <div class="zd-zoom"><button id="zdIn" aria-label="Przybliż">+</button><button id="zdOut" aria-label="Oddal">−</button><button id="zdFit" aria-label="Całe zdjęcie" title="Całe zdjęcie">⤢</button></div>
+    </div>
+    <div class="zd-panel" id="zdPanel">
+      <div id="zdQuiz">
+        <div class="qhead"><span id="zdProg"></span><span id="zdScore"></span></div>
+        <div class="bar"><div id="zdBar"></div></div>
+        <div id="zdPrompt" class="zd-prompt"></div>
+        <form id="zdForm" autocomplete="off">
+          <input id="zdInput" type="text" placeholder="Wpisz nazwę struktury…" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+          <button type="submit" class="primary" id="zdCheck">Sprawdź</button>
+        </form>
+        <div id="zdFb" class="zd-fb"></div>
+        <div class="row"><button id="zdNext" class="primary hidden">Dalej ➜</button><button id="zdSkip">Nie wiem – pokaż</button><button id="zdHint">Podpowiedź</button><button id="zdFocus">Przybliż znacznik</button></div>
+      </div>
+      <div id="zdLearn" class="hidden">
+        <div class="zd-lnav"><button id="zdPrev" aria-label="Poprzednie zdjęcie">‹</button><span id="zdPhotoN"></span><button id="zdNextP" aria-label="Następne zdjęcie">›</button></div>
+        <label class="fz-check"><input type="checkbox" id="zdNames"> pokaż nazwy na zdjęciu</label>
+        <ol id="zdLegend" class="zd-legend"></ol>
+      </div>
+      <div id="zdSum" class="hidden"></div>
+      <p class="zd-help">Przeciągnij, żeby przesunąć · kółko myszy lub dwa palce: zoom · dwuklik: przybliż. Podpisy na zdjęciach są zasłonięte.</p>
+    </div>
+  </div>
+</div>`;
+
+function photosOf(s) { return D.photos.filter(p => s === 'all' || p.section === s); }
+function imgSrc(p) { const e = window.__EMBED && window.__EMBED.zdjecia_img; return (e && e[p.id]) || p.src; }
+
+// ---------- widok: przesuwanie i zoom ----------
+function vsize() { const r = $('#zdView', root).getBoundingClientRect(); return { w: r.width, h: r.height }; }
+function apply(anim) {
+  const pan = $('#zdPan', root);
+  pan.style.transition = anim && !reduced() ? 'transform .3s ease' : 'none';
+  pan.style.transform = `translate(${view.tx}px,${view.ty}px) scale(${view.s})`;
+  pan.style.setProperty('--inv', 1 / view.s);
+}
+function clamp() {
+  if (!photo) return;
+  const { w, h } = vsize(), iw = photo.w * view.s, ih = photo.h * view.s, m = 60;
+  view.tx = iw <= w ? (w - iw) / 2 : Math.min(m, Math.max(w - iw - m, view.tx));
+  view.ty = ih <= h ? (h - ih) / 2 : Math.min(m, Math.max(h - ih - m, view.ty));
+}
+function fit(anim) {
+  if (!photo) return;
+  const { w, h } = vsize(); view.fit = Math.min(w / photo.w, h / photo.h) * 0.98; view.s = view.fit;
+  view.tx = (w - photo.w * view.s) / 2; view.ty = (h - photo.h * view.s) / 2; apply(anim);
+}
+function zoomAt(f, cx, cy, anim) {
+  const s = Math.max(view.fit, Math.min(view.fit * 8, view.s * f)); const k = s / view.s;
+  view.tx = cx - (cx - view.tx) * k; view.ty = cy - (cy - view.ty) * k; view.s = s; clamp(); apply(anim);
+}
+function zoomTo(x, y, s) {   // x,y – ułamki szerokości/wysokości zdjęcia
+  const { w, h } = vsize(); view.s = Math.max(view.fit, Math.min(view.fit * 8, s));
+  view.tx = w / 2 - x * photo.w * view.s; view.ty = h / 2 - y * photo.h * view.s; clamp(); apply(true);
+}
+function bindView() {
+  const v = $('#zdView', root), P = new Map(); let last = null, moved = 0, pinch = null;
+  v.addEventListener('pointerdown', e => {
+    if (e.target.closest('.zd-zoom')) return;
+    v.setPointerCapture(e.pointerId); P.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0;
+    if (P.size === 2) { const [a, b] = [...P.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s: view.s }; }
+    last = { x: e.clientX, y: e.clientY };
+  });
+  v.addEventListener('pointermove', e => {
+    if (!P.has(e.pointerId)) return; P.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const r = v.getBoundingClientRect();
+    if (P.size >= 2 && pinch) {
+      const [a, b] = [...P.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+      const cx = (a.x + b.x) / 2 - r.left, cy = (a.y + b.y) / 2 - r.top;
+      zoomAt(pinch.s * d / pinch.d / view.s, cx, cy, false); moved = 99; return;
+    }
+    const dx = e.clientX - last.x, dy = e.clientY - last.y; last = { x: e.clientX, y: e.clientY };
+    moved += Math.abs(dx) + Math.abs(dy); view.tx += dx; view.ty += dy; clamp(); apply(false);
+  });
+  const up = e => { P.delete(e.pointerId); if (P.size < 2) pinch = null; if (P.size === 1) last = [...P.values()][0]; v.dataset.moved = moved > 6 ? '1' : '0'; };
+  v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
+  v.addEventListener('wheel', e => { e.preventDefault(); const r = v.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top, false); }, { passive: false });
+  v.addEventListener('dblclick', e => { const r = v.getBoundingClientRect(); zoomAt(2, e.clientX - r.left, e.clientY - r.top, true); });
+  $('#zdIn', root).onclick = () => { const { w, h } = vsize(); zoomAt(1.6, w / 2, h / 2, true); };
+  $('#zdOut', root).onclick = () => { const { w, h } = vsize(); zoomAt(1 / 1.6, w / 2, h / 2, true); };
+  $('#zdFit', root).onclick = () => fit(true);
+  new ResizeObserver(() => { if (photo && active) { const keep = view.s <= view.fit * 1.001; if (keep) fit(false); else { clamp(); apply(false); } } }).observe(v);
+}
+
+// ---------- zdjęcie i znaczniki ----------
+function setPhoto(p) {
+  if (photo === p) return Promise.resolve();
+  photo = p; const img = $('#zdImg', root), pan = $('#zdPan', root);
+  pan.style.width = p.w + 'px'; pan.style.height = p.h + 'px';
+  $('#zdCap', root).textContent = p.title;
+  return new Promise(res => { img.onload = img.onerror = () => { res(); }; img.src = imgSrc(p); fit(false); });
+}
+function marks(list) {   // list: [{i, n, cls, label}]
+  $('#zdMarks', root).innerHTML = list.map(m => {
+    const it = photo.items[m.i];
+    return `<button class="zd-m ${m.cls || ''}" data-i="${m.i}" style="left:${it.x * 100}%;top:${it.y * 100}%" aria-label="${m.n ? 'Znacznik ' + m.n : 'Znacznik'}">` +
+      `<span class="zd-dot">${m.n || ''}</span>${m.label ? `<span class="zd-lbl">${esc(m.label)}</span>` : ''}</button>`;
+  }).join('');
+  $('#zdMarks', root).querySelectorAll('.zd-m').forEach(b => b.onclick = e => { if ($('#zdView', root).dataset.moved === '1') return; e.stopPropagation(); onMark(+b.dataset.i); });
+}
+
+// ---------- quiz ----------
+function startQuiz() {
+  const ps = photosOf(sec); results = {}; score = 0; wrong = []; qi = 0;
+  if (mode === 'seq') Q = ps.flatMap(p => p.items.map((it, i) => ({ p, i })));
+  else { Q = shuffle(ps.flatMap(p => p.items.map((it, i) => ({ p, i })))); if (count !== 'all') Q = Q.slice(0, +count); }
+  show();
+}
+function retryWrong() { Q = wrong.map(w => w); wrong = []; score = 0; qi = 0; results = {}; if (mode !== 'seq') shuffle(Q); show(); }
+function cur() { return Q[qi]; }
+function key(q) { return q.p.id + ':' + q.i; }
+function seqMarks() {
+  const q = cur();
+  return q.p.items.map((it, i) => {
+    const r = results[q.p.id + ':' + i], inQ = Q.some(x => x.p === q.p && x.i === i);
+    if (!inQ) return null;
+    return { i, n: i + 1, cls: (i === q.i ? 'cur ' : '') + (r ? (r.ok ? 'ok' : 'bad') : ''), label: r ? q.p.items[i].name : '' };
+  }).filter(Boolean);
+}
+async function show() {
+  $('#zdSum', root).classList.add('hidden'); $('#zdQuiz', root).classList.remove('hidden'); $('#zdLearn', root).classList.add('hidden');
+  if (!Q.length) { $('#zdPrompt', root).textContent = 'Brak znaczników w tym dziale.'; return; }
+  const q = cur(); answered = false;
+  const same = photo === q.p; await setPhoto(q.p); if (same && mode === 'quiz') fit(true);
+  if (mode === 'seq') marks(seqMarks()); else marks([{ i: q.i, cls: 'cur' }]);
+  $('#zdProg', root).textContent = mode === 'seq'
+    ? `Znacznik ${qi + 1}/${Q.length} · zdjęcie ${photosOf(sec).indexOf(q.p) + 1}/${photosOf(sec).length}`
+    : `Pytanie ${qi + 1}/${Q.length}`;
+  $('#zdScore', root).textContent = `Wynik: ${score}`;
+  $('#zdBar', root).style.width = (qi / Q.length * 100) + '%';
+  $('#zdPrompt', root).innerHTML = mode === 'seq' ? `Co oznacza znacznik <b>${q.i + 1}</b>?` : 'Co wskazuje <b>migający znacznik</b>?';
+  $('#zdFb', root).textContent = ''; $('#zdFb', root).className = 'zd-fb';
+  const inp = $('#zdInput', root); inp.value = ''; inp.disabled = false; $('#zdCheck', root).disabled = false;
+  $('#zdNext', root).classList.add('hidden'); $('#zdSkip', root).disabled = false; $('#zdHint', root).disabled = false; hintN = 0;
+  if (!matchMedia('(pointer: coarse)').matches) inp.focus({ preventScroll: true });
+}
+let hintN = 0;
+function hint() {
+  const n = cur().p.items[cur().i].name; hintN = Math.min(n.length, hintN + 2);
+  $('#zdFb', root).className = 'zd-fb mid'; $('#zdFb', root).textContent = `Podpowiedź: ${n.slice(0, hintN)}${hintN < n.length ? '…' : ''} (${n.length} znaków)`;
+}
+function finish(ok, text, html) {
+  const q = cur(); answered = true; results[key(q)] = { ok }; if (ok) score++; else wrong.push(q);
+  $('#zdFb', root).className = 'zd-fb ' + (ok ? 'ok' : 'bad'); $('#zdFb', root).innerHTML = html;
+  $('#zdInput', root).disabled = true; $('#zdCheck', root).disabled = true; $('#zdSkip', root).disabled = true; $('#zdHint', root).disabled = true;
+  $('#zdNext', root).classList.remove('hidden'); $('#zdNext', root).focus({ preventScroll: true });
+  $('#zdScore', root).textContent = `Wynik: ${score}`;
+  const name = q.p.items[q.i].name;
+  if (mode === 'seq') marks(seqMarks()); else marks([{ i: q.i, cls: ok ? 'ok' : 'bad', label: name }]);
+}
+function submit(text) {
+  if (answered || !Q.length) return;
+  if (!text.trim()) { $('#zdFb', root).className = 'zd-fb mid'; $('#zdFb', root).textContent = 'Wpisz nazwę albo kliknij „Nie wiem”.'; return; }
+  const q = cur(), name = q.p.items[q.i].name, r = checkAnswer(text, name, index);
+  if (r.correct) finish(true, text, `Dobrze! <b>${esc(name)}</b>${r.note ? ` <small>(${esc(r.note)})</small>` : ''}`);
+  else finish(false, text, `Nie. To jest: <b>${esc(name)}</b>${r.other ? `<br><small>Wpisana nazwa to inna struktura: ${esc(r.other)}</small>` : ''}`);
+  return r;
+}
+function next() {
+  if (!answered) return;
+  if (qi + 1 >= Q.length) return summary();
+  qi++; show();
+}
+function summary() {
+  $('#zdBar', root).style.width = '100%';
+  $('#zdQuiz', root).classList.add('hidden'); const s = $('#zdSum', root); s.classList.remove('hidden');
+  const pct = Math.round(score / Q.length * 100);
+  s.innerHTML = `<h3>Wynik: ${score}/${Q.length} (${pct}%)</h3>` +
+    (wrong.length ? `<p>Do powtórki:</p><ul>${wrong.map(w => `<li>${esc(w.p.items[w.i].name)} <small>– ${esc(w.p.title)}</small></li>`).join('')}</ul>` : '<p>Bez błędów.</p>') +
+    `<div class="row">${wrong.length ? '<button id="zdRetry" class="primary">Powtórz błędne</button>' : ''}<button id="zdAgain">Nowy test</button><button id="zdToLearn">Nauka</button></div>`;
+  if (wrong.length) $('#zdRetry', root).onclick = retryWrong;
+  $('#zdAgain', root).onclick = startQuiz; $('#zdToLearn', root).onclick = () => setMode('learn');
+}
+
+// ---------- nauka: wszystkie znaczniki z legendą ----------
+let lp = 0;
+async function learn() {
+  $('#zdQuiz', root).classList.add('hidden'); $('#zdSum', root).classList.add('hidden'); $('#zdLearn', root).classList.remove('hidden');
+  const ps = photosOf(sec); lp = Math.max(0, Math.min(ps.length - 1, lp)); const p = ps[lp];
+  await setPhoto(p); learnMarks();
+  $('#zdPhotoN', root).textContent = `Zdjęcie ${lp + 1}/${ps.length}`;
+  $('#zdPrev', root).disabled = lp === 0; $('#zdNextP', root).disabled = lp >= ps.length - 1;
+  $('#zdLegend', root).innerHTML = p.items.map((it, i) => `<li data-i="${i}" class="${i === learnSel ? 'sel' : ''}">${esc(it.name)}</li>`).join('');
+  $('#zdLegend', root).querySelectorAll('li').forEach(li => li.onclick = () => onMark(+li.dataset.i, true));
+}
+function learnMarks() { marks(photo.items.map((it, i) => ({ i, n: i + 1, cls: i === learnSel ? 'cur' : '', label: (showNames || i === learnSel) ? it.name : '' }))); }
+function onMark(i, zoom) {
+  if (mode !== 'learn') return;
+  learnSel = learnSel === i && !zoom ? -1 : i; learnMarks();
+  $('#zdLegend', root).querySelectorAll('li').forEach(li => li.classList.toggle('sel', +li.dataset.i === learnSel));
+  const li = $('#zdLegend', root).querySelector('li.sel'); if (li) li.scrollIntoView({ block: 'nearest' });
+  if (zoom && learnSel >= 0) zoomTo(photo.items[i].x, photo.items[i].y, Math.max(view.s, view.fit * 2));
+}
+
+function setMode(m) {
+  mode = m; $('#zdMode', root).querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.m === m));
+  $('#zdCountL', root).classList.toggle('hidden', m !== 'quiz'); $('#zdNew', root).classList.toggle('hidden', m === 'learn');
+  learnSel = -1; photo = null;
+  if (m === 'learn') { lp = 0; learn(); } else startQuiz();
+}
+function setSec(s, fromHash) {
+  sec = D.sections.some(x => x[0] === s) ? s : 'all'; $('#zdSec', root).value = sec;
+  const h = '#zdjecia' + (sec === 'all' ? '' : '/' + sec);
+  if (!fromHash && location.hash !== h) history.replaceState(null, '', h);
+  setMode(mode);
+}
+
+export async function mount(container, s0) {
+  root = container; root.innerHTML = html;
+  D = window.__EMBED && window.__EMBED.zdjecia ? window.__EMBED.zdjecia : await (await fetch('data/zdjecia.json')).json();
+  const names = new Map();
+  for (const p of D.photos) for (const it of p.items) { const e = names.get(it.name) || { id: it.name, name: it.name, syn: [] }; e.syn = [...new Set([...e.syn, ...it.syn])]; names.set(it.name, e); }
+  index = buildIndex([...names.values()]);
+  const n = s => photosOf(s).reduce((a, p) => a + p.items.length, 0);
+  $('#zdSec', root).innerHTML = `<option value="all">Wszystkie działy (${n('all')})</option>` +
+    D.sections.filter(([id]) => photosOf(id).length).map(([id, t]) => `<option value="${id}">${esc(t)} (${n(id)})</option>`).join('');
+  $('#zdSec', root).onchange = e => setSec(e.target.value);
+  $('#zdMode', root).querySelectorAll('button').forEach(b => b.onclick = () => setMode(b.dataset.m));
+  $('#zdCount', root).onchange = e => { count = e.target.value; if (mode === 'quiz') startQuiz(); };
+  $('#zdNew', root).onclick = startQuiz;
+  $('#zdForm', root).onsubmit = e => { e.preventDefault(); submit($('#zdInput', root).value); };
+  $('#zdNext', root).onclick = next;
+  $('#zdSkip', root).onclick = () => { if (!answered && Q.length) finish(false, '', `Odpowiedź: <b>${esc(cur().p.items[cur().i].name)}</b>`); };
+  $('#zdHint', root).onclick = hint;
+  $('#zdFocus', root).onclick = () => { const q = cur(); if (q) zoomTo(q.p.items[q.i].x, q.p.items[q.i].y, Math.max(view.s * 1.5, view.fit * 2.5)); };
+  $('#zdPrev', root).onclick = () => { lp--; learnSel = -1; learn(); };
+  $('#zdNextP', root).onclick = () => { lp++; learnSel = -1; learn(); };
+  $('#zdNames', root).onchange = e => { showNames = e.target.checked; learnMarks(); };
+  document.addEventListener('keydown', e => {
+    if (!active) return;
+    if (e.key === 'Enter' && answered && mode !== 'learn' && !$('#zdQuiz', root).classList.contains('hidden')) { e.preventDefault(); next(); }
+    const tag = document.activeElement && document.activeElement.tagName;
+    if (mode === 'learn' && tag !== 'INPUT' && tag !== 'SELECT') {
+      if (e.key === 'ArrowRight' && lp < photosOf(sec).length - 1) { lp++; learnSel = -1; learn(); }
+      if (e.key === 'ArrowLeft' && lp > 0) { lp--; learnSel = -1; learn(); }
+    }
+  });
+  bindView(); active = true;
+  sec = D.sections.some(x => x[0] === s0) ? s0 : 'all'; $('#zdSec', root).value = sec;
+  setMode('quiz');
+  return api;
+}
+export function setActive(v) { active = v; if (v && photo) requestAnimationFrame(() => fit(false)); }
+export function route(s) { if (D && (s || 'all') !== sec) setSec(s || 'all', true); }
+const api = {
+  get data() { return D; }, get mode() { return mode; }, get sec() { return sec; }, get Q() { return Q; }, get qi() { return qi; },
+  get score() { return score; }, get photo() { return photo; }, get view() { return { ...view }; }, get answered() { return answered; },
+  current() { const q = cur(); return q ? { photo: q.p.id, i: q.i, name: q.p.items[q.i].name } : null; },
+  submit, next, setMode, setSec, zoomAt, fit,
+};

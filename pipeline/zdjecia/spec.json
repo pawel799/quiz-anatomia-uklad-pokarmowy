@@ -1,0 +1,165 @@
+[
+ {
+  "id": "mocz_karta",
+  "src": "3fd10657f27be3b2fd8083f279eb06c88786ad482c5ac9111b22d7e63ea1e4eb.jpg",
+  "crop": [
+   60,
+   640,
+   1080,
+   1300
+  ]
+ },
+ {
+  "id": "serce_karta",
+  "src": "3fd10657f27be3b2fd8083f279eb06c88786ad482c5ac9111b22d7e63ea1e4eb.jpg",
+  "crop": [
+   200,
+   1500,
+   1080,
+   1920
+  ]
+ },
+ {
+  "id": "mocz_ryc51",
+  "src": "deefddedbf05a26f273f92a5f4e4e4dea1a758b5d6840a671d2a4471118730c6.jpg",
+  "crop0": [
+   340,
+   860,
+   1170,
+   1890
+  ],
+  "rot": 90
+ },
+ {
+  "id": "nerka_ryc52",
+  "src": "f8ae45f77f5d976f5479057f1ce085ad06ea627497e4ff49d803a0831fe8ae1e.jpg",
+  "crop": [
+   760,
+   220,
+   1250,
+   800
+  ]
+ },
+ {
+  "id": "pecherz_szkic",
+  "src": "36.jpg",
+  "crop": [
+   180,
+   560,
+   990,
+   1130
+  ]
+ },
+ {
+  "id": "meski_karta",
+  "src": "35.jpg",
+  "crop": [
+   290,
+   350,
+   870,
+   850
+  ]
+ },
+ {
+  "id": "zenski_karta",
+  "src": "35.jpg",
+  "crop": [
+   90,
+   845,
+   1020,
+   1545
+  ]
+ },
+ {
+  "id": "meski_ryc56",
+  "src": "af7bb8240a97fa0407c5c9bfbf41962f9c6ffed5e5e5bfd7c07bccf24908ac5e.jpg",
+  "rot": 90,
+  "crop": [
+   680,
+   590,
+   1090,
+   1290
+  ]
+ },
+ {
+  "id": "oddech_karta",
+  "src": "32.jpg",
+  "crop": [
+   80,
+   400,
+   1400,
+   1740
+  ]
+ },
+ {
+  "id": "krtan_ryc41",
+  "src": "31.jpg",
+  "crop": [
+   300,
+   300,
+   1360,
+   1450
+  ]
+ },
+ {
+  "id": "krtan_ryc42",
+  "src": "33.jpg",
+  "crop": [
+   300,
+   300,
+   1270,
+   1500
+  ]
+ },
+ {
+  "id": "oddech_ryc43",
+  "src": "34.jpg",
+  "crop": [
+   260,
+   340,
+   1340,
+   1600
+  ]
+ },
+ {
+  "id": "pluca_karta",
+  "src": "f19eb2f149be9c7d59747d5d2ca4fff07e04853a72bbce2c540646cbe5c4c7e1.jpg",
+  "crop": [
+   140,
+   580,
+   1500,
+   1620
+  ]
+ },
+ {
+  "id": "segmenty_netter",
+  "src": "a59e65090f557e7a095b051d08b992ebbd50c6dd78fe38e68a42f056efeaa871.jpg",
+  "crop": [
+   180,
+   380,
+   1800,
+   1300
+  ]
+ },
+ {
+  "id": "pecherzyki_karta_a",
+  "src": "30.jpg",
+  "crop0": [
+   280,
+   260,
+   1920,
+   1480
+  ],
+  "rot": 90
+ },
+ {
+  "id": "pecherzyki_karta_b",
+  "src": "738d2ec9dd45f0d8f2e6f4f6a2610b42857e663686d8b67e50ca47b54962d9ac.jpg",
+  "crop": [
+   75,
+   525,
+   1050,
+   1800
+  ]
+ }
+]

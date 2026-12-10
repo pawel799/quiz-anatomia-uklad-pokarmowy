@@ -1,0 +1,1661 @@
+{
+ "pecherzyki_karta_a": {
+  "section": "pecherzyki",
+  "cover": [
+   [
+    262,
+    72,
+    450,
+    128
+   ],
+   [
+    104,
+    192,
+    282,
+    294
+   ],
+   [
+    58,
+    358,
+    258,
+    460
+   ],
+   [
+    42,
+    543,
+    280,
+    660
+   ],
+   [
+    612,
+    52,
+    930,
+    106
+   ],
+   [
+    732,
+    98,
+    1180,
+    202
+   ],
+   [
+    702,
+    168,
+    966,
+    224
+   ],
+   [
+    728,
+    268,
+    1092,
+    320
+   ],
+   [
+    770,
+    364,
+    1146,
+    437
+   ],
+   [
+    795,
+    502,
+    1058,
+    594
+   ],
+   [
+    0,
+    750,
+    250,
+    975
+   ],
+   [
+    806,
+    1100,
+    1155,
+    1272
+   ],
+   [
+    734,
+    1345,
+    1122,
+    1433
+   ],
+   [
+    312,
+    1528,
+    900,
+    1600
+   ]
+  ],
+  "items": [
+   {
+    "name": "Żyła płucna",
+    "x": 468,
+    "y": 158
+   },
+   {
+    "name": "Mięśniówka gładka",
+    "x": 450,
+    "y": 193
+   },
+   {
+    "name": "Włókna sprężyste",
+    "x": 287,
+    "y": 352
+   },
+   {
+    "name": "Woreczki pęcherzykowe",
+    "x": 425,
+    "y": 540
+   },
+   {
+    "name": "Oskrzelik końcowy",
+    "x": 563,
+    "y": 115
+   },
+   {
+    "name": "Tętnica płucna (gałęzie)",
+    "x": 675,
+    "y": 207
+   },
+   {
+    "name": "Oskrzeliki oddechowe",
+    "x": 606,
+    "y": 245
+   },
+   {
+    "name": "Pęcherzyki płucne",
+    "x": 660,
+    "y": 448
+   },
+   {
+    "name": "Sploty naczyń włosowatych",
+    "x": 620,
+    "y": 560
+   },
+   {
+    "name": "Makrofagi pęcherzykowe",
+    "x": 561,
+    "y": 1222
+   },
+   {
+    "name": "Pęcherzyki płucne",
+    "x": 578,
+    "y": 1339
+   },
+   {
+    "name": "Woreczki pęcherzykowe",
+    "x": 472,
+    "y": 1270
+   }
+  ],
+  "clean": true
+ },
+ "pecherzyki_karta_b": {
+  "section": "pecherzyki",
+  "cover": [
+   [
+    205,
+    115,
+    320,
+    155
+   ],
+   [
+    585,
+    140,
+    745,
+    175
+   ],
+   [
+    570,
+    198,
+    755,
+    240
+   ],
+   [
+    600,
+    243,
+    810,
+    280
+   ],
+   [
+    62,
+    290,
+    185,
+    355
+   ],
+   [
+    35,
+    435,
+    115,
+    505
+   ],
+   [
+    675,
+    1100,
+    975,
+    1160
+   ]
+  ],
+  "items": [
+   {
+    "name": "Żyła płucna",
+    "x": 372,
+    "y": 166
+   },
+   {
+    "name": "Tętnica płucna (gałęzie)",
+    "x": 528,
+    "y": 160
+   },
+   {
+    "name": "Mięśniówka gładka",
+    "x": 548,
+    "y": 212
+   },
+   {
+    "name": "Oskrzeliki oddechowe",
+    "x": 512,
+    "y": 234
+   },
+   {
+    "name": "Woreczki pęcherzykowe",
+    "x": 377,
+    "y": 416
+   },
+   {
+    "name": "Pęcherzyki płucne",
+    "x": 273,
+    "y": 437
+   },
+   {
+    "name": "Woreczki pęcherzykowe",
+    "x": 490,
+    "y": 1013
+   }
+  ],
+  "clean": true
+ },
+ "oddech_karta": {
+  "section": "oddechowy",
+  "cover": [
+   [
+    0,
+    30,
+    478,
+    468
+   ],
+   [
+    802,
+    30,
+    1010,
+    110
+   ],
+   [
+    503,
+    154,
+    664,
+    238
+   ],
+   [
+    893,
+    156,
+    1108,
+    212
+   ],
+   [
+    912,
+    250,
+    1156,
+    320
+   ],
+   [
+    836,
+    362,
+    1115,
+    478
+   ],
+   [
+    676,
+    530,
+    706,
+    566
+   ],
+   [
+    586,
+    726,
+    620,
+    756
+   ],
+   [
+    642,
+    868,
+    670,
+    900
+   ],
+   [
+    1004,
+    543,
+    1042,
+    580
+   ],
+   [
+    1072,
+    640,
+    1100,
+    671
+   ],
+   [
+    891,
+    818,
+    921,
+    855
+   ]
+  ],
+  "items": [
+   {
+    "name": "Nagłośnia (chrząstka nagłośniowa)",
+    "x": 770,
+    "y": 144
+   },
+   {
+    "name": "Chrząstka tarczowata",
+    "x": 736,
+    "y": 212
+   },
+   {
+    "name": "Chrząstka pierścieniowata",
+    "x": 812,
+    "y": 344
+   },
+   {
+    "name": "Błona zewnętrzna tchawicy",
+    "x": 792,
+    "y": 435
+   },
+   {
+    "name": "Tchawica",
+    "x": 773,
+    "y": 560
+   },
+   {
+    "name": "Oskrzele główne prawe",
+    "syn": [
+     "oskrzele główne",
+     "oskrzela główne"
+    ],
+    "x": 715,
+    "y": 699
+   },
+   {
+    "name": "Oskrzele główne lewe",
+    "syn": [
+     "oskrzele główne",
+     "oskrzela główne"
+    ],
+    "x": 868,
+    "y": 652
+   },
+   {
+    "name": "Oskrzele płatowe górne",
+    "x": 700,
+    "y": 637
+   },
+   {
+    "name": "Oskrzele płatowe środkowe",
+    "x": 652,
+    "y": 738
+   },
+   {
+    "name": "Oskrzele płatowe dolne",
+    "x": 638,
+    "y": 803
+   },
+   {
+    "name": "Oskrzele płatowe górne",
+    "x": 986,
+    "y": 612
+   },
+   {
+    "name": "Oskrzele płatowe dolne",
+    "x": 944,
+    "y": 766
+   }
+  ],
+  "clean": true
+ },
+ "krtan_ryc41": {
+  "section": "oddechowy",
+  "cover": [
+   [
+    421,
+    65,
+    461,
+    105
+   ],
+   [
+    292,
+    409,
+    332,
+    449
+   ],
+   [
+    598,
+    386,
+    638,
+    426
+   ],
+   [
+    371,
+    468,
+    411,
+    508
+   ],
+   [
+    515,
+    456,
+    555,
+    496
+   ],
+   [
+    448,
+    615,
+    488,
+    655
+   ],
+   [
+    488,
+    982,
+    528,
+    1022
+   ]
+  ],
+  "items": [
+   {
+    "name": "Nagłośnia (chrząstka nagłośniowa)",
+    "x": 441,
+    "y": 85
+   },
+   {
+    "name": "Chrząstka tarczowata",
+    "x": 312,
+    "y": 429
+   },
+   {
+    "name": "Chrząstka tarczowata",
+    "x": 618,
+    "y": 406
+   },
+   {
+    "name": "Chrząstki nalewkowate",
+    "x": 391,
+    "y": 488
+   },
+   {
+    "name": "Chrząstki nalewkowate",
+    "x": 535,
+    "y": 476
+   },
+   {
+    "name": "Chrząstka pierścieniowata",
+    "x": 468,
+    "y": 635
+   },
+   {
+    "name": "Tchawica",
+    "x": 508,
+    "y": 1002
+   }
+  ]
+ },
+ "krtan_ryc42": {
+  "section": "oddechowy",
+  "cover": [
+   [
+    438,
+    228,
+    478,
+    268
+   ],
+   [
+    428,
+    352,
+    468,
+    392
+   ],
+   [
+    539,
+    392,
+    579,
+    432
+   ],
+   [
+    442,
+    632,
+    482,
+    672
+   ],
+   [
+    461,
+    728,
+    501,
+    768
+   ],
+   [
+    468,
+    942,
+    508,
+    982
+   ],
+   [
+    560,
+    1110,
+    970,
+    1200
+   ]
+  ],
+  "items": [
+   {
+    "name": "Nagłośnia (chrząstka nagłośniowa)",
+    "x": 458,
+    "y": 248
+   },
+   {
+    "name": "Przedsionek krtani",
+    "x": 448,
+    "y": 372
+   },
+   {
+    "name": "Fałd przedsionkowy",
+    "x": 519,
+    "y": 506
+   },
+   {
+    "name": "Fałd głosowy",
+    "x": 497,
+    "y": 562
+   },
+   {
+    "name": "Jama podgłośniowa",
+    "x": 481,
+    "y": 748
+   },
+   {
+    "name": "Tchawica",
+    "x": 488,
+    "y": 962
+   }
+  ]
+ },
+ "oddech_ryc43": {
+  "section": "oddechowy",
+  "cover": [
+   [
+    550,
+    52,
+    590,
+    92
+   ],
+   [
+    542,
+    274,
+    582,
+    314
+   ],
+   [
+    313,
+    622,
+    357,
+    666
+   ],
+   [
+    680,
+    624,
+    724,
+    668
+   ]
+  ],
+  "items": [
+   {
+    "name": "Krtań",
+    "syn": [
+     "larynx"
+    ],
+    "x": 570,
+    "y": 76
+   },
+   {
+    "name": "Tchawica",
+    "x": 562,
+    "y": 294
+   },
+   {
+    "name": "Płuco prawe",
+    "x": 335,
+    "y": 644
+   },
+   {
+    "name": "Płuco lewe",
+    "x": 702,
+    "y": 646
+   }
+  ]
+ },
+ "pluca_karta": {
+  "section": "oddechowy",
+  "cover": [
+   [
+    305,
+    30,
+    496,
+    104
+   ],
+   [
+    598,
+    18,
+    682,
+    58
+   ],
+   [
+    0,
+    112,
+    310,
+    206
+   ],
+   [
+    116,
+    236,
+    272,
+    320
+   ],
+   [
+    160,
+    318,
+    322,
+    396
+   ],
+   [
+    806,
+    140,
+    1312,
+    196
+   ],
+   [
+    832,
+    262,
+    1180,
+    320
+   ],
+   [
+    926,
+    382,
+    1105,
+    430
+   ],
+   [
+    175,
+    978,
+    395,
+    1040
+   ],
+   [
+    878,
+    936,
+    1085,
+    1006
+   ]
+  ],
+  "items": [
+   {
+    "name": "Żyła tarczowa dolna",
+    "x": 503,
+    "y": 167
+   },
+   {
+    "name": "Krtań",
+    "syn": [
+     "larynx"
+    ],
+    "x": 557,
+    "y": 95
+   },
+   {
+    "name": "Tętnica i żyła podobojczykowa prawa",
+    "syn": [
+     "tętnica podobojczykowa",
+     "żyła podobojczykowa",
+     "tętnica i żyła podobojczykowa",
+     "naczynia podobojczykowe",
+     "tętnica podobojczykowa prawa",
+     "żyła podobojczykowa prawa"
+    ],
+    "x": 468,
+    "y": 258
+   },
+   {
+    "name": "Tętnica i żyła podobojczykowa lewa",
+    "syn": [
+     "tętnica podobojczykowa",
+     "żyła podobojczykowa",
+     "tętnica i żyła podobojczykowa",
+     "naczynia podobojczykowe",
+     "tętnica podobojczykowa lewa",
+     "żyła podobojczykowa lewa"
+    ],
+    "x": 660,
+    "y": 262
+   },
+   {
+    "name": "Płat górny płuca prawego",
+    "x": 458,
+    "y": 442
+   },
+   {
+    "name": "Żyła główna górna",
+    "x": 518,
+    "y": 377
+   },
+   {
+    "name": "Płat górny płuca lewego",
+    "x": 671,
+    "y": 336
+   },
+   {
+    "name": "Płuco prawe",
+    "x": 432,
+    "y": 636
+   },
+   {
+    "name": "Płuco lewe",
+    "x": 745,
+    "y": 590
+   }
+  ],
+  "clean": true
+ },
+ "segmenty_netter": {
+  "section": "oddechowy",
+  "cover": [
+   [
+    129,
+    89,
+    298,
+    145
+   ],
+   [
+    129,
+    169,
+    234,
+    202
+   ],
+   [
+    121,
+    226,
+    258,
+    261
+   ],
+   [
+    56,
+    298,
+    202,
+    339
+   ],
+   [
+    65,
+    343,
+    186,
+    379
+   ],
+   [
+    56,
+    395,
+    210,
+    460
+   ],
+   [
+    16,
+    508,
+    129,
+    540
+   ],
+   [
+    32,
+    545,
+    153,
+    584
+   ],
+   [
+    24,
+    610,
+    153,
+    677
+   ],
+   [
+    0,
+    710,
+    145,
+    774
+   ],
+   [
+    419,
+    24,
+    581,
+    65
+   ],
+   [
+    1016,
+    89,
+    1145,
+    126
+   ],
+   [
+    1300,
+    143,
+    1426,
+    178
+   ],
+   [
+    1323,
+    185,
+    1514,
+    228
+   ],
+   [
+    1335,
+    248,
+    1482,
+    282
+   ],
+   [
+    1339,
+    296,
+    1474,
+    358
+   ],
+   [
+    1347,
+    377,
+    1482,
+    427
+   ],
+   [
+    1360,
+    458,
+    1514,
+    492
+   ],
+   [
+    1360,
+    492,
+    1522,
+    526
+   ],
+   [
+    1411,
+    538,
+    1600,
+    647
+   ],
+   [
+    1432,
+    664,
+    1595,
+    720
+   ]
+  ],
+  "items": [
+   {
+    "name": "Segment szczytowy (S1) płuca prawego",
+    "x": 479,
+    "y": 155
+   },
+   {
+    "name": "Segment tylny (S2) płuca prawego",
+    "x": 424,
+    "y": 239
+   },
+   {
+    "name": "Segment przedni (S3) płuca prawego",
+    "x": 645,
+    "y": 374
+   },
+   {
+    "name": "Segment boczny (S4) płuca prawego",
+    "x": 581,
+    "y": 524
+   },
+   {
+    "name": "Segment przyśrodkowy (S5) płuca prawego",
+    "x": 705,
+    "y": 626
+   },
+   {
+    "name": "Segment górny (S6) płuca prawego",
+    "x": 258,
+    "y": 519
+   },
+   {
+    "name": "Segment podstawny przedni (S8) płuca prawego",
+    "x": 439,
+    "y": 661
+   },
+   {
+    "name": "Segment podstawny boczny (S9) płuca prawego",
+    "x": 242,
+    "y": 761
+   },
+   {
+    "name": "Segment szczytowo-tylny (S1+2) płuca lewego",
+    "x": 1150,
+    "y": 210
+   },
+   {
+    "name": "Segment przedni (S3) płuca lewego",
+    "x": 1032,
+    "y": 368
+   },
+   {
+    "name": "Segment języczkowy górny (S4) płuca lewego",
+    "x": 1060,
+    "y": 534
+   },
+   {
+    "name": "Segment języczkowy dolny (S5) płuca lewego",
+    "x": 987,
+    "y": 677
+   },
+   {
+    "name": "Segment górny (S6) płuca lewego",
+    "x": 1310,
+    "y": 481
+   },
+   {
+    "name": "Segment podstawny przednio-przyśrodkowy (S7+8) płuca lewego",
+    "x": 1145,
+    "y": 694
+   },
+   {
+    "name": "Segment podstawny boczny (S9) płuca lewego",
+    "x": 1326,
+    "y": 739
+   }
+  ],
+  "clean": true
+ },
+ "mocz_karta": {
+  "section": "moczowy",
+  "cover": [
+   [
+    595,
+    110,
+    655,
+    140
+   ],
+   [
+    100,
+    352,
+    218,
+    394
+   ],
+   [
+    118,
+    420,
+    220,
+    460
+   ],
+   [
+    72,
+    490,
+    198,
+    550
+   ],
+   [
+    775,
+    372,
+    962,
+    396
+   ],
+   [
+    822,
+    432,
+    932,
+    474
+   ],
+   [
+    805,
+    528,
+    940,
+    578
+   ]
+  ],
+  "items": [
+   {
+    "name": "Nadnercze prawe",
+    "x": 413,
+    "y": 386
+   },
+   {
+    "name": "Nerka prawa",
+    "x": 398,
+    "y": 462
+   },
+   {
+    "name": "Żyła główna dolna",
+    "x": 478,
+    "y": 470
+   },
+   {
+    "name": "Aorta – część brzuszna",
+    "x": 510,
+    "y": 480
+   },
+   {
+    "name": "Nadnercze lewe",
+    "x": 563,
+    "y": 392
+   },
+   {
+    "name": "Nerka lewa",
+    "x": 600,
+    "y": 460
+   }
+  ],
+  "clean": true
+ },
+ "mocz_ryc51": {
+  "section": "moczowy",
+  "cover": [
+   [
+    331,
+    437,
+    363,
+    469
+   ],
+   [
+    405,
+    242,
+    437,
+    274
+   ],
+   [
+    479,
+    347,
+    511,
+    379
+   ],
+   [
+    651,
+    196,
+    683,
+    228
+   ],
+   [
+    569,
+    424,
+    601,
+    456
+   ],
+   [
+    764,
+    424,
+    796,
+    456
+   ],
+   [
+    985,
+    770,
+    1030,
+    830
+   ]
+  ],
+  "items": [
+   {
+    "name": "Nerka prawa",
+    "x": 347,
+    "y": 453
+   },
+   {
+    "name": "Nerka lewa",
+    "x": 780,
+    "y": 440
+   },
+   {
+    "name": "Nadnercze prawe",
+    "x": 421,
+    "y": 258
+   },
+   {
+    "name": "Nadnercze lewe",
+    "x": 667,
+    "y": 212
+   },
+   {
+    "name": "Aorta – część brzuszna",
+    "x": 585,
+    "y": 440
+   },
+   {
+    "name": "Żyła główna dolna",
+    "x": 495,
+    "y": 363
+   }
+  ]
+ },
+ "nerka_ryc52": {
+  "section": "nerka",
+  "cover": [
+   [
+    102,
+    194,
+    130,
+    222
+   ],
+   [
+    60,
+    273,
+    88,
+    301
+   ],
+   [
+    158,
+    377,
+    186,
+    405
+   ]
+  ],
+  "items": [
+   {
+    "name": "Kora nerki",
+    "x": 386,
+    "y": 294
+   },
+   {
+    "name": "Rdzeń nerki (piramidy nerkowe)",
+    "x": 331,
+    "y": 372
+   },
+   {
+    "name": "Miedniczka nerkowa",
+    "x": 228,
+    "y": 277
+   },
+   {
+    "name": "Tętnica nerkowa",
+    "x": 154,
+    "y": 246
+   },
+   {
+    "name": "Żyła nerkowa",
+    "x": 136,
+    "y": 285
+   },
+   {
+    "name": "Moczowód",
+    "x": 179,
+    "y": 450
+   }
+  ]
+ },
+ "pecherz_szkic": {
+  "section": "pecherz",
+  "cover": [
+   [
+    635,
+    104,
+    778,
+    190
+   ],
+   [
+    580,
+    258,
+    728,
+    366
+   ],
+   [
+    476,
+    384,
+    678,
+    503
+   ],
+   [
+    14,
+    258,
+    252,
+    370
+   ],
+   [
+    18,
+    404,
+    278,
+    545
+   ]
+  ],
+  "items": [
+   {
+    "name": "Moczowód",
+    "x": 588,
+    "y": 117
+   },
+   {
+    "name": "Trójkąt pęcherza",
+    "x": 433,
+    "y": 212
+   },
+   {
+    "name": "Cewka moczowa – część sterczowa",
+    "x": 412,
+    "y": 300
+   },
+   {
+    "name": "Gruczoł krokowy",
+    "x": 462,
+    "y": 310
+   },
+   {
+    "name": "Ujście zewnętrzne cewki moczowej",
+    "syn": [
+     "ujście cewki",
+     "ujście zewnętrzne cewki",
+     "ujście zewnętrzne"
+    ],
+    "x": 407,
+    "y": 400
+   }
+  ],
+  "clean": true
+ },
+ "meski_karta": {
+  "section": "meski",
+  "cover": [
+   [
+    262,
+    20,
+    328,
+    46
+   ],
+   [
+    412,
+    50,
+    580,
+    92
+   ],
+   [
+    514,
+    86,
+    580,
+    138
+   ],
+   [
+    512,
+    176,
+    580,
+    226
+   ],
+   [
+    505,
+    226,
+    568,
+    252
+   ],
+   [
+    552,
+    270,
+    580,
+    294
+   ],
+   [
+    33,
+    212,
+    150,
+    280
+   ],
+   [
+    52,
+    372,
+    144,
+    414
+   ],
+   [
+    251,
+    376,
+    324,
+    405
+   ],
+   [
+    262,
+    480,
+    380,
+    500
+   ],
+   [
+    376,
+    455,
+    496,
+    500
+   ],
+   [
+    40,
+    486,
+    122,
+    500
+   ]
+  ],
+  "items": [
+   {
+    "name": "Esica",
+    "x": 259,
+    "y": 86
+   },
+   {
+    "name": "Pęcherz moczowy",
+    "x": 324,
+    "y": 221
+   },
+   {
+    "name": "Więzadło wieszadłowe prącia",
+    "x": 438,
+    "y": 188
+   },
+   {
+    "name": "Spojenie łonowe",
+    "x": 388,
+    "y": 232
+   },
+   {
+    "name": "Ciało jamiste prącia",
+    "x": 468,
+    "y": 221
+   },
+   {
+    "name": "Ciało gąbczaste prącia",
+    "x": 453,
+    "y": 259
+   },
+   {
+    "name": "Więzadło łonowe dolne",
+    "x": 365,
+    "y": 268
+   },
+   {
+    "name": "Gruczoł krokowy",
+    "x": 294,
+    "y": 282
+   },
+   {
+    "name": "Odbytnica",
+    "x": 218,
+    "y": 345
+   },
+   {
+    "name": "Odbyt (kanał odbytu)",
+    "x": 240,
+    "y": 388
+   },
+   {
+    "name": "Ciało krocza",
+    "x": 303,
+    "y": 338
+   },
+   {
+    "name": "Jądro",
+    "x": 522,
+    "y": 366
+   }
+  ],
+  "clean": true
+ },
+ "zenski_karta": {
+  "section": "zenski",
+  "cover": [
+   [
+    192,
+    6,
+    308,
+    50
+   ],
+   [
+    345,
+    6,
+    412,
+    45
+   ],
+   [
+    445,
+    26,
+    512,
+    59
+   ],
+   [
+    535,
+    22,
+    578,
+    48
+   ],
+   [
+    597,
+    34,
+    650,
+    57
+   ],
+   [
+    26,
+    254,
+    131,
+    288
+   ],
+   [
+    79,
+    312,
+    164,
+    354
+   ],
+   [
+    774,
+    288,
+    892,
+    312
+   ],
+   [
+    788,
+    346,
+    930,
+    397
+   ],
+   [
+    779,
+    408,
+    855,
+    435
+   ],
+   [
+    755,
+    603,
+    808,
+    640
+   ],
+   [
+    322,
+    565,
+    508,
+    612
+   ],
+   [
+    241,
+    622,
+    384,
+    688
+   ],
+   [
+    536,
+    578,
+    706,
+    635
+   ],
+   [
+    517,
+    646,
+    642,
+    676
+   ],
+   [
+    830,
+    674,
+    860,
+    700
+   ],
+   [
+    460,
+    0,
+    650,
+    14
+   ]
+  ],
+  "items": [
+   {
+    "name": "Naczynia biodrowe zewnętrzne",
+    "x": 316,
+    "y": 150
+   },
+   {
+    "name": "Dno macicy",
+    "x": 367,
+    "y": 210
+   },
+   {
+    "name": "Trzon macicy",
+    "x": 467,
+    "y": 190
+   },
+   {
+    "name": "Macica",
+    "syn": [
+     "jama macicy"
+    ],
+    "x": 495,
+    "y": 229
+   },
+   {
+    "name": "Esica",
+    "x": 581,
+    "y": 95
+   },
+   {
+    "name": "Pęcherz moczowy",
+    "x": 329,
+    "y": 286
+   },
+   {
+    "name": "Spojenie łonowe",
+    "x": 258,
+    "y": 350
+   },
+   {
+    "name": "Odbytnica",
+    "x": 667,
+    "y": 314
+   },
+   {
+    "name": "Sklepienie przednie pochwy",
+    "x": 548,
+    "y": 322
+   },
+   {
+    "name": "Pochwa",
+    "x": 519,
+    "y": 381
+   },
+   {
+    "name": "Odbyt (kanał odbytu)",
+    "x": 581,
+    "y": 514
+   },
+   {
+    "name": "Żyła grzbietowa głęboka łechtaczki",
+    "x": 329,
+    "y": 448
+   },
+   {
+    "name": "Wargi sromowe mniejsze",
+    "x": 383,
+    "y": 517
+   },
+   {
+    "name": "Ujście zewnętrzne cewki moczowej",
+    "x": 403,
+    "y": 460
+   },
+   {
+    "name": "Ujście pochwy",
+    "x": 475,
+    "y": 480
+   }
+  ],
+  "clean": true
+ },
+ "meski_ryc56": {
+  "section": "meski",
+  "cover": [
+   [
+    48,
+    154,
+    70,
+    176
+   ],
+   [
+    97,
+    237,
+    119,
+    259
+   ],
+   [
+    43,
+    285,
+    65,
+    307
+   ],
+   [
+    177,
+    518,
+    199,
+    540
+   ],
+   [
+    254,
+    108,
+    276,
+    130
+   ],
+   [
+    343,
+    404,
+    365,
+    426
+   ]
+  ],
+  "items": [
+   {
+    "name": "Pęcherz moczowy",
+    "x": 277,
+    "y": 150
+   },
+   {
+    "name": "Jądro",
+    "x": 195,
+    "y": 540
+   },
+   {
+    "name": "Najądrze",
+    "x": 146,
+    "y": 470
+   },
+   {
+    "name": "Nasieniowód",
+    "x": 88,
+    "y": 296
+   },
+   {
+    "name": "Gruczoł krokowy",
+    "x": 142,
+    "y": 248
+   },
+   {
+    "name": "Pęcherzyk nasienny",
+    "x": 108,
+    "y": 165
+   },
+   {
+    "name": "Prącie",
+    "x": 350,
+    "y": 350
+   }
+  ]
+ },
+ "serce_karta": {
+  "section": "serce",
+  "cover": [
+   [
+    600,
+    70,
+    710,
+    120
+   ],
+   [
+    600,
+    248,
+    672,
+    282
+   ]
+  ],
+  "items": [
+   {
+    "name": "Serce",
+    "syn": [
+     "serce człowieka"
+    ],
+    "x": 300,
+    "y": 185
+   }
+  ],
+  "clean": true
+ }
+}

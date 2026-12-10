@@ -8,6 +8,9 @@ for tid, systems in tabs:
     ss = re.findall(r"'(\w+)'", systems)
     if not ss:
         if tid == 'genetyka': out[tid] = json.load(open(os.path.join(APP, 'data', 'genetyka.json'), encoding='utf-8'))['liczba']
+        if tid == 'zdjecia':
+            z = json.load(open(os.path.join(APP, 'data', 'zdjecia.json'), encoding='utf-8'))
+            out[tid] = sum(len(p['items']) for p in z['photos']); out['zdjecia_n'] = len(z['photos'])
         continue
     names = set(); n = 0
     for s in ss:

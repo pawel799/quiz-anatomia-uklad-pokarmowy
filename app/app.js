@@ -109,7 +109,7 @@ const SYSTEMS = {
 };
 // Działy na stronie głównej: [id, tytuł, systemy (podwidoki), grupa, krótki opis]
 const GROUPS = [['pokarmowy', 'Układ pokarmowy'], ['moczowy', 'Układ moczowy'], ['rozrodczy', 'Układ rozrodczy'], ['hormonalny', 'Układ hormonalny'],
-  ['oddechowy', 'Układ oddechowy'], ['krazenia', 'Układ krążenia'], ['miesniowy', 'Układ mięśniowy'], ['genetyka', 'Genetyka']];
+  ['oddechowy', 'Układ oddechowy'], ['krazenia', 'Układ krążenia'], ['miesniowy', 'Układ mięśniowy'], ['zdjecia', 'Zdjęcia z zajęć'], ['genetyka', 'Genetyka']];
 const TABS = [
   ['pokarmowy', 'Układ pokarmowy', ['pokarmowy'], 'pokarmowy', 'Cały przewód pokarmowy z gruczołami'],
   ['watroba', 'Wątroba', ['watroba'], 'pokarmowy', 'Płaty, segmenty, więzadła, naczynia, drogi żółciowe'],
@@ -128,6 +128,7 @@ const TABS = [
   ['pecherzyki', 'Pęcherzyki płucne', ['pecherzyki'], 'oddechowy', 'Oskrzeliki, pęcherzyki, naczynia'],
   ['serce', 'Serce', ['serce'], 'krazenia', 'Jamy serca, zastawki, naczynia'],
   ['miesniowy', 'Układ mięśniowy', ['miesniowy'], 'miesniowy', 'Mięśnie opisane na rycinach'],
+  ['zdjecia', 'Test na zdjęciach', [], 'zdjecia', 'Zdjęcia i ryciny z zajęć – podpisy zasłonięte, wpisz nazwę'],
   ['genetyka', 'Genetyka – fiszki', [], 'genetyka', '200 pojęć z genetyki'],
 ];
 const SUBNAMES = { sciana: 'Ściana przewodu (4 odcinki)', pierscien: 'Pierścień limfatyczny gardła', grzbiet: 'Grzbiet języka i brodawki' };
@@ -502,7 +503,7 @@ function showInfo(id) {
   $('#iClose').onclick = () => { if (mode === 'learn') select(null); else info.classList.add('hidden'); };
 }
 document.addEventListener('keydown', e => {
-  if (fzOn || homeOn) return;
+  if (fzOn || homeOn || zdOn) return;
   const typing = document.activeElement && ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName) && document.activeElement.type !== 'range' && document.activeElement.type !== 'checkbox';
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); undo(); if (selected && mode === 'learn') showInfo(selected); return; }
   if (typing) return;
@@ -576,12 +577,14 @@ function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (!h) return openHome();
   if (h === 'genetyka') return openFiszki();
-  if (SYSTEMS[h]) return (h !== sys || fzOn || homeOn || !init3d.p) ? open3d(h) : null;
+  if (h === 'zdjecia' || h.startsWith('zdjecia/')) return openZdjecia(h.split('/')[1] || '');
+  if (SYSTEMS[h]) return (h !== sys || fzOn || homeOn || zdOn || !init3d.p) ? open3d(h) : null;
   const t = TABS.find(t => t[0] === h);
   if (t && t[2].length) return open3d(t[2][0]);
   return openHome();
 }
 function openTab(id) {
+  if (id === 'zdjecia') { location.hash = 'zdjecia'; return; }
   const t = TABS.find(t => t[0] === id); if (!t) return;
   location.hash = t[2].length ? (t[2].includes(sys) ? sys : t[2][0]) : id;
 }
@@ -594,10 +597,10 @@ function buildHome() {
   homeBuilt = true;
   $('#homeGroups').innerHTML = GROUPS.map(([g, t]) => `<button data-g="${g}">${t}</button>`).join('');
   $('#track').innerHTML = TABS.map(([id, title, systems, g, line]) => {
-    const n = COUNTS[id] || 0, unit = id === 'genetyka' ? 'pojęć' : plural(n);
+    const n = COUNTS[id] || 0, unit = id === 'genetyka' ? 'pojęć' : plural(n), extra = id === 'zdjecia' && COUNTS.zdjecia_n ? ` · ${COUNTS.zdjecia_n} zdjęć` : '';
     return `<button class="tile" data-tab="${id}" data-g="${g}"><span class="tile-img"><img src="${thumb(id)}" alt="" loading="lazy" draggable="false"></span>` +
       `<span class="tile-g">${GROUPS.find(x => x[0] === g)[1]}</span><span class="tile-t">${title}</span><span class="tile-l">${line}</span>` +
-      `<span class="tile-n">${n} ${unit}${systems.length > 1 ? ` · ${systems.length} widoki` : ''}</span></button>`;
+      `<span class="tile-n">${n} ${unit}${systems.length > 1 ? ` · ${systems.length} widoki` : ''}${extra}</span></button>`;
   }).join('');
   const track = $('#track');
   track.querySelectorAll('.tile').forEach(b => b.onclick = e => { if (track.dataset.dragged === '1') { e.preventDefault(); return; } openTab(b.dataset.tab); });
@@ -628,7 +631,7 @@ function updDots() {
   $('#homeGroups').querySelectorAll('button').forEach(b => b.classList.toggle('active', first && b.dataset.g === first.dataset.g));
 }
 function openHome() {
-  homeOn = true; fzOn = false; if (fzMod) fzMod.setActive(false);
+  homeOn = true; fzOn = false; if (fzMod) fzMod.setActive(false); leaveZd();
   document.body.classList.add('home-mode'); document.body.classList.remove('fz-mode');
   $('#layout').classList.add('hidden'); $('#fiszki').classList.add('hidden'); $('#home').classList.remove('hidden');
   document.title = 'Anatomia 3D – strona główna';
@@ -648,7 +651,7 @@ $('#homeBtn').onclick = () => { closeSide(); history.pushState(null, '', locatio
 // ---------- zakładka „Genetyka – fiszki” (bez 3D, moduł ładowany dopiero przy otwarciu) ----------
 let fzOn = false, fzMod = null;
 async function openFiszki() {
-  leaveHome(); fzOn = true; document.body.classList.add('fz-mode');
+  leaveHome(); leaveZd(); fzOn = true; document.body.classList.add('fz-mode');
   $('#layout').classList.add('hidden'); $('#fiszki').classList.remove('hidden'); $('#subtabs').classList.add('hidden');
   $('#secTitle').textContent = 'Genetyka – fiszki';
   document.title = 'Genetyka – fiszki (200 pojęć)';
@@ -658,8 +661,23 @@ async function openFiszki() {
     fzMod.setActive(fzOn);
   } catch (e) { $('#fiszki').textContent = 'Błąd wczytywania fiszek: ' + e.message; console.error(e); }
 }
+// ---------- „Test na zdjęciach” (bez 3D, moduł ładowany przy otwarciu) ----------
+let zdOn = false, zdMod = null;
+function leaveZd() { if (!zdOn) return; zdOn = false; document.body.classList.remove('zd-mode'); $('#zdjecia').classList.add('hidden'); if (zdMod) zdMod.setActive(false); }
+async function openZdjecia(s) {
+  leaveHome(); fzOn = false; document.body.classList.remove('fz-mode'); if (fzMod) fzMod.setActive(false); $('#fiszki').classList.add('hidden');
+  zdOn = true; document.body.classList.add('zd-mode');
+  $('#layout').classList.add('hidden'); $('#zdjecia').classList.remove('hidden'); $('#subtabs').classList.add('hidden');
+  $('#secTitle').textContent = 'Test na zdjęciach';
+  document.title = 'Test na zdjęciach – anatomia (zdjęcia z zajęć)';
+  try {
+    if (!zdMod) { zdMod = await import('./zdjecia.js'); window.__zdjecia = await zdMod.mount($('#zdjecia'), s); }
+    else zdMod.route(s);
+    zdMod.setActive(zdOn);
+  } catch (e) { $('#zdjecia').textContent = 'Błąd wczytywania testu na zdjęciach: ' + e.message; console.error(e); }
+}
 function open3d(name) {
-  const wasFz = fzOn || homeOn; leaveHome();
+  const wasFz = fzOn || homeOn || zdOn; leaveHome(); leaveZd();
   fzOn = false; document.body.classList.remove('fz-mode'); if (fzMod) fzMod.setActive(false);
   $('#fiszki').classList.add('hidden'); $('#layout').classList.remove('hidden');
   if (!init3d.p) return init3d(name);
@@ -806,7 +824,7 @@ function escapeHtml(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;
 
 // ---------- loop & start ----------
 function tick(now) {
-  if (fzOn || homeOn) { requestAnimationFrame(tick); return; }
+  if (fzOn || homeOn || zdOn) { requestAnimationFrame(tick); return; }
   if (fly) {
     const t = Math.min(1, (now - fly.t0) / fly.dur), k = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     controls.target.lerpVectors(fly.fromT, fly.toT, k); camera.position.lerpVectors(fly.fromP, fly.toP, k);

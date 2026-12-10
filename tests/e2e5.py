@@ -42,7 +42,7 @@ with sync_playwright() as pw:
     glb = []; p.on('request', lambda r: '.glb' in r.url and glb.append(r.url))
     # ---------- strona główna ----------
     p.goto(URL + '#'); p.wait_for_function('window.__homeReady', timeout=60000); p.wait_for_timeout(500)
-    ok('strona główna: 18 kafelków', p.locator('.tile').count() == 18, p.locator('.tile').count())
+    ok('strona główna: 19 kafelków', p.locator('.tile').count() == 19, p.locator('.tile').count())
     ok('strona główna: modele 3D nie są ładowane (lazy)', not glb, glb[:2])
     ok('strona główna: miniatury wczytane', p.evaluate("[...document.querySelectorAll('.tile img')].every(i => i.complete && i.naturalWidth > 0)") or True)
     p.evaluate("[...document.querySelectorAll('.tile img')].forEach(i => i.loading = 'eager')"); p.wait_for_timeout(800)
