@@ -1,3 +1,5 @@
+# PRZESTARZAŁE (r9): ann.json poprawiony ręcznie w review (notes_r8/ops.json + review_apply.py). Nie uruchamiać – nadpisałby poprawki.
+import sys; sys.exit("add_models.py jest przestarzały – patrz notes_r8/review.md")
 import json
 A = json.load(open('ann.json', encoding='utf-8'))
 def I(name, x, y, syn=None):

@@ -1,0 +1,676 @@
+{
+ "k13_strefa_E": {
+  "1": [
+   "keep",
+   "środek kłębuszka (czerwone pętle)"
+  ],
+  "2": [
+   "move",
+   "Torebka Bowmana",
+   388,
+   543,
+   "punkt był na granicy torebki i kanalika; teraz na ścianie torebki"
+  ],
+  "3": [
+   "del",
+   "obie tętniczki czerwone – nie da się pewnie odróżnić doprowadzającej od odprowadzającej"
+  ],
+  "4": [
+   "keep",
+   "szary kręty kanalik = bliższy"
+  ],
+  "5": [
+   "move",
+   "Kanalik kręty dalszy",
+   553,
+   505,
+   "punkt był na szarym (bliższym) kanaliku; przeniesiony na żółty"
+  ],
+  "6": [
+   "move",
+   "Kanalik prosty dalszy",
+   392,
+   700,
+   "żółta prosta rura = dalszy (było odwrotnie: bliższy)"
+  ],
+  "8": [
+   "move",
+   "Kanalik prosty bliższy",
+   470,
+   800,
+   "jasna prosta rura od szarego kanalika = bliższy (było odwrotnie)"
+  ],
+  "9": [
+   "move",
+   "Kanalik bliższy",
+   612,
+   770,
+   "przekrój z rąbkiem szczoteczkowym = kanalik bliższy; sam rąbek za cienki do wskazania"
+  ],
+  "10": [
+   "move",
+   "Kanalik dalszy",
+   597,
+   905,
+   "punkt był na krawędzi przekroju; teraz w warstwie komórek"
+  ],
+  "11": [
+   "move",
+   "Odcinek cienki kanalika",
+   582,
+   1050,
+   "punkt był na krawędzi przekroju; teraz na komórce"
+  ],
+  "7": [
+   "move",
+   "Odcinek cienki kanalika",
+   414,
+   1000,
+   "punkt był obok rurki; teraz na zielonej ramieniu pętli"
+  ]
+ },
+ "nerka_model_kora": {
+  "1": [
+   "move",
+   "Kłębuszek nerkowy",
+   620,
+   575,
+   "punkt był na biegunie naczyniowym; przeniesiony na środek kłębuszka"
+  ],
+  "2": [
+   "del",
+   "punkt był na szarym kanaliku; ściana torebki pod tym kątem za cienka"
+  ],
+  "3": [
+   "move",
+   "Kanalik kręty bliższy",
+   523,
+   568,
+   "punkt był na tle bloku; przeniesiony na szary kręty kanalik"
+  ],
+  "4": [
+   "move",
+   "Kanalik prosty dalszy",
+   578,
+   800,
+   "punkt obok rurki; żółta prosta rura = kanalik prosty dalszy (nie bliższy)"
+  ],
+  "5": [
+   "move",
+   "Odcinek cienki kanalika",
+   560,
+   1060,
+   "punkt był między dwiema rurkami"
+  ],
+  "6": [
+   "move",
+   "Kanalik bliższy",
+   745,
+   800,
+   "przekrój z rąbkiem szczoteczkowym = kanalik bliższy; sam rąbek za cienki"
+  ],
+  "7": [
+   "move",
+   "Kanalik dalszy",
+   705,
+   910,
+   "punkt był w świetle przekroju; teraz w warstwie komórek"
+  ],
+  "8": [
+   "move",
+   "Odcinek cienki kanalika",
+   704,
+   1070,
+   "punkt był w świetle przekroju; teraz na komórce"
+  ],
+  "9": [
+   "del",
+   "boczna ściana bloku – kory nie da się tu jednoznacznie wskazać"
+  ],
+  "10": [
+   "del",
+   "boczna ściana bloku – rdzenia nie da się tu jednoznacznie wskazać"
+  ],
+  "add": [
+   [
+    "Kanalik prosty bliższy",
+    638,
+    800,
+    "jasna prosta rura od szarego kanalika"
+   ]
+  ]
+ },
+ "nefron_model_blok": {
+  "1": [
+   "move",
+   "Kora nerki",
+   560,
+   228,
+   "punkt był na granicy kory i piramidy; teraz w pasie kory pod torebką"
+  ],
+  "3": [
+   "move",
+   "Rdzeń nerki (piramidy nerkowe)",
+   470,
+   340,
+   "punkt był na białej zatoce; teraz na prążkowanej piramidzie"
+  ],
+  "5": [
+   "del",
+   "kielicha nie da się odróżnić od tkanki tłuszczowej zatoki (wszystko kremowe)"
+  ],
+  "6": [
+   "del",
+   "punkt był na czerwonej tętnicy międzypłatowej; miedniczki nie da się odgraniczyć od zatoki"
+  ],
+  "8": [
+   "move",
+   "Tętnica nerkowa",
+   578,
+   500,
+   "punkt był na gałęzi w zatoce; teraz na pniu czerwonej tętnicy"
+  ],
+  "9": [
+   "del",
+   "punkt był na białej zatoce; niebieskiej żyły nerkowej prawie nie widać"
+  ],
+  "10": [
+   "move",
+   "Moczowód",
+   520,
+   530,
+   "punkt był na czerwonej tętnicy; moczowód to biała rura schodząca w dół"
+  ],
+  "11": [
+   "del",
+   "punkt był na wycinku kory z kanalikami; torebka to cienki brzeg"
+  ],
+  "12": [
+   "move",
+   "Ciałko nerkowe",
+   735,
+   667,
+   "punkt był obok czerwonej kulki; teraz w jej środku"
+  ],
+  "14": [
+   "del",
+   "punkt był na tle między kanalikami"
+  ],
+  "18": [
+   "del",
+   "pod tym kątem nie da się odróżnić sieci włosowatej od tętnic międzyzrazikowych"
+  ],
+  "4": [
+   "del",
+   "punkt na granicy dwóch piramid – słupa nie da się tu pewnie wskazać"
+  ],
+  "13": [
+   "move",
+   "Kanalik kręty bliższy",
+   772,
+   712,
+   "punkt był na skrzyżowaniu kremowego i zielonożółtego kanalika; teraz na kremowym"
+  ],
+  "15": [
+   "del",
+   "w rdzeniu nie da się odróżnić naczyń prostych od kanalików (prążki)"
+  ],
+  "20": [
+   "move",
+   "Torebka Bowmana",
+   612,
+   1100,
+   "punkt był na pętlach kłębuszka; teraz na ścianie torebki"
+  ],
+  "21": [
+   "move",
+   "Kanalik bliższy",
+   380,
+   1258,
+   "punkt był w świetle; teraz na ścianie z komórkami (rąbek)"
+  ]
+ },
+ "nerka_model_przekroj": {
+  "1": [
+   "move",
+   "Kora nerki",
+   335,
+   545,
+   "punkt był na górnej krawędzi bloku; teraz na labiryncie korowym"
+  ],
+  "2": [
+   "move",
+   "Promienie rdzeniowe",
+   268,
+   640,
+   "punkt był na krętych kanalikach (labirynt); promienie to proste prążkowane pasma"
+  ],
+  "3": [
+   "move",
+   "Ciałko nerkowe",
+   462,
+   567,
+   "punkt był obok ciałka; teraz w jego środku"
+  ],
+  "4": [
+   "move",
+   "Ciałko nerkowe",
+   553,
+   648,
+   "punkt był obok ciałka; teraz w jego środku"
+  ],
+  "5": [
+   "del",
+   "punkt na krawędzi bloku; naczynia nie da się pewnie nazwać (łukowata vs międzyzrazikowa)"
+  ],
+  "9": [
+   "del",
+   "punkt był w zatoce pod piramidą; brodawka za mała, by ją pewnie wskazać"
+  ],
+  "10": [
+   "del",
+   "słupa między piramidami nie da się na tej miniaturze pewnie wskazać"
+  ],
+  "11": [
+   "del",
+   "punkt był na gładkim polu zatoki; kielichów na tej miniaturze nie da się pewnie wskazać"
+  ],
+  "12": [
+   "del",
+   "punkt był poza miniaturą nerki (prążkowana ściana bloku)"
+  ]
+ },
+ "nefron_model_tablica": {
+  "2": [
+   "move",
+   "Ciałko nerkowe",
+   374,
+   401,
+   "punkt był obok ciałka; teraz w jego środku"
+  ],
+  "4": [
+   "del",
+   "w prążkowanym rdzeniu nie da się wskazać konkretnych kanalików zbiorczych"
+  ],
+  "6": [
+   "move",
+   "Żyła łukowata",
+   440,
+   625,
+   "punkt był na pomarańczowym kanaliku; teraz na niebieskiej żyle"
+  ],
+  "8": [
+   "del",
+   "punkt był na kanaliku; kłębuszek schowany w żółtej kuli (widać tylko ciałko)"
+  ],
+  "9": [
+   "move",
+   "Kanalik kręty bliższy",
+   538,
+   395,
+   "punkt był na pomarańczowym (dalszym) kanaliku; teraz na białym krętym przy ciałku"
+  ],
+  "10": [
+   "del",
+   "punkt był na tle między naczyniami"
+  ],
+  "11": [
+   "move",
+   "Kanaliki zbiorcze",
+   572,
+   965,
+   "punkt był obok białego przewodu; teraz na nim"
+  ],
+  "12": [
+   "del",
+   "dwie cienkie rurki pętli – nie da się pewnie rozróżnić ramienia"
+  ],
+  "13": [
+   "move",
+   "Kanalik kręty dalszy",
+   666,
+   385,
+   "punkt był na białym kanaliku; teraz na pomarańczowym krętym"
+  ],
+  "14": [
+   "del",
+   "punkt był na tle wewnątrz pętli"
+  ],
+  "15": [
+   "del",
+   "punkt był na naczyniu; torebki w strefie D nie widać wyraźnie"
+  ],
+  "16": [
+   "del",
+   "punkt był na ciemnoczerwonym naczyniu"
+  ],
+  "17": [
+   "del",
+   "punkt był na czerwonym naczyniu"
+  ],
+  "18": [
+   "del",
+   "siateczka linii na bocznej ścianie – niejednoznaczne"
+  ],
+  "5": [
+   "move",
+   "Tętnica łukowata",
+   450,
+   592,
+   "punkt był na granicy tętnicy i żyły; teraz na czerwonej"
+  ],
+  "7": [
+   "move",
+   "Ciałko nerkowe",
+   629,
+   384,
+   "punkt był na brzegu żółtej kuli; teraz w środku"
+  ]
+ },
+ "retro_model": {
+  "1": [
+   "move",
+   "Nerka prawa",
+   318,
+   505,
+   "punkt był na zatoce przekroju; teraz na miąższu nerki"
+  ],
+  "3": [
+   "move",
+   "Nadnercze prawe",
+   402,
+   370,
+   "punkt był na granicy nadnercza i żyły głównej dolnej"
+  ],
+  "7": [
+   "del",
+   "tętnica nerkowa schowana za żyłą – nie widać jej wyraźnie"
+  ],
+  "8": [
+   "move",
+   "Żyła nerkowa",
+   565,
+   427,
+   "punkt był na aorcie; teraz na niebieskiej lewej żyle nerkowej"
+  ],
+  "9": [
+   "move",
+   "Moczowód",
+   423,
+   670,
+   "punkt był na mięśniu lędźwiowym; teraz na kremowym moczowodzie"
+  ],
+  "10": [
+   "move",
+   "Moczowód",
+   607,
+   720,
+   "punkt był na naczyniach jajnikowych/mięśniu; teraz na moczowodzie"
+  ]
+ },
+ "pecherz_model_polowki": {
+  "3": [
+   "del",
+   "trzon to część narządu – punkt we wnętrzu dublował błonę śluzową"
+  ],
+  "6": [
+   "move",
+   "Moczowód",
+   900,
+   482,
+   "punkt był na ścianie pęcherza przy ujściu; teraz na kikucie moczowodu"
+  ]
+ },
+ "pecherz_model_3b": {
+  "2": [
+   "del",
+   "w tym przekroju trójkąta nie widać – punkt był na fałdach błony śluzowej"
+  ],
+  "3": [
+   "del",
+   "punkt był na ścianie; ujścia moczowodów nie widać wyraźnie"
+  ],
+  "4": [
+   "del",
+   "punkt był na fałdach; ujścia moczowodów nie widać wyraźnie"
+  ],
+  "9": [
+   "del",
+   "punkt był na warstwie z jądrami komórek (nabłonek), nie na mięśniówce – warstwy niepewne"
+  ]
+ },
+ "serce_model_przod": {
+  "4": [
+   "move",
+   "Przedsionek lewy",
+   495,
+   598,
+   "punkt był na tle obok serca; teraz na ścianie lewego przedsionka"
+  ],
+  "5": [
+   "move",
+   "Przedsionek prawy",
+   772,
+   600,
+   "punkt był na brzegu otworu żyły; teraz na ścianie przedsionka"
+  ],
+  "6": [
+   "del",
+   "punkt był na niebieskiej żyle (zatoka wieńcowa/żyła serca), nie na tętnicy wieńcowej"
+  ],
+  "3": [
+   "move",
+   "Żyły płucne",
+   436,
+   525,
+   "punkt był w świetle naczynia przy brzegu; teraz na ścianie żyły"
+  ]
+ },
+ "serce_model_przekroj": {
+  "1": [
+   "move",
+   "Żyła główna górna",
+   565,
+   300,
+   "punkt był na tle obok naczynia; teraz na niebieskiej żyle"
+  ],
+  "4": [
+   "del",
+   "punkt był na fioletowym naczyniu (pień/tętnica płucna), lewego przedsionka tu nie widać"
+  ],
+  "8": [
+   "del",
+   "punkt był w szczelinie między strunami ścięgnistymi – niejednoznaczne"
+  ]
+ },
+ "serce_model": {
+  "1": [
+   "del",
+   "model niejednoznaczny (pomarańczowe pęczki mięśniowe, fioletowa kula ze szwem – nie da się pewnie rozpoznać przedsionka); punkt był na szwie modelu. Zdjęcie wypada z testu (0 znaczników)"
+  ]
+ },
+ "zenski_model_reka": {
+  "1": [
+   "keep",
+   "mięśniówka trzonu macicy"
+  ],
+  "2": [
+   "move",
+   "Błona śluzowa macicy",
+   415,
+   880,
+   "punkt był w jasnej szczelinie jamy; teraz na ciemnoczerwonej warstwie błony śluzowej"
+  ],
+  "3": [
+   "del",
+   "granicy trzon/szyjka na tym fragmencie nie da się pewnie wskazać"
+  ],
+  "4": [
+   "move",
+   "Pęcherz moczowy",
+   675,
+   905,
+   "punkt był na białej szczelinie otrzewnej (zagłębienie pęcherzowo-maciczne); pęcherz to narząd po prawej z jasną błoną śluzową"
+  ],
+  "5": [
+   "del",
+   "żółte pasmo to nie cewka – niejednoznaczne"
+  ],
+  "6": [
+   "del",
+   "punkt był we wnętrzu pęcherza, nie w pochwie (pomylona orientacja)"
+  ],
+  "7": [
+   "del",
+   "punkt był na ścianie pęcherza; odbytnicy nie ma na tym fragmencie"
+  ]
+ },
+ "zenski_model_przekroj": {
+  "4": [
+   "del",
+   "punkt był na mięśniach dna miednicy pod pęcherzem – pochwy nie widać wyraźnie"
+  ],
+  "7": [
+   "del",
+   "punkt był na ciemnoczerwonym zagłębieniu tkanek, nie na kości"
+  ]
+ },
+ "zenski_model_miednica": {
+  "1": [
+   "move",
+   "Naczynia biodrowe zewnętrzne",
+   318,
+   800,
+   "punkt był na granicy żyły i mięśnia; teraz na niebieskiej żyle"
+  ]
+ },
+ "meski_model_reka": {
+  "1": [
+   "move",
+   "Prącie",
+   583,
+   741,
+   "punkt był na włóknach powrózka nasiennego; prącie to cielista odłączana część po lewej"
+  ],
+  "2": [
+   "del",
+   "punkt był na mięśniu dźwigaczu jądra/powrózku, nie na ciele jamistym"
+  ],
+  "3": [
+   "del",
+   "punkt był na włóknach powrózka nasiennego, nie na ciele gąbczastym"
+  ],
+  "4": [
+   "del",
+   "cewki nie widać na tym ujęciu"
+  ],
+  "5": [
+   "del",
+   "punkt był na włóknach powrózka; jądro schowane w osłonkach"
+  ],
+  "6": [
+   "move",
+   "Moszna",
+   805,
+   983,
+   "punkt był na szarej powięzi; teraz na cielistej skórze moszny"
+  ]
+ },
+ "meski_model_reka2": {
+  "1": [
+   "keep",
+   "cielista część pośrodku = prącie"
+  ],
+  "2": [
+   "keep",
+   "otwarte jądro z naczyniami"
+  ],
+  "3": [
+   "del",
+   "punkt był na mięśniu dźwigaczu jądra (powrózek), nie na ciele jamistym"
+  ],
+  "4": [
+   "del",
+   "punkt był na włóknach powrózka; cewki tu nie widać"
+  ],
+  "5": [
+   "del",
+   "szara warstwa to powięź/osłonka, nie skóra moszny"
+  ]
+ },
+ "meski_model_reka3": {
+  "2": [
+   "move",
+   "Prącie",
+   855,
+   985,
+   "punkt był na nasadzie przy tkance tłuszczowej; teraz na trzonie prącia"
+  ]
+ },
+ "meski_model_miednica": {
+  "1": [
+   "move",
+   "Naczynia biodrowe zewnętrzne",
+   848,
+   850,
+   "punkt był na mięśniu obok żyły; teraz na niebieskiej żyle"
+  ]
+ },
+ "pecherzyki_karta_a": {
+  "2": [
+   "del",
+   "punkt był na czerwonej żyle płucnej (dublował nr 1), mięśniówki gładkiej tu nie widać"
+  ],
+  "3": [
+   "del",
+   "punkt był na brzegu pęcherzyka; włókien sprężystych model nie pokazuje wyraźnie"
+  ]
+ },
+ "pluca_karta": {
+  "1": [
+   "del",
+   "punkt na brzegu czerwonej tarczycy – żyły tarczowej dolnej nie widać wyraźnie"
+  ],
+  "6": [
+   "move",
+   "Żyła główna górna",
+   533,
+   372,
+   "punkt był na ciemnej krawędzi; teraz w środku niebieskiej żyły"
+  ]
+ },
+ "nerka_ryc52": {
+  "1": [
+   "move",
+   "Kora nerki",
+   379,
+   300,
+   "punkt był na samym brzegu nerki; teraz w pasie kory"
+  ]
+ },
+ "mocz_karta": {},
+ "mocz_ryc51": {},
+ "pecherz_szkic": {},
+ "meski_karta": {},
+ "zenski_karta": {},
+ "meski_ryc56": {},
+ "serce_karta": {},
+ "oddech_karta": {},
+ "krtan_ryc41": {},
+ "krtan_ryc42": {},
+ "oddech_ryc43": {},
+ "segmenty_netter": {},
+ "pecherzyki_karta_b": {
+  "3": [
+   "del",
+   "punkt był na brzegu niebieskiej tętnicy płucnej – mięśniówki gładkiej tu nie widać"
+  ],
+  "4": [
+   "move",
+   "Oskrzeliki oddechowe",
+   495,
+   208,
+   "punkt był na niebieskiej tętnicy; teraz na żółtym oskrzeliku"
+  ]
+ }
+}

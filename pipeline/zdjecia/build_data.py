@@ -53,6 +53,7 @@ photos, missing = [], []
 assert sorted(ORDER) == sorted(A), set(A) ^ set(ORDER)
 for pid in ORDER:
     a = A[pid]; w, h = Image.open(os.path.join(APP, 'zdjecia', pid + '.webp')).size
+    if not a['items']: continue
     items = []
     for it in a['items']:
         s = set(it.get('syn', [])) | syn.get(it['name'], set())
