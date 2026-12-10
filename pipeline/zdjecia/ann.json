@@ -1657,5 +1657,855 @@
    }
   ],
   "clean": true
+ },
+ "k13_strefa_E": {
+  "section": "nefron",
+  "cover": [],
+  "items": [
+   {
+    "name": "Kłębuszek nerkowy",
+    "x": 440,
+    "y": 530
+   },
+   {
+    "name": "Torebka Bowmana",
+    "x": 380,
+    "y": 500
+   },
+   {
+    "name": "Tętniczka doprowadzająca",
+    "x": 555,
+    "y": 462
+   },
+   {
+    "name": "Kanalik kręty bliższy",
+    "x": 333,
+    "y": 555
+   },
+   {
+    "name": "Kanalik kręty dalszy",
+    "x": 560,
+    "y": 540
+   },
+   {
+    "name": "Kanalik prosty bliższy",
+    "x": 400,
+    "y": 700
+   },
+   {
+    "name": "Odcinek cienki kanalika",
+    "x": 400,
+    "y": 1000
+   },
+   {
+    "name": "Kanalik prosty dalszy",
+    "x": 481,
+    "y": 905
+   },
+   {
+    "name": "Rąbek szczoteczkowy",
+    "x": 600,
+    "y": 768
+   },
+   {
+    "name": "Kanalik dalszy",
+    "x": 585,
+    "y": 880
+   },
+   {
+    "name": "Odcinek cienki kanalika",
+    "x": 578,
+    "y": 1030
+   }
+  ]
+ },
+ "nerka_model_kora": {
+  "section": "nefron",
+  "cover": [],
+  "items": [
+   {
+    "name": "Kłębuszek nerkowy",
+    "x": 625,
+    "y": 545
+   },
+   {
+    "name": "Torebka Bowmana",
+    "x": 560,
+    "y": 600
+   },
+   {
+    "name": "Kanalik kręty bliższy",
+    "x": 480,
+    "y": 610
+   },
+   {
+    "name": "Kanalik prosty bliższy",
+    "x": 560,
+    "y": 800
+   },
+   {
+    "name": "Odcinek cienki kanalika",
+    "x": 548,
+    "y": 1060
+   },
+   {
+    "name": "Rąbek szczoteczkowy",
+    "x": 745,
+    "y": 800
+   },
+   {
+    "name": "Kanalik dalszy",
+    "x": 690,
+    "y": 915
+   },
+   {
+    "name": "Odcinek cienki kanalika",
+    "x": 675,
+    "y": 1085
+   },
+   {
+    "name": "Kora nerki",
+    "x": 375,
+    "y": 560
+   },
+   {
+    "name": "Rdzeń nerki (piramidy nerkowe)",
+    "x": 410,
+    "y": 800
+   }
+  ]
+ },
+ "nefron_model_blok": {
+  "section": "nefron",
+  "cover": [],
+  "items": [
+   {
+    "name": "Kora nerki",
+    "x": 575,
+    "y": 245
+   },
+   {
+    "name": "Rdzeń nerki (piramidy nerkowe)",
+    "x": 690,
+    "y": 320
+   },
+   {
+    "name": "Rdzeń nerki (piramidy nerkowe)",
+    "x": 520,
+    "y": 330
+   },
+   {
+    "name": "Słup nerkowy",
+    "x": 640,
+    "y": 305
+   },
+   {
+    "name": "Kielich nerkowy mniejszy",
+    "x": 640,
+    "y": 372
+   },
+   {
+    "name": "Miedniczka nerkowa",
+    "x": 565,
+    "y": 372
+   },
+   {
+    "name": "Zatoka nerkowa",
+    "x": 495,
+    "y": 400
+   },
+   {
+    "name": "Tętnica nerkowa",
+    "x": 662,
+    "y": 405
+   },
+   {
+    "name": "Żyła nerkowa",
+    "x": 745,
+    "y": 420
+   },
+   {
+    "name": "Moczowód",
+    "x": 600,
+    "y": 525
+   },
+   {
+    "name": "Torebka włóknista nerki",
+    "x": 812,
+    "y": 300
+   },
+   {
+    "name": "Ciałko nerkowe",
+    "x": 725,
+    "y": 672
+   },
+   {
+    "name": "Kanalik kręty bliższy",
+    "x": 770,
+    "y": 720
+   },
+   {
+    "name": "Odcinek cienki kanalika",
+    "x": 450,
+    "y": 760
+   },
+   {
+    "name": "Naczynia proste",
+    "x": 380,
+    "y": 930
+   },
+   {
+    "name": "Tętnica łukowata",
+    "x": 640,
+    "y": 875
+   },
+   {
+    "name": "Żyła łukowata",
+    "x": 610,
+    "y": 905
+   },
+   {
+    "name": "Naczynia włosowate",
+    "x": 760,
+    "y": 955
+   },
+   {
+    "name": "Kłębuszek nerkowy",
+    "x": 610,
+    "y": 1300
+   },
+   {
+    "name": "Torebka Bowmana",
+    "x": 480,
+    "y": 1360
+   },
+   {
+    "name": "Kanalik bliższy",
+    "x": 380,
+    "y": 1300
+   }
+  ]
+ },
+ "nerka_model_przekroj": {
+  "section": "nerka",
+  "cover": [],
+  "items": [
+   {
+    "name": "Kora nerki",
+    "x": 330,
+    "y": 490
+   },
+   {
+    "name": "Promienie rdzeniowe",
+    "x": 315,
+    "y": 600
+   },
+   {
+    "name": "Ciałko nerkowe",
+    "x": 475,
+    "y": 585
+   },
+   {
+    "name": "Ciałko nerkowe",
+    "x": 570,
+    "y": 630
+   },
+   {
+    "name": "Tętnica łukowata",
+    "x": 622,
+    "y": 705
+   },
+   {
+    "name": "Kora nerki",
+    "x": 300,
+    "y": 880
+   },
+   {
+    "name": "Rdzeń nerki (piramidy nerkowe)",
+    "x": 370,
+    "y": 860
+   },
+   {
+    "name": "Rdzeń nerki (piramidy nerkowe)",
+    "x": 420,
+    "y": 840
+   },
+   {
+    "name": "Brodawka nerkowa",
+    "x": 420,
+    "y": 905
+   },
+   {
+    "name": "Słup nerkowy",
+    "x": 360,
+    "y": 960
+   },
+   {
+    "name": "Kielich nerkowy mniejszy",
+    "x": 435,
+    "y": 975
+   },
+   {
+    "name": "Miedniczka nerkowa",
+    "x": 500,
+    "y": 945
+   }
+  ]
+ },
+ "nefron_model_tablica": {
+  "section": "nefron",
+  "cover": [],
+  "items": [
+   {
+    "name": "Kora nerki",
+    "x": 300,
+    "y": 430
+   },
+   {
+    "name": "Ciałko nerkowe",
+    "x": 360,
+    "y": 395
+   },
+   {
+    "name": "Rdzeń nerki (piramidy nerkowe)",
+    "x": 310,
+    "y": 760
+   },
+   {
+    "name": "Kanaliki zbiorcze",
+    "x": 330,
+    "y": 800
+   },
+   {
+    "name": "Tętnica łukowata",
+    "x": 450,
+    "y": 605
+   },
+   {
+    "name": "Żyła łukowata",
+    "x": 520,
+    "y": 615
+   },
+   {
+    "name": "Ciałko nerkowe",
+    "x": 630,
+    "y": 375
+   },
+   {
+    "name": "Kłębuszek nerkowy",
+    "x": 540,
+    "y": 435
+   },
+   {
+    "name": "Kanalik kręty bliższy",
+    "x": 485,
+    "y": 455
+   },
+   {
+    "name": "Kanalik prosty bliższy",
+    "x": 490,
+    "y": 680
+   },
+   {
+    "name": "Kanaliki zbiorcze",
+    "x": 545,
+    "y": 965
+   },
+   {
+    "name": "Kanalik prosty dalszy",
+    "x": 650,
+    "y": 850
+   },
+   {
+    "name": "Kanalik kręty dalszy",
+    "x": 615,
+    "y": 475
+   },
+   {
+    "name": "Kanaliki zbiorcze",
+    "x": 570,
+    "y": 345
+   },
+   {
+    "name": "Torebka Bowmana",
+    "x": 800,
+    "y": 520
+   },
+   {
+    "name": "Kanalik kręty bliższy",
+    "x": 830,
+    "y": 590
+   },
+   {
+    "name": "Kanalik kręty dalszy",
+    "x": 920,
+    "y": 470
+   },
+   {
+    "name": "Naczynia włosowate",
+    "x": 840,
+    "y": 900
+   }
+  ]
+ },
+ "retro_model": {
+  "section": "moczowy",
+  "cover": [],
+  "items": [
+   {
+    "name": "Nerka prawa",
+    "x": 340,
+    "y": 480
+   },
+   {
+    "name": "Nerka lewa",
+    "x": 650,
+    "y": 470
+   },
+   {
+    "name": "Nadnercze prawe",
+    "x": 415,
+    "y": 375
+   },
+   {
+    "name": "Nadnercze lewe",
+    "x": 590,
+    "y": 345
+   },
+   {
+    "name": "Aorta – część brzuszna",
+    "x": 535,
+    "y": 530
+   },
+   {
+    "name": "Żyła główna dolna",
+    "x": 440,
+    "y": 400
+   },
+   {
+    "name": "Tętnica nerkowa",
+    "x": 600,
+    "y": 435
+   },
+   {
+    "name": "Żyła nerkowa",
+    "x": 520,
+    "y": 455
+   },
+   {
+    "name": "Moczowód",
+    "x": 400,
+    "y": 650
+   },
+   {
+    "name": "Moczowód",
+    "x": 610,
+    "y": 640
+   }
+  ]
+ },
+ "pecherz_model_polowki": {
+  "section": "pecherz",
+  "cover": [],
+  "items": [
+   {
+    "name": "Błona śluzowa pęcherza (fałdy)",
+    "x": 560,
+    "y": 540
+   },
+   {
+    "name": "Błona mięśniowa pęcherza",
+    "x": 300,
+    "y": 450
+   },
+   {
+    "name": "Trzon pęcherza",
+    "x": 470,
+    "y": 470
+   },
+   {
+    "name": "Gruczoł krokowy",
+    "x": 440,
+    "y": 715
+   },
+   {
+    "name": "Cewka moczowa – część sterczowa",
+    "x": 525,
+    "y": 735
+   },
+   {
+    "name": "Moczowód",
+    "x": 860,
+    "y": 490
+   },
+   {
+    "name": "Błona śluzowa pęcherza (fałdy)",
+    "x": 1280,
+    "y": 470
+   },
+   {
+    "name": "Błona mięśniowa pęcherza",
+    "x": 1300,
+    "y": 360
+   }
+  ]
+ },
+ "pecherz_model_3b": {
+  "section": "pecherz",
+  "cover": [],
+  "items": [
+   {
+    "name": "Błona śluzowa pęcherza (fałdy)",
+    "x": 590,
+    "y": 770
+   },
+   {
+    "name": "Trójkąt pęcherza",
+    "x": 600,
+    "y": 860
+   },
+   {
+    "name": "Ujście moczowodu",
+    "x": 405,
+    "y": 640
+   },
+   {
+    "name": "Ujście moczowodu",
+    "x": 720,
+    "y": 610
+   },
+   {
+    "name": "Moczowód",
+    "x": 480,
+    "y": 490
+   },
+   {
+    "name": "Moczowód",
+    "x": 710,
+    "y": 490
+   },
+   {
+    "name": "Ujście wewnętrzne cewki moczowej",
+    "x": 600,
+    "y": 935
+   },
+   {
+    "name": "Cewka moczowa",
+    "x": 600,
+    "y": 1030
+   },
+   {
+    "name": "Błona mięśniowa pęcherza",
+    "x": 350,
+    "y": 800
+   }
+  ]
+ },
+ "serce_model_przod": {
+  "section": "serce",
+  "cover": [],
+  "items": [
+   {
+    "name": "Aorta",
+    "x": 580,
+    "y": 450
+   },
+   {
+    "name": "Żyła główna górna",
+    "x": 725,
+    "y": 460
+   },
+   {
+    "name": "Żyły płucne",
+    "x": 450,
+    "y": 525
+   },
+   {
+    "name": "Przedsionek lewy",
+    "x": 440,
+    "y": 620
+   },
+   {
+    "name": "Przedsionek prawy",
+    "x": 740,
+    "y": 640
+   },
+   {
+    "name": "Tętnice wieńcowe",
+    "x": 650,
+    "y": 745
+   },
+   {
+    "name": "Komora lewa",
+    "x": 540,
+    "y": 880
+   },
+   {
+    "name": "Komora prawa",
+    "x": 730,
+    "y": 1000
+   }
+  ]
+ },
+ "serce_model_przekroj": {
+  "section": "serce",
+  "cover": [],
+  "items": [
+   {
+    "name": "Żyła główna górna",
+    "x": 520,
+    "y": 300
+   },
+   {
+    "name": "Aorta",
+    "x": 700,
+    "y": 420
+   },
+   {
+    "name": "Przedsionek prawy",
+    "x": 350,
+    "y": 750
+   },
+   {
+    "name": "Przedsionek lewy",
+    "x": 790,
+    "y": 650
+   },
+   {
+    "name": "Komora prawa",
+    "x": 340,
+    "y": 1050
+   },
+   {
+    "name": "Przegroda międzykomorowa",
+    "x": 490,
+    "y": 1150
+   },
+   {
+    "name": "Komora lewa",
+    "x": 640,
+    "y": 1080
+   },
+   {
+    "name": "Mięśnie brodawkowate",
+    "x": 665,
+    "y": 1010
+   }
+  ]
+ },
+ "zenski_model_reka": {
+  "section": "zenski",
+  "cover": [],
+  "items": [
+   {
+    "name": "Trzon macicy",
+    "x": 360,
+    "y": 850
+   },
+   {
+    "name": "Błona śluzowa macicy",
+    "x": 462,
+    "y": 872
+   },
+   {
+    "name": "Szyjka macicy",
+    "x": 440,
+    "y": 1050
+   },
+   {
+    "name": "Pęcherz moczowy",
+    "x": 578,
+    "y": 868
+   },
+   {
+    "name": "Cewka moczowa",
+    "x": 600,
+    "y": 1010
+   },
+   {
+    "name": "Pochwa",
+    "x": 675,
+    "y": 905
+   },
+   {
+    "name": "Odbytnica",
+    "x": 765,
+    "y": 880
+   }
+  ]
+ },
+ "zenski_model_przekroj": {
+  "section": "zenski",
+  "cover": [],
+  "items": [
+   {
+    "name": "Trzon macicy",
+    "x": 960,
+    "y": 300
+   },
+   {
+    "name": "Płód",
+    "x": 880,
+    "y": 400,
+    "syn": [
+     "dziecko"
+    ]
+   },
+   {
+    "name": "Pęcherz moczowy",
+    "x": 650,
+    "y": 770
+   },
+   {
+    "name": "Pochwa",
+    "x": 700,
+    "y": 940
+   },
+   {
+    "name": "Naczynia biodrowe zewnętrzne",
+    "x": 640,
+    "y": 330
+   },
+   {
+    "name": "Odbytnica",
+    "x": 1170,
+    "y": 620
+   },
+   {
+    "name": "Kość krzyżowa",
+    "x": 1230,
+    "y": 400,
+    "syn": [
+     "kość krzyżowa",
+     "krzyżowa"
+    ]
+   }
+  ]
+ },
+ "meski_model_reka": {
+  "section": "meski",
+  "cover": [],
+  "items": [
+   {
+    "name": "Prącie",
+    "x": 840,
+    "y": 500
+   },
+   {
+    "name": "Ciało jamiste prącia",
+    "x": 860,
+    "y": 420
+   },
+   {
+    "name": "Ciało gąbczaste prącia",
+    "x": 780,
+    "y": 640
+   },
+   {
+    "name": "Cewka moczowa",
+    "x": 845,
+    "y": 560
+   },
+   {
+    "name": "Jądro",
+    "x": 800,
+    "y": 790
+   },
+   {
+    "name": "Moszna",
+    "x": 790,
+    "y": 905
+   }
+  ]
+ },
+ "meski_model_reka2": {
+  "section": "meski",
+  "cover": [],
+  "items": [
+   {
+    "name": "Prącie",
+    "x": 620,
+    "y": 620
+   },
+   {
+    "name": "Jądro",
+    "x": 490,
+    "y": 840
+   },
+   {
+    "name": "Ciało jamiste prącia",
+    "x": 800,
+    "y": 640
+   },
+   {
+    "name": "Cewka moczowa",
+    "x": 735,
+    "y": 800
+   },
+   {
+    "name": "Moszna",
+    "x": 690,
+    "y": 905
+   }
+  ]
+ },
+ "serce_model": {
+  "section": "serce",
+  "cover": [],
+  "items": [
+   {
+    "name": "Przedsionek lewy",
+    "x": 820,
+    "y": 680
+   }
+  ]
+ },
+ "zenski_model_miednica": {
+  "section": "zenski",
+  "cover": [],
+  "items": [
+   {
+    "name": "Naczynia biodrowe zewnętrzne",
+    "x": 340,
+    "y": 800
+   },
+   {
+    "name": "Kość łonowa",
+    "x": 470,
+    "y": 960
+   }
+  ]
+ },
+ "meski_model_miednica": {
+  "section": "meski",
+  "cover": [],
+  "items": [
+   {
+    "name": "Naczynia biodrowe zewnętrzne",
+    "x": 820,
+    "y": 850
+   },
+   {
+    "name": "Kość łonowa",
+    "x": 560,
+    "y": 1110
+   }
+  ]
+ },
+ "meski_model_reka3": {
+  "section": "meski",
+  "cover": [],
+  "items": [
+   {
+    "name": "Jądro",
+    "x": 640,
+    "y": 1040
+   },
+   {
+    "name": "Prącie",
+    "x": 780,
+    "y": 880
+   }
+  ]
  }
 }

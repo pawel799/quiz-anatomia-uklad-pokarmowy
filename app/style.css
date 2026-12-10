@@ -283,3 +283,35 @@ body.zd-mode #modes,body.zd-mode #menuBtn{display:none}
   .zd-prompt{font-size:15.5px;margin-bottom:6px}
   .zd-help{display:none}
 }
+/* etykiety: ukryte, gdy nie ma dla nich miejsca (pojawiają się po stuknięciu / kliknięciu znacznika) */
+.zd-lbl.zd-hide{display:none}
+.zd-m.sel .zd-lbl,.zd-m.zd-hover .zd-lbl{z-index:5}
+.zd-m.zd-more .zd-dot::before{content:"";position:absolute;right:-4px;top:-4px;width:7px;height:7px;border-radius:50%;background:#8fb6ff;border:1px solid #141a21}
+@media (max-width:860px){
+  body.zd-mode #tabbar{padding:3px 6px}
+  .zd-wrap{padding:4px;gap:4px}
+  .zd-bar{flex-wrap:nowrap;gap:4px;overflow:hidden}
+  .zd-lab{font-size:12.5px;gap:4px}
+  .zd-lab select{max-width:150px;font-size:12.5px;padding:4px 4px}
+  .zd-bar .seg button{font-size:12.5px;padding:5px 7px}
+  #zdCountL{display:none}
+  #zdNew{font-size:12.5px;padding:5px 7px;margin-left:auto;white-space:nowrap}
+  .zd-main{flex-direction:column;gap:4px}
+  .zd-view{flex:1 1 auto;height:auto;min-height:0;border-radius:8px}
+  .zd-panel{width:auto;flex:0 0 auto;max-height:34dvh;overflow:auto;padding:6px 8px;border-radius:10px}
+  .zd-panel .qhead{font-size:12px}
+  .zd-panel .bar{margin:3px 0 5px;height:4px}
+  .zd-prompt{display:none}
+  #zdForm{flex-wrap:nowrap}
+  #zdInput{min-width:0;padding:7px 9px}
+  #zdCheck{padding:6px 10px}
+  .zd-fb{min-height:0;margin:4px 0 2px;font-size:14px}
+  .zd-fb:empty{display:none}
+  #zdQuiz .row{margin:4px 0 0;flex-wrap:nowrap;gap:5px}
+  #zdQuiz .row button{font-size:12.5px;padding:6px 8px;flex:1 1 0;white-space:nowrap}
+  .zd-lnav{margin-bottom:4px}
+  .zd-lnav button{padding:4px 0;width:44px}
+  .zd-legend{margin-top:4px;columns:2;column-gap:14px;font-size:13px}
+  .zd-legend li{padding:1px 3px;break-inside:avoid}
+  .zd-zoom button{width:32px;height:32px;font-size:16px}
+}

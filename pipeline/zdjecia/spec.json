@@ -161,5 +161,77 @@
    1050,
    1800
   ]
+ },
+ {
+  "id": "nefron_model_blok",
+  "src": "37.jpg"
+ },
+ {
+  "id": "nefron_model_tablica",
+  "src": "38.jpg"
+ },
+ {
+  "id": "nerka_model_kora",
+  "src": "39.jpg"
+ },
+ {
+  "id": "nerka_model_przekroj",
+  "src": "92b2c40828ce7c7ccf7f361e2051e8eef37822f04e5be787648e94c613b6f0fa.jpg"
+ },
+ {
+  "id": "k13_strefa_E",
+  "src": "k13_strefa_E.jpg"
+ },
+ {
+  "id": "pecherz_model_polowki",
+  "src": "24.jpg"
+ },
+ {
+  "id": "pecherz_model_3b",
+  "src": "40.jpg"
+ },
+ {
+  "id": "serce_model",
+  "src": "23.jpg"
+ },
+ {
+  "id": "serce_model_przod",
+  "src": "ae7e97d190b2d137b461f415003d5d2090012f14e06d11fa92a2601eae8bef38.jpg"
+ },
+ {
+  "id": "serce_model_przekroj",
+  "src": "dcff7a5a6c47b3d7a6f143ec5cf66ff27f74a37ffd5acd599e429feec371a964.jpg"
+ },
+ {
+  "id": "zenski_model_reka",
+  "src": "21.jpg"
+ },
+ {
+  "id": "meski_model_miednica",
+  "src": "22.jpg"
+ },
+ {
+  "id": "meski_model_reka",
+  "src": "28.jpg"
+ },
+ {
+  "id": "meski_model_reka2",
+  "src": "29.jpg"
+ },
+ {
+  "id": "zenski_model_miednica",
+  "src": "26.jpg"
+ },
+ {
+  "id": "zenski_model_przekroj",
+  "src": "27.jpg"
+ },
+ {
+  "id": "retro_model",
+  "src": "b6d964d793995510d40bc91810d9c1fcd2be744fa7d7ffdebb38817a6344d8ff.jpg"
+ },
+ {
+  "id": "meski_model_reka3",
+  "src": "25.jpg"
  }
 ]

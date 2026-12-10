@@ -61,6 +61,7 @@ function apply(anim) {
   pan.style.transition = anim && !reduced() ? 'transform .3s ease' : 'none';
   pan.style.transform = `translate(${view.tx}px,${view.ty}px) scale(${view.s})`;
   pan.style.setProperty('--inv', 1 / view.s);
+  if (photo) placeLabels();
 }
 function clamp() {
   if (!photo) return;
@@ -124,7 +125,49 @@ function marks(list) {   // list: [{i, n, cls, label}]
     return `<button class="zd-m ${m.cls || ''}" data-i="${m.i}" style="left:${it.x * 100}%;top:${it.y * 100}%" aria-label="${m.n ? 'Znacznik ' + m.n : 'Znacznik'}">` +
       `<span class="zd-dot">${m.n || ''}</span>${m.label ? `<span class="zd-lbl">${esc(m.label)}</span>` : ''}</button>`;
   }).join('');
-  $('#zdMarks', root).querySelectorAll('.zd-m').forEach(b => b.onclick = e => { if ($('#zdView', root).dataset.moved === '1') return; e.stopPropagation(); onMark(+b.dataset.i); });
+  $('#zdMarks', root).querySelectorAll('.zd-m').forEach(b => {
+    b.onclick = e => { if ($('#zdView', root).dataset.moved === '1') return; e.stopPropagation(); onMark(+b.dataset.i); };
+    // mysz nad znacznikiem: etykieta ukryta z powodu braku miejsca pojawia się na wierzchu
+    b.onpointerenter = e => { if (e.pointerType === 'mouse') { b.classList.add('zd-hover'); placeLabels(); } };
+    b.onpointerleave = e => { if (e.pointerType === 'mouse') { b.classList.remove('zd-hover'); placeLabels(); } };
+  });
+  placeLabels();
+}
+// Etykiety nazw: każda szuka wolnego miejsca wokół swojego znacznika (po prawej, lewej, nad, pod, ukośnie);
+// gdy nie ma miejsca – etykieta chowa się i pojawia po stuknięciu / kliknięciu znacznika (albo najechaniu myszą).
+const LPOS = [['r', 16, 0, 0, -50], ['l', -16, 0, -100, -50], ['b', 0, 16, -50, 0], ['t', 0, -16, -50, -100],
+  ['rb', 14, 14, 0, 0], ['rt', 14, -14, 0, -100], ['lb', -14, 14, -100, 0], ['lt', -14, -14, -100, -100]];
+function hit(a, b) { return a[0] < b[2] - 1 && a[2] > b[0] + 1 && a[1] < b[3] - 1 && a[3] > b[1] + 1; }
+function placeLabels() {
+  const all = [...$('#zdMarks', root).querySelectorAll('.zd-m')];
+  const dots = all.map(b => { const r = b.querySelector('.zd-dot').getBoundingClientRect(), m = 4; return [r.left - m, r.top - m, r.right + m, r.bottom + m]; });
+  const vr = $('#zdView', root).getBoundingClientRect(), cap = $('#zdCap', root).getBoundingClientRect();
+  const vb = [vr.left + 2, Math.max(vr.top, cap.bottom) + 2, vr.right - 2, vr.bottom - 2];
+  const inView = r => r[0] >= vb[0] && r[1] >= vb[1] && r[2] <= vb[2] && r[3] <= vb[3];
+  const taken = [];
+  // najpierw znacznik wybrany / bieżący / pod myszą, potem kolejność numerów
+  const pri = b => (b.classList.contains('zd-hover') ? 0 : 2) + (b.classList.contains('cur') ? -1 : 0) + (b.classList.contains('sel') ? -1 : 0);
+  const labelled = all.filter(b => b.querySelector('.zd-lbl')).sort((a, b) => pri(a) - pri(b));
+  for (const b of labelled) {
+    const lbl = b.querySelector('.zd-lbl'), dot = b.querySelector('.zd-dot').getBoundingClientRect();
+    const cx = (dot.left + dot.right) / 2, cy = (dot.top + dot.bottom) / 2;
+    lbl.classList.remove('zd-hide');
+    let placed = null;
+    for (const [k, dx, dy, tx, ty] of LPOS) {
+      lbl.style.transform = `scale(var(--inv)) translate(${dx}px,${dy}px) translate(${tx}%,${ty}%)`;
+      const r = lbl.getBoundingClientRect(), box = [r.left, r.top, r.right, r.bottom];
+      const otherDots = dots.filter(d => !(d[0] <= cx && cx <= d[2] && d[1] <= cy && cy <= d[3]));
+      if (inView(box) && !otherDots.some(d => hit(box, d)) && !taken.some(t => hit(box, t))) { placed = box; break; }
+    }
+    if (placed) taken.push(placed);
+    else {
+      lbl.style.transform = 'scale(var(--inv)) translate(16px,0) translate(0,-50%)';
+      const must = b.classList.contains('sel') || b.classList.contains('zd-hover') || (mode !== 'learn' && b.classList.contains('cur'));
+      lbl.classList.toggle('zd-hide', !must);
+      if (must) { const r = lbl.getBoundingClientRect(); taken.push([r.left, r.top, r.right, r.bottom]); }
+    }
+  }
+  for (const b of all) { if (!b.querySelector('.zd-lbl')) { b.classList.remove('zd-more'); continue; } b.classList.toggle('zd-more', b.querySelector('.zd-lbl').classList.contains('zd-hide')); }
 }
 
 // ---------- quiz ----------
@@ -211,7 +254,7 @@ async function learn() {
   $('#zdLegend', root).innerHTML = p.items.map((it, i) => `<li data-i="${i}" class="${i === learnSel ? 'sel' : ''}">${esc(it.name)}</li>`).join('');
   $('#zdLegend', root).querySelectorAll('li').forEach(li => li.onclick = () => onMark(+li.dataset.i, true));
 }
-function learnMarks() { marks(photo.items.map((it, i) => ({ i, n: i + 1, cls: i === learnSel ? 'cur' : '', label: (showNames || i === learnSel) ? it.name : '' }))); }
+function learnMarks() { marks(photo.items.map((it, i) => ({ i, n: i + 1, cls: i === learnSel ? 'cur sel' : '', label: (showNames || i === learnSel) ? it.name : '' }))); }
 function onMark(i, zoom) {
   if (mode !== 'learn') return;
   learnSel = learnSel === i && !zoom ? -1 : i; learnMarks();
