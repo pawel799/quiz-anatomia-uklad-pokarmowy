@@ -251,7 +251,7 @@ body.zd-mode #modes,body.zd-mode #menuBtn{display:none}
 @media (prefers-reduced-motion:reduce){.zd-m.cur .zd-dot::after{animation:none;transform:scale(1.1)}}
 .zd-cap{position:absolute;left:8px;top:8px;max-width:calc(100% - 16px);background:#000b;color:#dbe3ec;font-size:12.5px;padding:3px 8px;border-radius:6px;pointer-events:none}
 .zd-zoom{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:4px}
-.zd-zoom button{width:36px;height:36px;padding:0;font-size:18px;background:#18202aee}
+.zd-zoom button{width:40px;height:40px;padding:0;font-size:20px;line-height:1;background:#18202aee;touch-action:manipulation}
 .zd-panel{width:350px;flex:none;overflow:auto;background:#141a21;border:1px solid #2a3340;border-radius:12px;padding:12px 14px}
 .zd-prompt{font-size:17px;margin-bottom:8px}
 .zd-prompt b{color:#ffd76a}
@@ -313,5 +313,5 @@ body.zd-mode #modes,body.zd-mode #menuBtn{display:none}
   .zd-lnav button{padding:4px 0;width:44px}
   .zd-legend{margin-top:4px;columns:2;column-gap:14px;font-size:13px}
   .zd-legend li{padding:1px 3px;break-inside:avoid}
-  .zd-zoom button{width:32px;height:32px;font-size:16px}
+  .zd-zoom button{width:44px;height:44px;font-size:22px}
 }

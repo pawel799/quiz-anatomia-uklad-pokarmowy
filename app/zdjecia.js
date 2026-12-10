@@ -56,55 +56,90 @@ function imgSrc(p) { const e = window.__EMBED && window.__EMBED.zdjecia_img; ret
 
 // ---------- widok: przesuwanie i zoom ----------
 function vsize() { const r = $('#zdView', root).getBoundingClientRect(); return { w: r.width, h: r.height }; }
+let lblRaf = 0, gesture = false;
 function apply(anim) {
   const pan = $('#zdPan', root);
   pan.style.transition = anim && !reduced() ? 'transform .3s ease' : 'none';
   pan.style.transform = `translate(${view.tx}px,${view.ty}px) scale(${view.s})`;
   pan.style.setProperty('--inv', 1 / view.s);
-  if (photo) placeLabels();
+  // etykiety układamy raz na klatkę (i dopiero po zakończeniu gestu), żeby pinch/przesuwanie było płynne
+  if (photo && !gesture && !lblRaf) lblRaf = requestAnimationFrame(() => { lblRaf = 0; if (photo) placeLabels(); });
 }
-function clamp() {
+function clamp() {   // zdjęcie nie ucieka poza krawędzie widoku
   if (!photo) return;
-  const { w, h } = vsize(), iw = photo.w * view.s, ih = photo.h * view.s, m = 60;
-  view.tx = iw <= w ? (w - iw) / 2 : Math.min(m, Math.max(w - iw - m, view.tx));
-  view.ty = ih <= h ? (h - ih) / 2 : Math.min(m, Math.max(h - ih - m, view.ty));
+  const { w, h } = vsize(), iw = photo.w * view.s, ih = photo.h * view.s;
+  view.tx = iw <= w ? (w - iw) / 2 : Math.min(0, Math.max(w - iw, view.tx));
+  view.ty = ih <= h ? (h - ih) / 2 : Math.min(0, Math.max(h - ih, view.ty));
 }
 function fit(anim) {
   if (!photo) return;
   const { w, h } = vsize(); view.fit = Math.min(w / photo.w, h / photo.h) * 0.98; view.s = view.fit;
   view.tx = (w - photo.w * view.s) / 2; view.ty = (h - photo.h * view.s) / 2; apply(anim);
 }
+const smax = () => view.fit * 8;
 function zoomAt(f, cx, cy, anim) {
-  const s = Math.max(view.fit, Math.min(view.fit * 8, view.s * f)); const k = s / view.s;
+  const s = Math.max(view.fit, Math.min(smax(), view.s * f)); const k = s / view.s;
   view.tx = cx - (cx - view.tx) * k; view.ty = cy - (cy - view.ty) * k; view.s = s; clamp(); apply(anim);
 }
 function zoomTo(x, y, s) {   // x,y – ułamki szerokości/wysokości zdjęcia
-  const { w, h } = vsize(); view.s = Math.max(view.fit, Math.min(view.fit * 8, s));
+  const { w, h } = vsize(); view.s = Math.max(view.fit, Math.min(smax(), s));
   view.tx = w / 2 - x * photo.w * view.s; view.ty = h / 2 - y * photo.h * view.s; clamp(); apply(true);
 }
+function toggleZoom(cx, cy) {   // dwuklik / podwójne stuknięcie: przybliż, a gdy już przybliżone – całe zdjęcie
+  if (view.s > view.fit * 1.05) fit(true); else zoomAt(2.5, cx, cy, true);
+}
 function bindView() {
-  const v = $('#zdView', root), P = new Map(); let last = null, moved = 0, pinch = null;
+  const v = $('#zdView', root), P = new Map(); let last = null, moved = 0, pinch = null, tap = null, ptype = 'mouse';
+  const rel = e => { const r = v.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const startPinch = () => {
+    const [a, b] = [...P.values()];
+    pinch = { d: Math.max(10, Math.hypot(a.x - b.x, a.y - b.y)), s: view.s, tx: view.tx, ty: view.ty, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
+  };
   v.addEventListener('pointerdown', e => {
+    ptype = e.pointerType;
     if (e.target.closest('.zd-zoom')) return;
-    v.setPointerCapture(e.pointerId); P.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0;
-    if (P.size === 2) { const [a, b] = [...P.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s: view.s }; }
-    last = { x: e.clientX, y: e.clientY };
+    if (e.pointerType !== 'mouse') e.preventDefault();
+    try { v.setPointerCapture(e.pointerId); } catch (_) {}
+    P.set(e.pointerId, rel(e)); if (P.size === 1) moved = 0;
+    gesture = true;
+    if (P.size === 2) startPinch();
+    last = rel(e);
   });
   v.addEventListener('pointermove', e => {
-    if (!P.has(e.pointerId)) return; P.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    const r = v.getBoundingClientRect();
-    if (P.size >= 2 && pinch) {
-      const [a, b] = [...P.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
-      const cx = (a.x + b.x) / 2 - r.left, cy = (a.y + b.y) / 2 - r.top;
-      zoomAt(pinch.s * d / pinch.d / view.s, cx, cy, false); moved = 99; return;
+    if (!P.has(e.pointerId)) return; const p = rel(e); P.set(e.pointerId, p);
+    if (P.size >= 2 && pinch) {   // pinch: zoom wokół punktu między palcami + przesuwanie razem z palcami
+      const [a, b] = [...P.values()], d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      const s = Math.max(view.fit, Math.min(smax(), pinch.s * d / pinch.d)), k = s / pinch.s;
+      view.s = s; view.tx = mx - (pinch.mx - pinch.tx) * k; view.ty = my - (pinch.my - pinch.ty) * k;
+      clamp(); apply(false); moved = 99; return;
     }
-    const dx = e.clientX - last.x, dy = e.clientY - last.y; last = { x: e.clientX, y: e.clientY };
-    moved += Math.abs(dx) + Math.abs(dy); view.tx += dx; view.ty += dy; clamp(); apply(false);
+    if (!last) { last = p; return; }
+    const dx = p.x - last.x, dy = p.y - last.y; last = p;
+    moved += Math.abs(dx) + Math.abs(dy);
+    if (view.s > view.fit * 1.001) { view.tx += dx; view.ty += dy; clamp(); apply(false); }
   });
-  const up = e => { P.delete(e.pointerId); if (P.size < 2) pinch = null; if (P.size === 1) last = [...P.values()][0]; v.dataset.moved = moved > 6 ? '1' : '0'; };
+  const up = e => {
+    if (!P.has(e.pointerId)) return;
+    const p = rel(e); P.delete(e.pointerId);
+    if (P.size >= 2) startPinch(); else pinch = null;
+    if (P.size === 1) last = [...P.values()][0];
+    v.dataset.moved = moved > 6 ? '1' : '0';
+    if (!P.size) {
+      gesture = false; apply(false);
+      // podwójne stuknięcie palcem (dblclick na dotyku bywa zawodny)
+      if (e.type === 'pointerup' && e.pointerType !== 'mouse' && moved <= 6 && !e.target.closest('.zd-m')) {
+        const t = performance.now();
+        if (tap && t - tap.t < 320 && Math.hypot(p.x - tap.x, p.y - tap.y) < 30) { tap = null; toggleZoom(p.x, p.y); }
+        else tap = { t, x: p.x, y: p.y };
+      }
+    }
+  };
   v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
   v.addEventListener('wheel', e => { e.preventDefault(); const r = v.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top, false); }, { passive: false });
-  v.addEventListener('dblclick', e => { const r = v.getBoundingClientRect(); zoomAt(2, e.clientX - r.left, e.clientY - r.top, true); });
+  v.addEventListener('dblclick', e => { if (ptype !== 'mouse' || e.target.closest('.zd-zoom')) return; const r = v.getBoundingClientRect(); toggleZoom(e.clientX - r.left, e.clientY - r.top); });
+  // Safari (iOS): bez tego gest dwoma palcami potrafi powiększać całą stronę
+  ['gesturestart', 'gesturechange'].forEach(t => v.addEventListener(t, e => e.preventDefault(), { passive: false }));
+  v.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
   $('#zdIn', root).onclick = () => { const { w, h } = vsize(); zoomAt(1.6, w / 2, h / 2, true); };
   $('#zdOut', root).onclick = () => { const { w, h } = vsize(); zoomAt(1 / 1.6, w / 2, h / 2, true); };
   $('#zdFit', root).onclick = () => fit(true);
