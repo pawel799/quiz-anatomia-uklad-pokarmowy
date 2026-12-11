@@ -143,6 +143,13 @@
   ]
  },
  "pecherzyki_karta_a": {
+  "8": [
+   "move",
+   "Makrofagi pęcherzykowe",
+   546,
+   1222,
+   "dosunięty do końca kreski przy narysowanym makrofagu (był ~15 px na kresce)"
+  ],
   "3": [
    "move",
    "Oskrzelik końcowy",
@@ -162,23 +169,23 @@
   "4": [
    "move",
    "Płat górny płuca prawego",
-   465,
-   343,
-   "odnośnik \"płat górny (szczytowy)\" kończy się wyżej (459,333); punkt był 110 px niżej"
+   461,
+   336,
+   "odnośnik „płat górny (szczytowy)” kończy się wyżej – punkt był ~100 px poniżej końca kreski"
   ],
   "6": [
    "move",
    "Płat górny płuca lewego",
    660,
    312,
-   "przesunięty na koniec odnośnika (657,307)"
+   "dosunięty do końca kreski „płat górny (szczytowo-tylny)” (był ~25 px niżej)"
   ],
   "7": [
    "move",
    "Płuco prawe",
    440,
    622,
-   "przesunięty na koniec odnośnika"
+   "dosunięty do końca kreski (był ~20 px obok)"
   ]
  },
  "pecherz_szkic": {
@@ -187,7 +194,7 @@
    "Gruczoł krokowy",
    468,
    314,
-   "przesunięty na koniec kreski odnośnika (haczyk)"
+   "dosunięty do końca kreski odnośnika (był ~7 px obok)"
   ]
  }
 }

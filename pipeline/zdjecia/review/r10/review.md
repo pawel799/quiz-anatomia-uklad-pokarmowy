@@ -286,7 +286,7 @@ Wzór: `meski_karta`, `zenski_karta`; legenda K13 (3B)
 - 1. KEEP Krtań
 - 2. KEEP Tętnica i żyła podobojczykowa prawa
 - 3. KEEP Tętnica i żyła podobojczykowa lewa
-- 4. **MOVE** Płat górny płuca prawego (458,442) → (465,343) – odnośnik "płat górny (szczytowy)" kończy się wyżej (459,333); punkt był 110 px niżej
+- 4. **MOVE** Płat górny płuca prawego (458,442) → (461,336) – odnośnik "płat górny (szczytowy)" kończy się wyżej; punkt był ~100 px niżej (poprawione po ponownej kontroli wycinkiem)
 - 5. KEEP Żyła główna górna
 - 6. **MOVE** Płat górny płuca lewego (671,336) → (660,312) – przesunięty na koniec odnośnika (657,307)
 - 7. **MOVE** Płuco prawe (432,636) → (440,622) – przesunięty na koniec odnośnika
@@ -317,7 +317,7 @@ Wzór: `meski_karta`, `zenski_karta`; legenda K13 (3B)
 - 5. **MOVE** Oskrzeliki oddechowe (606,245) → (614,262) – punkt był na czerwonym naczyniu; teraz na żółtym oskrzeliku
 - 6. KEEP Pęcherzyki płucne
 - 7. KEEP Sploty naczyń włosowatych
-- 8. KEEP Makrofagi pęcherzykowe
+- 8. **MOVE** Makrofagi pęcherzykowe → (546,1222) – dosunięty do końca kreski przy narysowanym makrofagu (był ~15 px na kresce)
 - 9. KEEP Pęcherzyki płucne
 - 10. KEEP Woreczki pęcherzykowe
 
@@ -352,4 +352,4 @@ Wzór: `pluca_karta`, `serce_karta`
 - 1. KEEP Serce
 
 ## Podsumowanie operacji
-KEEP 200, MOVE 15, DEL 10, ADD 12 (w tym 9 Netter 342).
+KEEP 199, MOVE 16, DEL 10, ADD 12 (w tym 9 Netter 342).
