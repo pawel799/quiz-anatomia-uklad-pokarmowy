@@ -1,0 +1,195 @@
+{
+ "retro_model": {
+  "refs": [
+   "mocz_karta",
+   "mocz_ryc51",
+   "nerka_ryc52"
+  ]
+ },
+ "nerka_model_przekroj": {
+  "refs": [
+   "nerka_ryc52"
+  ],
+  "manual": {
+   "Promienie rdzeniowe": "Legenda K13 (3B): promienie rdzeniowe = jaśniejsze prążki biegnące z rdzenia w głąb kory",
+   "Ciałko nerkowe": "Legenda K13 (3B): ciałko = kulka: czerwony kłębuszek + torebka"
+  }
+ },
+ "nefron_model_blok": {
+  "refs": [
+   "nerka_ryc52"
+  ],
+  "manual": {
+   "Kłębuszek nerkowy": "Legenda K13 (3B): kłębuszek = czerwony kłębek naczyń w ciałku nerkowym",
+   "Torebka Bowmana": "Legenda K13 (3B): torebka = jasna/biała otoczka wokół czerwonego kłębuszka",
+   "Ciałko nerkowe": "Legenda K13 (3B): ciałko = kulka: czerwony kłębuszek + torebka",
+   "Kanalik kręty bliższy": "Legenda K13 (3B): kanalik bliższy = różowo-szary/blady, kręty przy ciałku",
+   "Kanalik prosty bliższy": "Legenda K13 (3B): bliższy prosty = blady/różowo-szary prosty odcinek schodzący w dół",
+   "Kanalik bliższy": "Legenda K13 (3B): bliższy (przekrój) = blady, gruby nabłonek z rąbkiem",
+   "Kanalik kręty dalszy": "Legenda K13 (3B): kanalik dalszy = żółty, kręty przy ciałku",
+   "Kanalik prosty dalszy": "Legenda K13 (3B): dalszy prosty = żółty prosty odcinek wstępujący",
+   "Kanalik dalszy": "Legenda K13 (3B): dalszy (przekrój) = żółty/pomarańczowy, niski nabłonek",
+   "Odcinek cienki kanalika": "Legenda K13 (3B): odcinek cienki = jasnozielony/biały cienki odcinek pętli",
+   "Kanaliki zbiorcze": "Legenda K13 (3B): kanalik zbiorczy = jasny/biały prosty przewód",
+   "Tętnica łukowata": "Legenda K13 (3B): tętnice = czerwone (łukowata na granicy kory i rdzenia)",
+   "Żyła łukowata": "Legenda K13 (3B): żyły = niebieskie (łukowata przy tętnicy łukowatej)",
+   "Zatoka nerkowa": "Ryc. 5.2: zatoka = przestrzeń z miedniczką i tłuszczem (biała) w obrębie wnęki"
+  }
+ },
+ "nefron_model_tablica": {
+  "refs": [
+   "nerka_ryc52"
+  ],
+  "manual": {
+   "Kłębuszek nerkowy": "Legenda K13 (3B): kłębuszek = czerwony kłębek naczyń w ciałku nerkowym",
+   "Torebka Bowmana": "Legenda K13 (3B): torebka = jasna/biała otoczka wokół czerwonego kłębuszka",
+   "Ciałko nerkowe": "Legenda K13 (3B): ciałko = kulka: czerwony kłębuszek + torebka",
+   "Kanalik kręty bliższy": "Legenda K13 (3B): kanalik bliższy = różowo-szary/blady, kręty przy ciałku",
+   "Kanalik prosty bliższy": "Legenda K13 (3B): bliższy prosty = blady/różowo-szary prosty odcinek schodzący w dół",
+   "Kanalik bliższy": "Legenda K13 (3B): bliższy (przekrój) = blady, gruby nabłonek z rąbkiem",
+   "Kanalik kręty dalszy": "Legenda K13 (3B): kanalik dalszy = żółty, kręty przy ciałku",
+   "Kanalik prosty dalszy": "Legenda K13 (3B): dalszy prosty = żółty prosty odcinek wstępujący",
+   "Kanalik dalszy": "Legenda K13 (3B): dalszy (przekrój) = żółty/pomarańczowy, niski nabłonek",
+   "Odcinek cienki kanalika": "Legenda K13 (3B): odcinek cienki = jasnozielony/biały cienki odcinek pętli",
+   "Kanaliki zbiorcze": "Legenda K13 (3B): kanalik zbiorczy = jasny/biały prosty przewód",
+   "Tętnica łukowata": "Legenda K13 (3B): tętnice = czerwone (łukowata na granicy kory i rdzenia)",
+   "Żyła łukowata": "Legenda K13 (3B): żyły = niebieskie (łukowata przy tętnicy łukowatej)"
+  }
+ },
+ "nerka_model_kora": {
+  "refs": [],
+  "manual": {
+   "Kłębuszek nerkowy": "Legenda K13 (3B): kłębuszek = czerwony kłębek naczyń w ciałku nerkowym",
+   "Torebka Bowmana": "Legenda K13 (3B): torebka = jasna/biała otoczka wokół czerwonego kłębuszka",
+   "Ciałko nerkowe": "Legenda K13 (3B): ciałko = kulka: czerwony kłębuszek + torebka",
+   "Kanalik kręty bliższy": "Legenda K13 (3B): kanalik bliższy = różowo-szary/blady, kręty przy ciałku",
+   "Kanalik prosty bliższy": "Legenda K13 (3B): bliższy prosty = blady/różowo-szary prosty odcinek schodzący w dół",
+   "Kanalik bliższy": "Legenda K13 (3B): bliższy (przekrój) = blady, gruby nabłonek z rąbkiem",
+   "Kanalik kręty dalszy": "Legenda K13 (3B): kanalik dalszy = żółty, kręty przy ciałku",
+   "Kanalik prosty dalszy": "Legenda K13 (3B): dalszy prosty = żółty prosty odcinek wstępujący",
+   "Kanalik dalszy": "Legenda K13 (3B): dalszy (przekrój) = żółty/pomarańczowy, niski nabłonek",
+   "Odcinek cienki kanalika": "Legenda K13 (3B): odcinek cienki = jasnozielony/biały cienki odcinek pętli",
+   "Kanaliki zbiorcze": "Legenda K13 (3B): kanalik zbiorczy = jasny/biały prosty przewód",
+   "Tętnica łukowata": "Legenda K13 (3B): tętnice = czerwone (łukowata na granicy kory i rdzenia)",
+   "Żyła łukowata": "Legenda K13 (3B): żyły = niebieskie (łukowata przy tętnicy łukowatej)"
+  }
+ },
+ "k13_strefa_E": {
+  "refs": [],
+  "manual": {
+   "Kłębuszek nerkowy": "Legenda K13 (3B): kłębuszek = czerwony kłębek naczyń w ciałku nerkowym",
+   "Torebka Bowmana": "Legenda K13 (3B): torebka = jasna/biała otoczka wokół czerwonego kłębuszka",
+   "Ciałko nerkowe": "Legenda K13 (3B): ciałko = kulka: czerwony kłębuszek + torebka",
+   "Kanalik kręty bliższy": "Legenda K13 (3B): kanalik bliższy = różowo-szary/blady, kręty przy ciałku",
+   "Kanalik prosty bliższy": "Legenda K13 (3B): bliższy prosty = blady/różowo-szary prosty odcinek schodzący w dół",
+   "Kanalik bliższy": "Legenda K13 (3B): bliższy (przekrój) = blady, gruby nabłonek z rąbkiem",
+   "Kanalik kręty dalszy": "Legenda K13 (3B): kanalik dalszy = żółty, kręty przy ciałku",
+   "Kanalik prosty dalszy": "Legenda K13 (3B): dalszy prosty = żółty prosty odcinek wstępujący",
+   "Kanalik dalszy": "Legenda K13 (3B): dalszy (przekrój) = żółty/pomarańczowy, niski nabłonek",
+   "Odcinek cienki kanalika": "Legenda K13 (3B): odcinek cienki = jasnozielony/biały cienki odcinek pętli",
+   "Kanaliki zbiorcze": "Legenda K13 (3B): kanalik zbiorczy = jasny/biały prosty przewód",
+   "Tętnica łukowata": "Legenda K13 (3B): tętnice = czerwone (łukowata na granicy kory i rdzenia)",
+   "Żyła łukowata": "Legenda K13 (3B): żyły = niebieskie (łukowata przy tętnicy łukowatej)"
+  }
+ },
+ "pecherz_model_polowki": {
+  "refs": [
+   "pecherz_szkic",
+   "meski_karta",
+   "meski_ryc56"
+  ],
+  "manual": {
+   "Błona śluzowa pęcherza (fałdy)": "Szkic pęcherza: wnętrze pęcherza – pofałdowana błona śluzowa",
+   "Błona mięśniowa pęcherza": "Szkic: ściana pęcherza – gruba warstwa mięśniowa pod śluzówką"
+  }
+ },
+ "zenski_model_reka": {
+  "refs": [
+   "zenski_netter342",
+   "zenski_karta"
+  ],
+  "manual": {
+   "Błona śluzowa macicy": "Netter 342: endometrium = wewnętrzna warstwa jamy macicy"
+  }
+ },
+ "zenski_model_przekroj": {
+  "refs": [
+   "zenski_netter342",
+   "zenski_karta"
+  ],
+  "manual": {
+   "Płód": "Model ciąży – płód w jamie macicy"
+  }
+ },
+ "zenski_model_miednica": {
+  "refs": [
+   "zenski_karta",
+   "zenski_netter342"
+  ],
+  "manual": {
+   "Kość łonowa": [
+    "netter342_full",
+    497,
+    556,
+    70
+   ]
+  }
+ },
+ "meski_model_reka": {
+  "refs": [
+   "meski_ryc56",
+   "meski_karta"
+  ],
+  "manual": {
+   "Moszna": "Ryc. 5.6: moszna = worek skórny z jądrami"
+  }
+ },
+ "meski_model_reka2": {
+  "refs": [
+   "meski_ryc56",
+   "meski_karta"
+  ]
+ },
+ "meski_model_reka3": {
+  "refs": [
+   "meski_ryc56",
+   "meski_karta"
+  ]
+ },
+ "meski_model_miednica": {
+  "refs": [
+   "meski_karta",
+   "zenski_karta"
+  ],
+  "manual": {
+   "Kość łonowa": [
+    "netter342_full",
+    497,
+    556,
+    70
+   ]
+  }
+ },
+ "serce_model_przod": {
+  "refs": [
+   "pluca_karta",
+   "serce_karta"
+  ]
+ },
+ "serce_model_przekroj": {
+  "refs": [
+   "pluca_karta",
+   "serce_karta"
+  ]
+ },
+ "nefron_model_cialko": {
+  "refs": [
+   "nefron_model_blok"
+  ],
+  "manual": {
+   "Biegun moczowy": "K13 / ciałko: biegun moczowy = miejsce, gdzie torebka przechodzi w kanalik bliższy (naprzeciw bieguna naczyniowego)",
+   "Kanalik kręty dalszy": "K13: kanalik dalszy wraca do bieguna naczyniowego własnego ciałka (plamka gęsta) – między tętniczkami",
+   "Kanalik kręty bliższy": "K13: kanalik bliższy odchodzi od bieguna moczowego"
+  }
+ }
+}

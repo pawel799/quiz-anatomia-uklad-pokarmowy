@@ -1,0 +1,193 @@
+{
+ "zenski_model_przekroj": {
+  "3": [
+   "move",
+   "Pęcherz moczowy",
+   790,
+   625,
+   "punkt był na NIEBIESKIM spojeniu łonowym; pęcherz to pofałdowana czerwona struktura nad/za spojeniem, pod macicą (jak Netter 342 i karta pracy)"
+  ],
+  "5": [
+   "del",
+   "tylna część modelu bez widocznego światła jelita – nie da się pewnie dopasować do odbytnicy z Nettera 342"
+  ],
+  "add": [
+   [
+    "Spojenie łonowe",
+    620,
+    795,
+    "niebieska chrząstka = spojenie łonowe (jak szare/niebieskie spojenie w Netterze 342 i na karcie)"
+   ]
+  ]
+ },
+ "zenski_model_reka": {
+  "3": [
+   "del",
+   "prawy narząd modelu nie daje się pewnie dopasować do Nettera 342 (pęcherz czy odbytnica – brak spojenia i cewki na tym fragmencie)"
+  ]
+ },
+ "nefron_model_cialko": {
+  "1": [
+   "move",
+   "Kłębuszek nerkowy",
+   590,
+   770,
+   "to NIE pęcherz: model ciałka nerkowego – środek to kłębek naczyń włosowatych (kłębuszek)"
+  ],
+  "2": [
+   "del",
+   "prążkowana rurka to tętniczka bieguna naczyniowego, nie moczowód; nie da się pewnie rozróżnić doprowadzającej/odprowadzającej"
+  ],
+  "3": [
+   "del",
+   "jw. – tętniczka, nie moczowód"
+  ],
+  "4": [
+   "move",
+   "Biegun moczowy",
+   598,
+   945,
+   "przejście torebki w kanalik = biegun moczowy (nie ujście cewki)"
+  ],
+  "5": [
+   "move",
+   "Kanalik kręty bliższy",
+   558,
+   1010,
+   "rurka z sześciennym nabłonkiem odchodząca od bieguna moczowego = kanalik kręty bliższy (nie cewka)"
+  ],
+  "add": [
+   [
+    "Torebka Bowmana",
+    352,
+    850,
+    "zewnętrzna żółtawa ściana ciałka = blaszka ścienna torebki"
+   ],
+   [
+    "Kanalik kręty dalszy",
+    488,
+    448,
+    "pętla z komórkami przy biegunie naczyniowym (między tętniczkami) = kanalik dalszy z plamką gęstą"
+   ]
+  ]
+ },
+ "meski_model_reka": {
+  "2": [
+   "del",
+   "brak ryciny z moszną; warstwa u podstawy modelu niepewna"
+  ]
+ },
+ "serce_model_przod": {
+  "3": [
+   "del",
+   "szaroliliowy kikut to tętnica płucna (ten sam kolor co t. płucna pod łukiem aorty na przekroju), nie żyły płucne"
+  ],
+  "5": [
+   "del",
+   "brak ryciny z podpisami serca; granica przedsionka prawego na widoku od tyłu niepewna"
+  ],
+  "7": [
+   "del",
+   "brak ryciny; bruzda międzykomorowa tylna niejednoznaczna – nie da się pewnie wskazać komory prawej"
+  ]
+ },
+ "serce_model_przekroj": {
+  "4": [
+   "move",
+   "Komora prawa",
+   375,
+   1135,
+   "punkt był na białym płatku zastawki trójdzielnej; teraz w jamie komory prawej (beleczki)"
+  ],
+  "6": [
+   "move",
+   "Komora lewa",
+   690,
+   1140,
+   "punkt był na białej strunie ścięgnistej; teraz w jamie komory lewej (beleczki)"
+  ]
+ },
+ "nefron_model_tablica": {
+  "7": [
+   "del",
+   "na tylnej ścianie K13 kolory kanalików inne niż z przodu (białe kręte łączą się z kanalikiem zbiorczym) – nie da się pewnie odróżnić bliższego od dalszego"
+  ],
+  "9": [
+   "del",
+   "jw. – identyfikacja kanalika dalszego niepewna"
+  ]
+ },
+ "k13_strefa_E": {
+  "5": [
+   "move",
+   "Kanalik prosty dalszy",
+   408,
+   700,
+   "punkt był obok żółtej rurki (na tle); teraz na środku rurki"
+  ],
+  "7": [
+   "move",
+   "Kanalik prosty bliższy",
+   478,
+   800,
+   "punkt był na lewej krawędzi bladej rurki; teraz na środku"
+  ]
+ },
+ "nerka_model_kora": {
+  "5": [
+   "move",
+   "Kanalik bliższy",
+   735,
+   800,
+   "punkt był na zewnętrznym brzegu przekroju; teraz na nabłonku"
+  ]
+ },
+ "pecherzyki_karta_a": {
+  "3": [
+   "move",
+   "Oskrzelik końcowy",
+   597,
+   122,
+   "punkt był na żółto-czerwonych gałązkach pod oskrzelikiem; odnośnik \"oskrzelik\" kończy się na szaroniebieskim walcu – teraz na nim"
+  ],
+  "5": [
+   "move",
+   "Oskrzeliki oddechowe",
+   614,
+   262,
+   "punkt był na czerwonym naczyniu; teraz na żółtym oskrzeliku"
+  ]
+ },
+ "pluca_karta": {
+  "4": [
+   "move",
+   "Płat górny płuca prawego",
+   465,
+   343,
+   "odnośnik \"płat górny (szczytowy)\" kończy się wyżej (459,333); punkt był 110 px niżej"
+  ],
+  "6": [
+   "move",
+   "Płat górny płuca lewego",
+   660,
+   312,
+   "przesunięty na koniec odnośnika (657,307)"
+  ],
+  "7": [
+   "move",
+   "Płuco prawe",
+   440,
+   622,
+   "przesunięty na koniec odnośnika"
+  ]
+ },
+ "pecherz_szkic": {
+  "4": [
+   "move",
+   "Gruczoł krokowy",
+   468,
+   314,
+   "przesunięty na koniec kreski odnośnika (haczyk)"
+  ]
+ }
+}

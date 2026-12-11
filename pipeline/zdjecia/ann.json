@@ -100,8 +100,8 @@
    },
    {
     "name": "Oskrzelik końcowy",
-    "x": 563,
-    "y": 115
+    "x": 597,
+    "y": 122
    },
    {
     "name": "Tętnica płucna (gałęzie)",
@@ -110,8 +110,8 @@
    },
    {
     "name": "Oskrzeliki oddechowe",
-    "x": 606,
-    "y": 245
+    "x": 614,
+    "y": 262
    },
    {
     "name": "Pęcherzyki płucne",
@@ -687,8 +687,8 @@
    },
    {
     "name": "Płat górny płuca prawego",
-    "x": 458,
-    "y": 442
+    "x": 465,
+    "y": 343
    },
    {
     "name": "Żyła główna górna",
@@ -697,13 +697,13 @@
    },
    {
     "name": "Płat górny płuca lewego",
-    "x": 671,
-    "y": 336
+    "x": 660,
+    "y": 312
    },
    {
     "name": "Płuco prawe",
-    "x": 432,
-    "y": 636
+    "x": 440,
+    "y": 622
    },
    {
     "name": "Płuco lewe",
@@ -1188,8 +1188,8 @@
    },
    {
     "name": "Gruczoł krokowy",
-    "x": 462,
-    "y": 310
+    "x": 468,
+    "y": 314
    },
    {
     "name": "Ujście zewnętrzne cewki moczowej",
@@ -1664,7 +1664,7 @@
    },
    {
     "name": "Kanalik prosty dalszy",
-    "x": 392,
+    "x": 408,
     "y": 700
    },
    {
@@ -1674,7 +1674,7 @@
    },
    {
     "name": "Kanalik prosty bliższy",
-    "x": 470,
+    "x": 478,
     "y": 800
    },
    {
@@ -1720,7 +1720,7 @@
    },
    {
     "name": "Kanalik bliższy",
-    "x": 745,
+    "x": 735,
     "y": 800
    },
    {
@@ -1887,19 +1887,9 @@
     "y": 384
    },
    {
-    "name": "Kanalik kręty bliższy",
-    "x": 538,
-    "y": 395
-   },
-   {
     "name": "Kanaliki zbiorcze",
     "x": 572,
     "y": 965
-   },
-   {
-    "name": "Kanalik kręty dalszy",
-    "x": 666,
-    "y": 385
    }
   ]
  },
@@ -1995,37 +1985,6 @@
    }
   ]
  },
- "pecherz_model_3b": {
-  "section": "pecherz",
-  "cover": [],
-  "items": [
-   {
-    "name": "Błona śluzowa pęcherza (fałdy)",
-    "x": 590,
-    "y": 770
-   },
-   {
-    "name": "Moczowód",
-    "x": 480,
-    "y": 490
-   },
-   {
-    "name": "Moczowód",
-    "x": 710,
-    "y": 490
-   },
-   {
-    "name": "Ujście wewnętrzne cewki moczowej",
-    "x": 600,
-    "y": 935
-   },
-   {
-    "name": "Cewka moczowa",
-    "x": 600,
-    "y": 1030
-   }
-  ]
- },
  "serce_model_przod": {
   "section": "serce",
   "cover": [],
@@ -2041,29 +2000,14 @@
     "y": 460
    },
    {
-    "name": "Żyły płucne",
-    "x": 436,
-    "y": 525
-   },
-   {
     "name": "Przedsionek lewy",
     "x": 495,
     "y": 598
    },
    {
-    "name": "Przedsionek prawy",
-    "x": 772,
-    "y": 600
-   },
-   {
     "name": "Komora lewa",
     "x": 540,
     "y": 880
-   },
-   {
-    "name": "Komora prawa",
-    "x": 730,
-    "y": 1000
    }
   ]
  },
@@ -2088,8 +2032,8 @@
    },
    {
     "name": "Komora prawa",
-    "x": 340,
-    "y": 1050
+    "x": 375,
+    "y": 1135
    },
    {
     "name": "Przegroda międzykomorowa",
@@ -2098,8 +2042,8 @@
    },
    {
     "name": "Komora lewa",
-    "x": 640,
-    "y": 1080
+    "x": 690,
+    "y": 1140
    }
   ]
  },
@@ -2116,11 +2060,6 @@
     "name": "Błona śluzowa macicy",
     "x": 415,
     "y": 880
-   },
-   {
-    "name": "Pęcherz moczowy",
-    "x": 675,
-    "y": 905
    }
   ]
  },
@@ -2143,8 +2082,8 @@
    },
    {
     "name": "Pęcherz moczowy",
-    "x": 650,
-    "y": 770
+    "x": 790,
+    "y": 625
    },
    {
     "name": "Naczynia biodrowe zewnętrzne",
@@ -2152,9 +2091,9 @@
     "y": 330
    },
    {
-    "name": "Odbytnica",
-    "x": 1170,
-    "y": 620
+    "name": "Spojenie łonowe",
+    "x": 620,
+    "y": 795
    }
   ]
  },
@@ -2166,11 +2105,6 @@
     "name": "Prącie",
     "x": 583,
     "y": 741
-   },
-   {
-    "name": "Moszna",
-    "x": 805,
-    "y": 983
    }
   ]
  },
@@ -2240,6 +2174,88 @@
     "name": "Prącie",
     "x": 855,
     "y": 985
+   }
+  ]
+ },
+ "nefron_model_cialko": {
+  "section": "nefron",
+  "cover": [],
+  "items": [
+   {
+    "name": "Kłębuszek nerkowy",
+    "x": 590,
+    "y": 770
+   },
+   {
+    "name": "Biegun moczowy",
+    "x": 598,
+    "y": 945
+   },
+   {
+    "name": "Kanalik kręty bliższy",
+    "x": 558,
+    "y": 1010
+   },
+   {
+    "name": "Torebka Bowmana",
+    "x": 352,
+    "y": 850
+   },
+   {
+    "name": "Kanalik kręty dalszy",
+    "x": 488,
+    "y": 448
+   }
+  ]
+ },
+ "zenski_netter342": {
+  "section": "zenski",
+  "cover": [],
+  "items": [
+   {
+    "name": "Spojenie łonowe",
+    "x": 79,
+    "y": 254
+   },
+   {
+    "name": "Pęcherz moczowy",
+    "x": 139,
+    "y": 241
+   },
+   {
+    "name": "Trzon macicy",
+    "x": 170,
+    "y": 165
+   },
+   {
+    "name": "Dno macicy",
+    "x": 125,
+    "y": 178
+   },
+   {
+    "name": "Jajnik",
+    "x": 176,
+    "y": 113
+   },
+   {
+    "name": "Szyjka macicy",
+    "x": 238,
+    "y": 222
+   },
+   {
+    "name": "Pochwa",
+    "x": 212,
+    "y": 264
+   },
+   {
+    "name": "Odbytnica",
+    "x": 292,
+    "y": 241
+   },
+   {
+    "name": "Wargi sromowe mniejsze",
+    "x": 131,
+    "y": 345
    }
   ]
  }

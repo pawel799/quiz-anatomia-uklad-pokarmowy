@@ -187,7 +187,7 @@
   "src": "24.jpg"
  },
  {
-  "id": "pecherz_model_3b",
+  "id": "nefron_model_cialko",
   "src": "40.jpg"
  },
  {
@@ -233,5 +233,15 @@
  {
   "id": "meski_model_reka3",
   "src": "25.jpg"
+ },
+ {
+  "id": "zenski_netter342",
+  "src": "netter342.png",
+  "crop": [
+   436,
+   755,
+   826,
+   1235
+  ]
  }
 ]
