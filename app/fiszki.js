@@ -8,10 +8,11 @@ const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matc
 const letterOf = t => t.trim()[0].toLocaleUpperCase('pl');
 
 let H = [], byId = {}, index = null, root = null, active = false;
+let KATS = [], DAYS = [];   // kategorie i dni nauki z data/genetyka.json
 let st = null;               // zapisany stan
 let flipped = false, busy = false, typed = null;
 
-function defaults() { return { known: [], hard: [], dir: 'td', view: 'card', onlyHard: false, order: null, pos: 0, again: [], simple: true, typeDir: 'dt', tm: {}, posm: {} }; }
+function defaults() { return { known: [], hard: [], dir: 'td', view: 'card', onlyHard: false, order: null, pos: 0, again: [], simple: true, typeDir: 'dt', tm: {}, posm: {}, day: 0, kat: '', fpos: {} }; }
 // postęp osobno dla każdego trybu: fiszki (known/hard) oraz dwa tryby wpisywania (tm.dt, tm.td)
 function modeKey() { return st.view === 'type' ? 'type_' + st.typeDir : st.view; }
 function K() {
@@ -36,9 +37,55 @@ function synonyms(t) {
   return [...out];
 }
 
+// filtr dnia / kategorii
+function inFilter(id) { const h = byId[id]; return h && (!st.day || h.dzien === st.day) && (!st.kat || h.kat === st.kat); }
+function fkey() { return (st.day || 0) + '|' + (st.kat || ''); }
 function deckIds() {
-  const base = st.order && st.order.length === H.length ? st.order : H.map(h => h.id);
+  let base;
+  if (st.order && st.order.length === H.length) base = st.order;
+  else if (st.day || st.kat) {   // w obrębie dnia: kolejność kategorii (od podstaw), w kategorii alfabetycznie
+    const ko = Object.fromEntries(KATS.map((k, i) => [k.id, i]));
+    base = H.slice().sort((a, b) => ko[a.kat] - ko[b.kat] || a.termin.localeCompare(b.termin, 'pl')).map(h => h.id);
+  } else base = H.map(h => h.id);
+  base = base.filter(inFilter);
   return st.onlyHard ? base.filter(id => K().hard.includes(id)) : base;
+}
+function filterLabel() {
+  const parts = [];
+  if (st.day) parts.push('Dzień ' + st.day);
+  if (st.kat) parts.push((KATS.find(k => k.id === st.kat) || {}).nazwa || '');
+  return parts.join(' · ');
+}
+function setFilter(day, kat) {
+  st.fpos = st.fpos || {}; st.fpos[modeKey() + '|' + fkey()] = st.pos;
+  st.day = day; if (kat && day && (KATS.find(k => k.id === kat) || {}).dzien !== day) kat = '';
+  st.kat = kat; st.again = []; st.letter = null;
+  rebuild(); st.pos = st.fpos[modeKey() + '|' + fkey()] || 0; rebuild();
+  clearTyped(); setFlip(false, false); renderLetters(); render(); save();
+}
+function renderFilters() {
+  const db = $('#fzDay');
+  if (!db.children.length) {
+    db.innerHTML = `<button data-day="0">Wszystkie <small>${H.length}</small></button>` + [1, 2, 3, 4].map(d => `<button data-day="${d}">Dzień ${d} <small>${H.filter(h => h.dzien === d).length}</small></button>`).join('');
+    db.querySelectorAll('button').forEach(b => b.onclick = () => setFilter(+b.dataset.day, st.kat));
+  }
+  db.querySelectorAll('button').forEach(b => b.classList.toggle('active', +b.dataset.day === (st.day || 0)));
+  const ks = $('#fzKat');
+  const avail = KATS.filter(k => !st.day || k.dzien === st.day);
+  const sig = avail.map(k => k.id).join(',');
+  if (ks.dataset.sig !== sig) {
+    ks.innerHTML = `<option value="">Wszystkie kategorie (${avail.reduce((n, k) => n + H.filter(h => h.kat === k.id).length, 0)})</option>` +
+      avail.map(k => `<option value="${k.id}">${st.day ? '' : 'D' + k.dzien + ' · '}${esc(k.nazwa)} (${H.filter(h => h.kat === k.id).length})</option>`).join('');
+    ks.dataset.sig = sig;
+  }
+  ks.value = st.kat || '';
+  // postęp „Umiem” w każdym dniu (w bieżącym trybie)
+  const kn = new Set(K().known);
+  $('#fzDays').innerHTML = [1, 2, 3, 4].map(d => {
+    const ids = H.filter(h => h.dzien === d), k = ids.filter(h => kn.has(h.id)).length;
+    return `<button class="fz-day${st.day === d ? ' active' : ''}" data-day="${d}" title="Ucz się: Dzień ${d}"><span>Dzień ${d}</span> <b>${k} / ${ids.length}</b><i style="width:${Math.round(100 * k / ids.length)}%"></i></button>`;
+  }).join('');
+  $('#fzDays').querySelectorAll('button').forEach(b => b.onclick = () => setFilter(st.day === +b.dataset.day ? 0 : +b.dataset.day, st.kat));
 }
 // kolejka sesji = talia + karty „Jeszcze nie” wstawione kilka pozycji dalej
 let queue = [];
@@ -58,19 +105,25 @@ const html = `
     <label class="fz-check"><input type="checkbox" id="fzSimple"> Prościej</label>
     <label class="fz-check"><input type="checkbox" id="fzHard"> Tylko trudne <small id="fzHardN"></small></label>
   </div>
+  <div class="fz-bar fz-filters">
+    <span class="fz-flbl">Dzień:</span><div class="seg" id="fzDay"></div>
+    <label class="fz-flbl" for="fzKat">Kategoria:</label><select id="fzKat"></select>
+  </div>
+  <div id="fzDays" class="fz-days" aria-label="Postęp w dniach nauki (umiem)"></div>
   <div class="fz-bar">
     <div class="fz-search"><input id="fzSearch" type="search" placeholder="Szukaj hasła…" autocomplete="off"><ul id="fzHits" class="hidden"></ul></div>
     <div id="fzLetters" class="fz-letters"></div>
   </div>
   <div id="fzMain">
+    <div id="fzScope" class="fz-scope"></div>
     <div class="fz-prog"><span id="fzCount"></span><span id="fzKnown"></span></div>
     <div class="fz-track"><div id="fzFill"></div></div>
     <div id="fzEmpty" class="fz-empty hidden"></div>
     <div class="fz-stage" id="fzStage">
       <div class="fz-card" id="fzCard" tabindex="0" aria-live="polite">
         <div class="fz-inner">
-          <div class="fz-face fz-front"><small id="fzFrontLbl"></small><div id="fzFront"></div><div id="fzSimpleF" class="fz-simple"></div><span class="fz-tip">kliknij lub spacja – odwróć</span></div>
-          <div class="fz-face fz-back"><small id="fzBackLbl"></small><div id="fzBack"></div><div id="fzSimpleB" class="fz-simple"></div></div>
+          <div class="fz-face fz-front"><small id="fzFrontLbl"></small><em id="fzFrontKat" class="fz-kat"></em><div id="fzFront"></div><div id="fzSimpleF" class="fz-simple"></div><span class="fz-tip">kliknij lub spacja – odwróć</span></div>
+          <div class="fz-face fz-back"><small id="fzBackLbl"></small><em id="fzBackKat" class="fz-kat"></em><div id="fzBack"></div><div id="fzSimpleB" class="fz-simple"></div></div>
         </div>
       </div>
       <div class="fz-badge" id="fzBadge"></div>
@@ -112,6 +165,8 @@ function fill(h) {
   $('#fzFrontLbl').textContent = f[0]; $('#fzFront').textContent = f[1]; $('#fzFront').className = f[2] ? 'fz-term' : 'fz-def';
   $('#fzBackLbl').textContent = b[0]; $('#fzBack').textContent = b[1]; $('#fzBack').className = b[2] ? 'fz-term' : 'fz-def';
   setSimple($('#fzSimpleF'), h, !f[2]); setSimple($('#fzSimpleB'), h, !b[2]);
+  const kt = h.kategoria ? `Dzień ${h.dzien} · ${h.kategoria}` : '';
+  $('#fzFrontKat').textContent = kt; $('#fzBackKat').textContent = kt;
   const k = K().known.includes(h.id), d = K().hard.includes(h.id);
   $('#fzBadge').textContent = k ? 'umiem' : d ? 'trudne' : ''; $('#fzBadge').className = 'fz-badge' + (k ? ' ok' : d ? ' no' : '');
 }
@@ -132,15 +187,18 @@ function render() {
   const list = st.view === 'list';
   $('#fzMain').classList.toggle('hidden', list); $('#fzList').classList.toggle('hidden', !list);
   if (list) return renderList();
-  const n = queue.length, empty = !n;
+  const n = queue.length, empty = !n, fl = filterLabel();
   $('#fzEmpty').classList.toggle('hidden', !empty);
-  $('#fzEmpty').textContent = st.onlyHard ? 'Brak trudnych kart – oznacz karty przyciskiem „Jeszcze nie” albo wyłącz „Tylko trudne”.' : 'Brak kart.';
+  $('#fzEmpty').textContent = st.onlyHard ? (fl ? `Brak trudnych kart w wyborze „${fl}” – wyłącz „Tylko trudne” albo zmień dzień / kategorię.` : 'Brak trudnych kart – oznacz karty przyciskiem „Jeszcze nie” albo wyłącz „Tylko trudne”.') : 'Brak kart.';
   $('#fzStage').classList.toggle('hidden', empty);
   document.querySelectorAll('#fzMain .fz-row button').forEach(b => { if (b.id !== 'fzReset' && b.id !== 'fzOrder') b.disabled = empty; });
   const typing = st.view === 'type';
   $('#fzType').classList.toggle('hidden', !typing || empty);
   $('#fzFlip').classList.toggle('hidden', typing);
   $('#fzCount').textContent = empty ? '0 / 0' : `${st.pos + 1} / ${n}`;
+  const dn = deckIds().length, kn = dn % 10, kh = dn % 100;
+  $('#fzScope').textContent = fl ? `${fl} · ${dn} ${dn === 1 ? 'karta' : (kn >= 2 && kn <= 4 && (kh < 12 || kh > 14)) ? 'karty' : 'kart'}` : '';
+  renderFilters();
   const kk = K();
   $('#fzKnown').textContent = st.view === 'type'
     ? `${st.typeDir === 'dt' ? 'Definicja → pojęcie' : 'Pojęcie → definicja'}: zaliczone ${kk.known.length} / ${H.length} · trafienia ${kk.good || 0} / ${kk.tries || 0}`
@@ -165,8 +223,9 @@ function render() {
 }
 function renderList() {
   const q = normalize($('#fzSearch').value), L = st.letter;
-  const items = H.filter(h => (!L || letterOf(h.termin) === L) && (!q || normalize(h.termin + ' ' + h.definicja).includes(q)));
-  $('#fzList').innerHTML = items.length ? '<dl>' + items.map(h => `<div class="fz-li${st.known.includes(h.id) ? ' ok' : st.hard.includes(h.id) ? ' no' : ''}" data-id="${h.id}"><dt>${esc(h.termin)}</dt><dd>${esc(h.definicja)}${st.simple && h.prosto ? `<span class="fz-simple">${simpleHTML(h)}</span>` : ''}</dd></div>`).join('') + '</dl>' : '<p class="fz-empty">Brak haseł.</p>';
+  const items = H.filter(h => inFilter(h.id) && (!L || letterOf(h.termin) === L) && (!q || normalize(h.termin + ' ' + h.definicja).includes(q)));
+  const fl = filterLabel();
+  $('#fzList').innerHTML = (fl ? `<p class="fz-lhead">${esc(fl)} · ${items.length} haseł</p>` : '') + (items.length ? '<dl>' + items.map(h => `<div class="fz-li${st.known.includes(h.id) ? ' ok' : st.hard.includes(h.id) ? ' no' : ''}" data-id="${h.id}"><dt>${esc(h.termin)}${h.kategoria ? `<small class="fz-lkat">Dzień ${h.dzien} · ${esc(h.kategoria)}</small>` : ''}</dt><dd>${esc(h.definicja)}${st.simple && h.prosto ? `<span class="fz-simple">${simpleHTML(h)}</span>` : ''}</dd></div>`).join('') + '</dl>' : '<p class="fz-empty">Brak haseł.</p>');
   $('#fzList').querySelectorAll('.fz-li').forEach(el => el.onclick = () => { st.view = 'card'; jumpTo(+el.dataset.id); });
 }
 
@@ -211,9 +270,10 @@ function mark(ok) {
 function shuffleDeck() {
   const ids = H.map(h => h.id);
   for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
-  st.order = ids; st.again = []; st.pos = 0; rebuild(); slide(1, () => {}); toast('Potasowano');
+  st.order = ids; for (const k in (st.fpos || {})) st.fpos[k] = 0; st.again = []; st.pos = 0; rebuild(); slide(1, () => {}); toast('Potasowano');
 }
 function jumpTo(id) {
+  if (!inFilter(id)) { st.day = 0; st.kat = ''; st.again = []; }
   if (!queue.includes(id)) { st.onlyHard = false; rebuild(); }
   st.pos = queue.indexOf(id); typed = null; setFlip(false, false); render(); save();
 }
@@ -224,7 +284,7 @@ function jumpLetter(L) {
   const d = i >= st.pos ? 1 : -1; slide(d, () => { st.pos = i; });
 }
 function renderLetters() {
-  const ls = [...new Set(H.map(h => letterOf(h.termin)))].sort((a, b) => a.localeCompare(b, 'pl'));
+  const ls = [...new Set(H.filter(h => st.view === 'list' ? inFilter(h.id) : queue.includes(h.id)).map(h => letterOf(h.termin)))].sort((a, b) => a.localeCompare(b, 'pl'));
   $('#fzLetters').innerHTML = ls.map(l => `<button data-l="${l}" class="${st.view === 'list' && st.letter === l ? 'active' : ''}">${l}</button>`).join('');
   $('#fzLetters').querySelectorAll('button').forEach(b => b.onclick = () => jumpLetter(b.dataset.l));
 }
@@ -232,7 +292,8 @@ function search() {
   const q = normalize($('#fzSearch').value), ul = $('#fzHits');
   if (st.view === 'list') { ul.classList.add('hidden'); renderList(); return; }
   if (!q) { ul.classList.add('hidden'); return; }
-  const hits = H.filter(h => normalize(h.termin).includes(q)).concat(H.filter(h => !normalize(h.termin).includes(q) && normalize(h.definicja).includes(q))).slice(0, 8);
+  const S = H.filter(h => inFilter(h.id));
+  const hits = S.filter(h => normalize(h.termin).includes(q)).concat(S.filter(h => !normalize(h.termin).includes(q) && normalize(h.definicja).includes(q))).slice(0, 8);
   ul.innerHTML = hits.length ? hits.map(h => `<li data-id="${h.id}">${esc(h.termin)}</li>`).join('') : '<li class="none">Brak wyników</li>';
   ul.classList.remove('hidden');
   ul.querySelectorAll('li[data-id]').forEach(li => li.onclick = () => { ul.classList.add('hidden'); $('#fzSearch').value = ''; jumpTo(+li.dataset.id); });
@@ -300,7 +361,7 @@ function reset() {
   const b = $('#fzReset');
   if (!resetArmed) { b.textContent = 'Na pewno? Kliknij ponownie'; resetArmed = setTimeout(() => { resetArmed = null; b.textContent = 'Wyzeruj postęp'; }, 3000); return; }
   clearTimeout(resetArmed); resetArmed = null; b.textContent = 'Wyzeruj postęp';
-  const v = st.view, d = st.dir, t = st.typeDir, sm = st.simple; st = defaults(); st.view = v; st.dir = d; st.typeDir = t; st.simple = sm; rebuild(); setFlip(false, false); render(); save(); toast('Postęp wyzerowany');
+  const v = st.view, d = st.dir, t = st.typeDir, sm = st.simple, dy = st.day, kt = st.kat; st = defaults(); st.view = v; st.dir = d; st.typeDir = t; st.simple = sm; st.day = dy; st.kat = kt; rebuild(); setFlip(false, false); render(); save(); toast('Postęp wyzerowany');
 }
 function toast(t) { const el = $('#fzToast'); el.textContent = t; el.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.add('hidden'), 1600); }
 
@@ -341,12 +402,13 @@ function swipe(el) {
 export async function mount(container) {
   if (root) return api;
   const data = window.__EMBED && window.__EMBED.genetyka ? window.__EMBED.genetyka : await (await fetch('data/genetyka.json')).json();
-  H = data.hasla; byId = Object.fromEntries(H.map(h => [h.id, h]));
+  H = data.hasla; KATS = data.kategorie || []; DAYS = data.dni || []; byId = Object.fromEntries(H.map(h => [h.id, h]));
   index = buildIndex(H.map(h => ({ id: h.id, name: h.termin, syn: synonyms(h.termin) })));
   root = container; root.innerHTML = html + '<div id="fzToast" class="toast hidden"></div>';
   $('#fzSrc').textContent = data.zrodlo; $('#fzTotal').textContent = H.length;
-  st = load(); st.known = st.known.filter(id => byId[id]); st.hard = st.hard.filter(id => byId[id]); st.tm = st.tm || {}; st.posm = st.posm || {}; st.again = (st.again || []).filter(a => byId[a.id]);
+  st = load(); st.fpos = st.fpos || {}; if (!(st.day >= 1 && st.day <= 4)) st.day = 0; if (!KATS.some(k => k.id === st.kat)) st.kat = ''; st.known = st.known.filter(id => byId[id]); st.hard = st.hard.filter(id => byId[id]); st.tm = st.tm || {}; st.posm = st.posm || {}; st.again = (st.again || []).filter(a => byId[a.id]);
   rebuild(); renderLetters();
+  $('#fzKat').onchange = () => setFilter(st.day, $('#fzKat').value);
   const switchMode = fn => { st.posm[modeKey()] = st.pos; fn(); st.pos = st.posm[modeKey()] || 0; st.again = []; rebuild(); st.letter = null; clearTyped(); setFlip(false, false); renderLetters(); render(); save(); };
   document.querySelectorAll('#fzView button').forEach(b => b.onclick = () => { switchMode(() => { st.view = b.dataset.v; }); if (st.view === 'type') (st.typeDir === 'td' ? $('#fzArea') : $('#fzInput')).focus(); });
   document.querySelectorAll('#fzTDir button').forEach(b => b.onclick = () => { switchMode(() => { st.typeDir = b.dataset.t; }); (st.typeDir === 'td' ? $('#fzArea') : $('#fzInput')).focus(); });
@@ -370,6 +432,6 @@ export async function mount(container) {
 export function setActive(v) { active = v; }
 const api = {
   get state() { return st; }, get queue() { return queue; }, get pos() { return st.pos; }, get flipped() { return flipped; }, get current() { return cur(); },
-  get count() { return H.length; }, get busy() { return busy; }, synonyms, checkTyped, gradeDef, get typed() { return typed; }, mode: () => modeKey(), stats: () => K(),
+  get count() { return H.length; }, get filter() { return { day: st.day, kat: st.kat, deck: deckIds() }; }, setFilter, get busy() { return busy; }, synonyms, checkTyped, gradeDef, get typed() { return typed; }, mode: () => modeKey(), stats: () => K(),
 };
 export { api };

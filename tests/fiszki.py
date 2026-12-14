@@ -119,6 +119,82 @@ with sync_playwright() as pw:
     # reset
     p.click('#fzReset'); p.click('#fzReset'); p.wait_for_timeout(200)
     ok('wyzeruj postęp', F('f.state.known.length') == 0 and F('f.state.hard.length') == 0)
+    # ---- filtry: dzień nauki i kategoria ----
+    D = p.evaluate("fetch('data/genetyka.json').then(r => r.json())")
+    H_ = D['hasla']; cats = D['kategorie']
+    ok('każde hasło ma kategorię i dzień', all(h.get('kat') and h.get('kategoria') and h.get('dzien') in (1, 2, 3, 4) for h in H_))
+    ok('6–12 kategorii', 6 <= len(cats) <= 12, len(cats))
+    dc = {d: sum(h['dzien'] == d for h in H_) for d in (1, 2, 3, 4)}
+    ok('4 dni po ok. 50 haseł (35–60)', all(35 <= n <= 60 for n in dc.values()) and sum(dc.values()) == 200, dc)
+    ok('kategoria w całości w jednym dniu', all(len({h['dzien'] for h in H_ if h['kat'] == k['id']}) == 1 for k in cats))
+    ok('definicje nietknięte (200 haseł z definicją)', len(H_) == 200 and all(h['definicja'] for h in H_))
+    ok('wybór dnia: Wszystkie + Dzień 1–4', p.locator('#fzDay button').count() == 5)
+    ok('wybór kategorii: Wszystkie + kategorie', p.locator('#fzKat option').count() == len(cats) + 1, p.locator('#fzKat option').count())
+    ok('postęp w dniach: 4 wskaźniki', p.locator('#fzDays .fz-day').count() == 4)
+    ok('kategoria widoczna na karcie', 'Mutacje' in p.inner_text('#fzFrontKat') and 'Dzień 3' in p.inner_text('#fzFrontKat'), p.inner_text('#fzFrontKat'))
+    p.click('#fzDay button[data-day="3"]'); p.wait_for_timeout(300)
+    q3 = F('f.queue'); d3 = [h['id'] for h in H_ if h['dzien'] == 3]
+    ok('Dzień 3: talia = hasła dnia 3', sorted(q3) == sorted(d3) and p.inner_text('#fzCount').endswith(f'/ {len(d3)}'), (len(q3), p.inner_text('#fzCount')))
+    ko = {k['id']: i for i, k in enumerate(cats)}
+    seq = [ko[next(h for h in H_ if h['id'] == i)['kat']] for i in q3]
+    ok('Dzień 3: kolejność wg kategorii (transkrypcja przed mutacjami)', seq == sorted(seq), seq[:3])
+    ok('Dzień 3: opis wyboru nad kartą', 'Dzień 3' in p.inner_text('#fzScope'), p.inner_text('#fzScope'))
+    ok('Dzień 3: lista kategorii ograniczona do dnia', p.locator('#fzKat option').count() == sum(k['dzien'] == 3 for k in cats) + 1)
+    p.select_option('#fzKat', 'k6'); p.wait_for_timeout(300)
+    k6 = [h['id'] for h in H_ if h['kat'] == 'k6']
+    ok('kategoria Mutacje w dniu 3', sorted(F('f.queue')) == sorted(k6) and all(F(f'f.current.kat') == 'k6' for _ in [0]), len(F('f.queue')))
+    p.screenshot(path=OUT + '08_filtr_kategoria.png')
+    # odwracanie w filtrze
+    p.click('#fzFlip'); p.wait_for_timeout(600); ok('filtr + odwracanie', F('f.flipped') and 'Mutacje' in p.inner_text('#fzBackKat'))
+    p.click('#fzFlip'); p.wait_for_timeout(600)
+    # tylko trudne w filtrze
+    p.click('#fzNo'); p.wait_for_timeout(500)
+    p.check('#fzHard'); p.wait_for_timeout(300)
+    qq = F('f.queue'); ok('filtr + Tylko trudne', len(qq) >= 1 and all(i in k6 for i in qq) and set(qq) <= set(F('f.state.hard')), qq)
+    p.uncheck('#fzHard'); p.wait_for_timeout(300)
+    # wyszukiwarka w filtrze
+    p.fill('#fzSearch', 'chromosom'); p.wait_for_timeout(200)
+    hit_ids = p.eval_on_selector_all('#fzHits li[data-id]', 'els => els.map(e => +e.dataset.id)')
+    ok('filtr + wyszukiwarka (tylko wyniki z kategorii)', len(hit_ids) >= 1 and all(i in k6 for i in hit_ids), hit_ids)
+    p.fill('#fzSearch', ''); p.keyboard.press('Escape'); p.click('body', position={'x': 5, 'y': 5})
+    # A–Z w filtrze
+    p.click('#fzShuffle'); p.wait_for_timeout(500); p.click('#fzOrder'); p.wait_for_timeout(300)
+    ok('filtr + kolejność alfabetyczna zostaje w kategorii', all(i in k6 for i in F('f.queue')))
+    # Wpisz hasło w filtrze
+    p.click('#fzView button[data-v="type"]'); p.wait_for_timeout(300)
+    ok('filtr + Wpisz hasło', F("f.state.view") == 'type' and all(i in k6 for i in F('f.queue')) and F('f.filter.kat') == 'k6', F('f.queue'))
+    t = F('f.current.termin'); p.fill('#fzInput', t); p.press('#fzInput', 'Enter'); p.wait_for_timeout(300)
+    ok('filtr + Wpisz hasło: poprawna odpowiedź', 'Dobrze' in p.inner_text('#fzFb'), p.inner_text('#fzFb'))
+    p.press('#fzInput', 'Enter'); p.wait_for_timeout(500)
+    # lista w filtrze
+    p.click('#fzView button[data-v="list"]'); p.wait_for_timeout(300)
+    ok('filtr + lista', p.locator('#fzList .fz-li').count() == len(k6), p.locator('#fzList .fz-li').count())
+    ok('kategoria widoczna na liście', p.locator('#fzList .fz-lkat').count() == len(k6) and 'Mutacje' in p.inner_text('#fzList .fz-lkat >> nth=0'))
+    p.fill('#fzSearch', 'delecja'); p.wait_for_timeout(200)
+    ok('filtr + lista + wyszukiwanie', p.locator('#fzList .fz-li').count() == 2, p.locator('#fzList .fz-li').count())
+    p.fill('#fzSearch', '')
+    p.click('#fzView button[data-v="card"]'); p.wait_for_timeout(300)
+    # dzień 4: wszystkie kategorie dnia
+    p.click('#fzDay button[data-day="4"]'); p.wait_for_timeout(300)
+    ok('zmiana dnia zeruje kategorię spoza dnia', F('f.filter.kat') == '' and sorted(F('f.queue')) == sorted(h['id'] for h in H_ if h['dzien'] == 4), F('f.filter'))
+    p.select_option('#fzKat', 'k10'); p.wait_for_timeout(300)
+    ok('Dzień 4 + Genetyka populacyjna', len(F('f.queue')) == sum(h['kat'] == 'k10' for h in H_))
+    # postęp „Umiem” w dniu
+    p.click('#fzDay button[data-day="0"]'); p.wait_for_timeout(300)
+    ok('Dzień „Wszystkie” zostawia wybraną kategorię', F('f.filter.day') == 0 and F('f.filter.kat') == 'k10' and len(F('f.queue')) == sum(h['kat'] == 'k10' for h in H_))
+    p.select_option('#fzKat', ''); p.wait_for_timeout(300)
+    ok('Wszystkie + wszystkie kategorie: pełna talia', len(set(F('f.queue'))) == 200 and F('f.filter.kat') == '')
+    p.click('#fzDays .fz-day[data-day="2"]'); p.wait_for_timeout(300)
+    ok('klik wskaźnika dnia wybiera dzień', F('f.filter.day') == 2 and len(F('f.queue')) == dc[2])
+    kid = F('f.current.id'); p.click('#fzYes'); p.wait_for_timeout(500)
+    txt = p.inner_text('#fzDays .fz-day[data-day="2"]')
+    kn2 = len([i for i in F('f.state.known') if next(h for h in H_ if h['id'] == i)['dzien'] == 2])
+    ok('wskaźnik dnia liczy „Umiem”', f'{kn2} / {dc[2]}' in txt and kn2 >= 1, txt)
+    p.screenshot(path=OUT + '09_filtr_dzien.png')
+    # trwałość filtra
+    p.reload(); p.wait_for_function('window.__fiszki && window.__fiszki.state', timeout=60000)
+    ok('filtr zapamiętany po odświeżeniu', F('f.filter.day') == 2, F('f.filter'))
+    p.click('#fzDay button[data-day="0"]'); p.wait_for_timeout(200)
     ok('brak błędów JS', not errs, errs)
     # mobile
     m = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
@@ -138,6 +214,16 @@ with sync_playwright() as pw:
     swipe(160); ok('mobile: przesunięcie w prawo = poprzednia', G('f.pos') == 0)
     w = mp.evaluate('document.documentElement.scrollWidth'); ok('mobile: brak poziomego przewijania', w <= 392, w)
     ok('mobile: brak błędów JS', not merr, merr)
+    mp.click('#fzDay button[data-day="1"]'); mp.wait_for_timeout(300)
+    ok('mobile: filtr dnia', G('f.filter.day') == 1 and len(G('f.queue')) == sum(1 for h in H_ if h['dzien'] == 1), G('f.filter'))
+    mp.select_option('#fzKat', 'k2'); mp.wait_for_timeout(300)
+    ok('mobile: filtr kategorii', len(G('f.queue')) == sum(1 for h in H_ if h['kat'] == 'k2') and mp.is_visible('#fzFrontKat'))
+    mp.screenshot(path=OUT + '10_mobile_filtry.png', full_page=True)
+    w = mp.evaluate('document.documentElement.scrollWidth'); ok('mobile: filtry bez poziomego przewijania', w <= 392, w)
+    mp.click('#fzView button[data-v="list"]'); mp.wait_for_timeout(300)
+    ok('mobile: lista z kategorią', mp.locator('#fzList .fz-lkat').count() == sum(1 for h in H_ if h['kat'] == 'k2'))
+    mp.screenshot(path=OUT + '11_mobile_lista.png')
+    mp.click('#fzView button[data-v="card"]'); mp.click('#fzDay button[data-day="0"]'); mp.wait_for_timeout(200)
     # prefers-reduced-motion
     r = b.new_context(viewport={'width': 1000, 'height': 800}, reduced_motion='reduce'); rp = r.new_page()
     rp.goto(URL + '#genetyka'); rp.wait_for_function('window.__fiszki && window.__fiszki.state', timeout=60000)

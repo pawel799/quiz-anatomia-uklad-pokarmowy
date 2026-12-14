@@ -122,9 +122,27 @@ body.fz-mode #modes,body.fz-mode #menuBtn{display:none}
 #fzHits li{padding:6px 10px;font-size:14px;cursor:pointer}
 #fzHits li:hover{background:#232b36}
 #fzHits li.none{color:#8a98a8;cursor:default}
+/* fiszki: filtry dzień / kategoria + postęp w dniach */
+.fz-flbl{font-size:14px;color:#c9d3df}
+#fzKat{max-width:100%;padding:5px 8px;border-radius:8px;border:1px solid #3a4656;background:#0f141a;color:#e8ecf1;font:inherit;font-size:14px}
+#fzDay button small{opacity:.7;font-size:12px;margin-left:2px}
+.fz-days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0 10px}
+.fz-day{position:relative;display:flex;justify-content:space-between;gap:6px;padding:6px 10px 8px;font-size:13px;border-radius:8px;overflow:hidden;text-align:left}
+.fz-day b{font-weight:600;font-variant-numeric:tabular-nums}
+.fz-day i{position:absolute;left:0;bottom:0;height:3px;background:#3a8f5a}
+.fz-day.active{border-color:#2f6fd6;box-shadow:inset 0 0 0 1px #2f6fd6}
+.fz-kat{position:absolute;top:11px;right:14px;max-width:62%;font-size:12px;font-style:normal;color:#8a98a8;text-align:right;line-height:1.3}
+.fz-badge{top:auto;bottom:10px;right:14px}
+.fz-lkat{display:block;font-weight:400;font-size:12px;color:#8a98a8;margin-top:1px}
+.fz-lhead{margin:4px 0 8px;font-size:14px;color:#9fb0c4}
+#fzDay{flex-wrap:wrap;row-gap:4px}
+#fzDay button{white-space:nowrap}
+#fzDay button:first-child{border-radius:8px 0 0 8px}
 .fz-letters{display:flex;flex-wrap:wrap;gap:3px}
 .fz-letters button{padding:3px 0;width:28px;font-size:13px;border-radius:6px}
 .fz-letters button.active{background:#2f6fd6;border-color:#2f6fd6}
+.fz-scope{font-size:13.5px;color:#c9d3df;margin-top:4px}
+.fz-scope:empty{display:none}
 .fz-prog{display:flex;justify-content:space-between;font-size:14px;color:#9fb0c4;margin:6px 0 4px;font-variant-numeric:tabular-nums}
 .fz-track{height:4px;background:#232b36;border-radius:2px;overflow:hidden;margin-bottom:14px}
 #fzFill{height:100%;background:#2f6fd6;transition:width .25s ease}
@@ -170,6 +188,9 @@ button.fz-no:hover:not(:disabled){background:#6a332e}
   .fz-term{font-size:24px}.fz-def{font-size:17px}
   .fz-row button{min-width:0;flex:1 1 28%;white-space:nowrap;padding:8px 6px}
   .fz-letters button{width:26px}
+  .fz-days{grid-template-columns:repeat(2,1fr)}
+  #fzKat{flex:1 1 200px;min-width:0}
+  .fz-kat{max-width:58%;font-size:11px}
   .fz-help{display:none}
 }
 @media (prefers-reduced-motion: reduce){
