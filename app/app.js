@@ -657,7 +657,7 @@ async function openFiszki() {
   document.title = 'Genetyka – fiszki (200 pojęć)';
   if (location.hash !== '#genetyka') history.replaceState(null, '', '#genetyka');
   try {
-    if (!fzMod) { fzMod = await import('./fiszki.js?v=20261214j1'); window.__fiszki = await fzMod.mount($('#fiszki')); }
+    if (!fzMod) { fzMod = await import('./fiszki.js?v=20261214p2'); window.__fiszki = await fzMod.mount($('#fiszki')); }
     fzMod.setActive(fzOn);
   } catch (e) { $('#fiszki').textContent = 'Błąd wczytywania fiszek: ' + e.message; console.error(e); }
 }
@@ -671,7 +671,7 @@ async function openZdjecia(s) {
   $('#secTitle').textContent = 'Test na zdjęciach';
   document.title = 'Test na zdjęciach – anatomia (zdjęcia z zajęć)';
   try {
-    if (!zdMod) { zdMod = await import('./zdjecia.js?v=20261214j1'); window.__zdjecia = await zdMod.mount($('#zdjecia'), s); }
+    if (!zdMod) { zdMod = await import('./zdjecia.js?v=20261214p2'); window.__zdjecia = await zdMod.mount($('#zdjecia'), s); }
     else zdMod.route(s);
     zdMod.setActive(zdOn);
   } catch (e) { $('#zdjecia').textContent = 'Błąd wczytywania testu na zdjęciach: ' + e.message; console.error(e); }

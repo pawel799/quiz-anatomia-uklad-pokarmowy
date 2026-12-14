@@ -196,6 +196,31 @@ with sync_playwright() as pw:
     ok('filtr zapamiętany po odświeżeniu', F('f.filter.day') == 2, F('f.filter'))
     p.click('#fzDay button[data-day="0"]'); p.wait_for_timeout(200)
     ok('brak błędów JS', not errs, errs)
+    # ---- „Prościej”: rozróżnienie haseł o identycznych lub bardzo podobnych definicjach ----
+    PD = {h['id']: h for h in p.evaluate("fetch('data/genetyka.json').then(r => r.json())")['hasla']}
+    grp = [[2, 29, 68, 189, 190], [31, 165], [62, 64]]
+    for g in grp:
+        ps = [PD[i]['prosto'] for i in g]
+        ok(f'„Prościej” różne dla haseł {[PD[i]["termin"] for i in g]}', len(set(ps)) == len(ps) and all(len(x) > 120 for x in ps))
+    ok('Adenina: puryna, pary z T/U, dwa wiązania, ATP', all(w in PD[2]['prosto'] for w in ['puryną', 'dwóch pierścieni', 'tyminą (T)', 'uracylem (U)', 'dwa wiązania wodorowe', 'ATP']))
+    ok('Guanina: puryna, para z C, trzy wiązania, stabilniejsze', all(w in PD[68]['prosto'] for w in ['puryną', 'cytozyną (C)', 'trzy wiązania wodorowe', 'stabilniejsze']))
+    ok('definicje z PDF bez zmian (A i G nadal identyczne w źródle)', PD[2]['definicja'] == PD[68]['definicja'])
+    # Wpisz hasło: pojęcie → definicja z nowym tekstem „Prościej”
+    p.click('#fzView button[data-v="type"]'); p.wait_for_timeout(300)
+    p.click('#fzTDir button[data-t="td"]'); p.wait_for_timeout(300)
+    guard = 0
+    while F('f.current.id') != 68 and guard < 220: p.click('#fzNext'); p.wait_for_timeout(420); guard += 1
+    ok('Wpisz hasło: dojście do Guanina (G)', F('f.current.id') == 68, guard)
+    p.fill('#fzArea', 'zasada azotowa puryna wystepujaca w DNA i RNA'); p.click('#fzType button[type="submit"]'); p.wait_for_timeout(400)
+    ok('Wpisz hasło: definicja Guaniny z PDF nadal zaliczana w trybie pojęcie → definicja', 'Zaliczone' in p.inner_text('#fzFb'), p.inner_text('#fzFb'))
+    p.keyboard.press('Enter'); p.wait_for_timeout(500)
+    p.click('#fzTDir button[data-t="dt"]'); p.wait_for_timeout(300)
+    guard = 0
+    while F('f.current.id') != 2 and guard < 220: p.click('#fzNext'); p.wait_for_timeout(420); guard += 1
+    p.fill('#fzInput', 'adenina'); p.press('#fzInput', 'Enter'); p.wait_for_timeout(300)
+    ok('Wpisz hasło: definicja → pojęcie Adenina zaliczone', 'Dobrze' in p.inner_text('#fzFb'), p.inner_text('#fzFb'))
+    p.press('#fzInput', 'Enter'); p.wait_for_timeout(500)
+    p.click('#fzView button[data-v="card"]'); p.wait_for_timeout(300)
     # ---- regresja: „Jeszcze nie” i liczniki (kliknięcia prawdziwych przycisków) ----
     def fresh(pg, storage=None):
         pg.goto(URL + '#genetyka'); pg.evaluate("localStorage.clear()")

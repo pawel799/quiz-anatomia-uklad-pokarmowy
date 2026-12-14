@@ -15,7 +15,7 @@
    "id": 2,
    "termin": "Adenina (A)",
    "definicja": "zasada azotowa (puryna) występująca w DNA i RNA.",
-   "prosto": "Jedna z czterech „liter” zapisu genetycznego, obecna zarówno w DNA, jak i w RNA.",
+   "prosto": "Adenina (A) to jedna z czterech „liter” zapisu genetycznego. Jest puryną, czyli zasadą azotową zbudowaną z dwóch pierścieni, i występuje zarówno w DNA, jak i w RNA. W DNA łączy się w parę z tyminą (T), a w RNA z uracylem (U). Taką parę utrzymują dwa wiązania wodorowe. Adenina wchodzi także w skład ATP, czyli cząsteczki przenoszącej energię w komórce.",
    "kat": "k2",
    "kategoria": "DNA i RNA – budowa kwasów nukleinowych",
    "dzien": 1
@@ -258,7 +258,7 @@
    "id": 29,
    "termin": "Cytozyna (C)",
    "definicja": "zasada azotowa (pirymidyna) występująca w DNA i RNA.",
-   "prosto": "Jedna z czterech „liter” zapisu genetycznego, obecna zarówno w DNA, jak i w RNA.",
+   "prosto": "Cytozyna (C) to jedna z czterech „liter” zapisu genetycznego. Jest pirymidyną, czyli zasadą azotową zbudowaną z jednego pierścienia, i występuje zarówno w DNA, jak i w RNA. Łączy się w parę z guaniną (G), a tę parę utrzymują trzy wiązania wodorowe.",
    "kat": "k2",
    "kategoria": "DNA i RNA – budowa kwasów nukleinowych",
    "dzien": 1
@@ -276,7 +276,7 @@
    "id": 31,
    "termin": "Deoksyryboza",
    "definicja": "pięciowęglowy cukier (pentoza) wchodzący w skład DNA.",
-   "prosto": "Cukier zbudowany z pięciu atomów węgla, który jest częścią DNA.",
+   "prosto": "Deoksyryboza to cukier zbudowany z pięciu atomów węgla, który jest częścią DNA. Różni się od rybozy tym, że przy drugim atomie węgla (2') ma atom wodoru zamiast grupy hydroksylowej (–OH), czyli ma o jeden atom tlenu mniej.",
    "kat": "k2",
    "kategoria": "DNA i RNA – budowa kwasów nukleinowych",
    "dzien": 1
@@ -555,7 +555,7 @@
    "id": 62,
    "termin": "Genom chloroplastowy",
    "definicja": "materiał genetyczny znajdujący się w chloroplastach.",
-   "prosto": "Materiał genetyczny znajdujący się w chloroplastach.",
+   "prosto": "Genom chloroplastowy to materiał genetyczny znajdujący się w chloroplastach, czyli organellach, w których zachodzi fotosynteza. U większości roślin okrytonasiennych jest przekazywany potomstwu przez matkę, razem z komórką jajową.",
    "kat": "k2",
    "kategoria": "DNA i RNA – budowa kwasów nukleinowych",
    "dzien": 1
@@ -573,7 +573,7 @@
    "id": 64,
    "termin": "Genom mitochondrialny (mtDNA)",
    "definicja": "materiał genetyczny znajdujący się w mitochondriach.",
-   "prosto": "Materiał genetyczny znajdujący się w mitochondriach.",
+   "prosto": "Genom mitochondrialny (mtDNA) to materiał genetyczny znajdujący się w mitochondriach, czyli organellach wytwarzających energię w komórce. U człowieka i większości zwierząt jest przekazywany potomstwu przez matkę, bo pochodzi z komórki jajowej.",
    "kat": "k2",
    "kategoria": "DNA i RNA – budowa kwasów nukleinowych",
    "dzien": 1
@@ -609,7 +609,7 @@
    "id": 68,
    "termin": "Guanina (G)",
    "definicja": "zasada azotowa (puryna) występująca w DNA i RNA.",
-   "prosto": "Jedna z czterech „liter” zapisu genetycznego, obecna zarówno w DNA, jak i w RNA.",
+   "prosto": "Guanina (G) to jedna z czterech „liter” zapisu genetycznego. Jest puryną, czyli zasadą azotową zbudowaną z dwóch pierścieni, i występuje zarówno w DNA, jak i w RNA. Łączy się w parę z cytozyną (C), a tę parę utrzymują trzy wiązania wodorowe. Dzięki temu pary G–C są stabilniejsze niż pary A–T.",
    "kat": "k2",
    "kategoria": "DNA i RNA – budowa kwasów nukleinowych",
    "dzien": 1
@@ -1482,7 +1482,7 @@
    "id": 165,
    "termin": "Ryboza",
    "definicja": "pięciowęglowy cukier (pentoza) wchodzący w skład RNA.",
-   "prosto": "Cukier zbudowany z pięciu atomów węgla, który jest częścią RNA.",
+   "prosto": "Ryboza to cukier zbudowany z pięciu atomów węgla, który jest częścią RNA. Różni się od deoksyrybozy tym, że przy drugim atomie węgla (2') ma grupę hydroksylową (–OH), czyli ma o jeden atom tlenu więcej.",
    "kat": "k2",
    "kategoria": "DNA i RNA – budowa kwasów nukleinowych",
    "dzien": 1
@@ -1698,7 +1698,7 @@
    "id": 189,
    "termin": "Tymina (T)",
    "definicja": "zasada azotowa (pirymidyna) występująca wyłącznie w DNA.",
-   "prosto": "„Litera” zapisu genetycznego występująca tylko w DNA.",
+   "prosto": "Tymina (T) to „litera” zapisu genetycznego występująca tylko w DNA. Jest pirymidyną, czyli zasadą azotową zbudowaną z jednego pierścienia. W DNA łączy się w parę z adeniną (A), a tę parę utrzymują dwa wiązania wodorowe. W RNA zamiast tyminy występuje uracyl (U).",
    "kat": "k2",
    "kategoria": "DNA i RNA – budowa kwasów nukleinowych",
    "dzien": 1
@@ -1707,7 +1707,7 @@
    "id": 190,
    "termin": "Uracyl (U)",
    "definicja": "zasada azotowa (pirymidyna) występująca w RNA zamiast tyminy.",
-   "prosto": "„Litera” zapisu genetycznego występująca w RNA zamiast tyminy.",
+   "prosto": "Uracyl (U) to „litera” zapisu genetycznego występująca w RNA zamiast tyminy. Jest pirymidyną, czyli zasadą azotową zbudowaną z jednego pierścienia. W RNA łączy się w parę z adeniną (A), a tę parę utrzymują dwa wiązania wodorowe.",
    "kat": "k2",
    "kategoria": "DNA i RNA – budowa kwasów nukleinowych",
    "dzien": 1
