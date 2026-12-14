@@ -24,9 +24,9 @@ parts.push(`thumbs:{${th.join(',')}}`);
 const embed = `{${parts.join(',')}}`;
 let html = fs.readFileSync(APP + 'index.html', 'utf8');
 const css = fs.readFileSync(APP + 'style.css', 'utf8');
-html = html.replace('<link rel="stylesheet" href="style.css">', () => `<style>${css}</style>`)
+html = html.replace(/<link rel="stylesheet" href="style\.css(\?[^"]*)?">/, () => `<style>${css}</style>`)
   .replace(/<script type="importmap">.*?<\/script>/s, () => '')
-  .replace('<script type="module" src="app.js"></script>', () =>
+  .replace(/<script type="module" src="app\.js(\?[^"]*)?"><\/script>/, () =>
     `<script>window.__EMBED=${embed};</script>\n<script type="module">${js.replace(/<\/script/g, '<\\/script')}</script>`)
 ;
 fs.writeFileSync(process.argv[2], html);
