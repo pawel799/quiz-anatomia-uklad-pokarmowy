@@ -80,10 +80,10 @@ function renderFilters() {
   }
   ks.value = st.kat || '';
   // postęp „Umiem” w każdym dniu (w bieżącym trybie)
-  const kn = new Set(K().known);
+  const kn = new Set(K().known), hd = new Set(K().hard);
   $('#fzDays').innerHTML = [1, 2, 3, 4].map(d => {
-    const ids = H.filter(h => h.dzien === d), k = ids.filter(h => kn.has(h.id)).length;
-    return `<button class="fz-day${st.day === d ? ' active' : ''}" data-day="${d}" title="Ucz się: Dzień ${d}"><span>Dzień ${d}</span> <b>${k} / ${ids.length}</b><i style="width:${Math.round(100 * k / ids.length)}%"></i></button>`;
+    const ids = H.filter(h => h.dzien === d), k = ids.filter(h => kn.has(h.id)).length, nh = ids.filter(h => hd.has(h.id)).length;
+    return `<button class="fz-day${st.day === d ? ' active' : ''}" data-day="${d}" title="Ucz się: Dzień ${d}"><span>Dzień ${d}</span> <b>umiem ${k} / ${ids.length}</b><small>jeszcze nie ${nh}</small><i style="width:${Math.round(100 * k / ids.length)}%"></i></button>`;
   }).join('');
   $('#fzDays').querySelectorAll('button').forEach(b => b.onclick = () => setFilter(st.day === +b.dataset.day ? 0 : +b.dataset.day, st.kat));
 }
@@ -91,7 +91,15 @@ function renderFilters() {
 let queue = [];
 function rebuild(keepId) {
   queue = deckIds().slice();
-  for (const a of st.again) if (a.at <= queue.length) queue.splice(a.at, 0, a.id);
+  st.rep = {};
+  const rp = st.rep = st.rep || {};
+  for (const a of st.again) {
+    // powtórka tylko wtedy, gdy karta jest nadal w talii i nadal oznaczona „Jeszcze nie” (bez duplikatów dalej w kolejce)
+    if (!a || !byId[a.id] || !queue.includes(a.id) || !K().hard.includes(a.id)) continue;
+    if (queue.slice(Math.max(0, a.at)).includes(a.id) && a.at > 0) continue;
+    rp[a.at] = (rp[a.at] || 0) + 1;
+    queue.splice(Math.min(a.at, queue.length), 0, a.id);
+  }
   if (keepId != null) { const i = queue.indexOf(keepId); if (i >= 0) st.pos = i; }
   st.pos = Math.max(0, Math.min(st.pos, queue.length - 1));
 }
@@ -157,6 +165,8 @@ const html = `
 </div>`;
 
 function cur() { return byId[queue[st.pos]]; }
+// ile powtórek „Jeszcze nie” wstawiono przed pozycją i (do licznika „karta X / N”)
+function repsBefore(i) { const rp = st.rep || {}; let c = 0; for (const k in rp) if (+k <= i) c += rp[k]; return c; }
 function sides(h) { return st.dir === 'td' ? [['Termin', h.termin, true], ['Definicja', h.definicja, false]] : [['Definicja', h.definicja, false], ['Termin', h.termin, true]]; }
 function simpleHTML(h) { return h.prosto ? `<span class="fz-slbl">Prościej:</span> ${esc(h.prosto)}` : ''; }
 function setSimple(el, h, on) { el.innerHTML = on && st.simple ? simpleHTML(h) : ''; el.classList.toggle('hidden', !(on && st.simple && h.prosto)); }
@@ -182,12 +192,14 @@ function render() {
   $('#fzTDir').classList.toggle('hidden', st.view !== 'type');
   document.querySelectorAll('#fzTDir button').forEach(b => b.classList.toggle('active', b.dataset.t === st.typeDir));
   $('#fzSimple').checked = st.simple;
-  $('#fzHard').checked = st.onlyHard; $('#fzHardN').textContent = `(${K().hard.length})`;
+  $('#fzHard').checked = st.onlyHard; $('#fzHardN').textContent = `(${H.filter(h => inFilter(h.id) && K().hard.includes(h.id)).length})`;
   $('#fzOrder').classList.toggle('hidden', !st.order);
   const list = st.view === 'list';
   $('#fzMain').classList.toggle('hidden', list); $('#fzList').classList.toggle('hidden', !list);
   if (list) return renderList();
-  const n = queue.length, empty = !n, fl = filterLabel();
+  const empty = !queue.length, fl = filterLabel();
+  const n = deckIds().length;                                   // liczba kart w talii (bez powtórek „Jeszcze nie”)
+  const shown = Math.min(n, Math.max(0, st.pos - repsBefore(st.pos)) + 1);
   $('#fzEmpty').classList.toggle('hidden', !empty);
   $('#fzEmpty').textContent = st.onlyHard ? (fl ? `Brak trudnych kart w wyborze „${fl}” – wyłącz „Tylko trudne” albo zmień dzień / kategorię.` : 'Brak trudnych kart – oznacz karty przyciskiem „Jeszcze nie” albo wyłącz „Tylko trudne”.') : 'Brak kart.';
   $('#fzStage').classList.toggle('hidden', empty);
@@ -195,15 +207,19 @@ function render() {
   const typing = st.view === 'type';
   $('#fzType').classList.toggle('hidden', !typing || empty);
   $('#fzFlip').classList.toggle('hidden', typing);
-  $('#fzCount').textContent = empty ? '0 / 0' : `${st.pos + 1} / ${n}`;
+  const isRep = !empty && queue.slice(0, st.pos).includes(queue[st.pos]);
+  $('#fzCount').textContent = empty ? '0 / 0' : `${shown} / ${n}` + (isRep ? ' · powtórka' : '');
   const dn = deckIds().length, kn = dn % 10, kh = dn % 100;
   $('#fzScope').textContent = fl ? `${fl} · ${dn} ${dn === 1 ? 'karta' : (kn >= 2 && kn <= 4 && (kh < 12 || kh > 14)) ? 'karty' : 'kart'}` : '';
   renderFilters();
   const kk = K();
+  const sel = H.filter(h => inFilter(h.id)), N = sel.length;
+  const nK = sel.filter(h => kk.known.includes(h.id)).length, nH = sel.filter(h => kk.hard.includes(h.id)).length;
+  const where = fl ? ` (${fl})` : '';
   $('#fzKnown').textContent = st.view === 'type'
-    ? `${st.typeDir === 'dt' ? 'Definicja → pojęcie' : 'Pojęcie → definicja'}: zaliczone ${kk.known.length} / ${H.length} · trafienia ${kk.good || 0} / ${kk.tries || 0}`
-    : `umiem: ${st.known.length} / ${H.length}`;
-  $('#fzFill').style.width = (empty ? 0 : 100 * (st.pos + 1) / n) + '%';
+    ? `${st.typeDir === 'dt' ? 'Definicja → pojęcie' : 'Pojęcie → definicja'}: zaliczone ${nK} / ${N}${where} · jeszcze nie: ${nH} / ${N} · trafienia ${kk.good || 0} / ${kk.tries || 0}`
+    : `umiem: ${nK} / ${N}${where} · jeszcze nie: ${nH} / ${N}`;
+  $('#fzFill').style.width = (empty ? 0 : 100 * shown / n) + '%';
   if (empty) return;
   const tdm = typing && st.typeDir === 'td';
   $('#fzInput').classList.toggle('hidden', tdm); $('#fzArea').classList.toggle('hidden', !tdm);
@@ -263,7 +279,19 @@ function mark(ok) {
   if (ok) { k.add(id); d.delete(id); } else { d.add(id); k.delete(id); }
   M.known = [...k]; M.hard = [...d];
   // „Jeszcze nie”: karta wraca za kilka kart w tej samej sesji
-  if (!ok) { const at = Math.min(st.pos + 6, queue.length); queue.splice(at, 0, id); st.again.push({ id, at }); }
+  if (!ok) {
+    let at = st.pos + 6;
+    // nie wstawiaj drugiej powtórki tej samej karty, jeśli już czeka dalej w kolejce
+    if (!queue.slice(st.pos + 1).includes(id)) {
+      at = Math.min(at, queue.length);
+      queue.splice(at, 0, id); st.again.push({ id, at });
+      const rp = st.rep = st.rep || {}; rp[at] = (rp[at] || 0) + 1;
+    }
+  } else {
+    // „Umiem” na powtórce: usuń ewentualne dalsze powtórki tej karty z kolejki
+    for (let j = queue.length - 1; j > st.pos; j--) if (queue[j] === id && queue.slice(0, j).includes(id)) { queue.splice(j, 1); }
+    st.again = st.again.filter(a => a.id !== id);
+  }
   if (st.pos >= queue.length - 1) { save(); render(); toast(ok ? 'Koniec talii – „Tasuj” zaczyna od nowa' : 'Oznaczono jako trudne'); return; }
   slide(1, () => { st.pos += 1; });
 }
@@ -406,7 +434,11 @@ export async function mount(container) {
   index = buildIndex(H.map(h => ({ id: h.id, name: h.termin, syn: synonyms(h.termin) })));
   root = container; root.innerHTML = html + '<div id="fzToast" class="toast hidden"></div>';
   $('#fzSrc').textContent = data.zrodlo; $('#fzTotal').textContent = H.length;
-  st = load(); st.fpos = st.fpos || {}; if (!(st.day >= 1 && st.day <= 4)) st.day = 0; if (!KATS.some(k => k.id === st.kat)) st.kat = ''; st.known = st.known.filter(id => byId[id]); st.hard = st.hard.filter(id => byId[id]); st.tm = st.tm || {}; st.posm = st.posm || {}; st.again = (st.again || []).filter(a => byId[a.id]);
+  st = load(); st.fpos = st.fpos || {}; if (!(st.day >= 1 && st.day <= 4)) st.day = 0; if (!KATS.some(k => k.id === st.kat)) st.kat = ''; st.known = st.known.filter(id => byId[id]); st.hard = st.hard.filter(id => byId[id]); st.tm = st.tm || {}; st.posm = st.posm || {}; st.again = (Array.isArray(st.again) ? st.again : []).filter(a => a && typeof a === 'object' && byId[a.id] && Number.isFinite(+a.at)).map(a => ({ id: a.id, at: +a.at }));
+  for (const k of ['known', 'hard']) if (!Array.isArray(st[k])) st[k] = [];
+  st.known = st.known.filter(id => byId[id]); st.hard = st.hard.filter(id => byId[id]);
+  if (typeof st.fpos !== 'object' || !st.fpos) st.fpos = {}; if (typeof st.posm !== 'object' || !st.posm) st.posm = {};
+  if (!Number.isFinite(st.pos)) st.pos = 0;
   rebuild(); renderLetters();
   $('#fzKat').onchange = () => setFilter(st.day, $('#fzKat').value);
   const switchMode = fn => { st.posm[modeKey()] = st.pos; fn(); st.pos = st.posm[modeKey()] || 0; st.again = []; rebuild(); st.letter = null; clearTyped(); setFlip(false, false); renderLetters(); render(); save(); };

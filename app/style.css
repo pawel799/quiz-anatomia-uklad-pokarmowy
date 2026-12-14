@@ -128,7 +128,9 @@ body.fz-mode #modes,body.fz-mode #menuBtn{display:none}
 #fzDay button small{opacity:.7;font-size:12px;margin-left:2px}
 .fz-days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0 10px}
 .fz-day{position:relative;display:flex;justify-content:space-between;gap:6px;padding:6px 10px 8px;font-size:13px;border-radius:8px;overflow:hidden;text-align:left}
-.fz-day b{font-weight:600;font-variant-numeric:tabular-nums}
+.fz-day b{font-weight:600;font-variant-numeric:tabular-nums;margin-left:auto}
+.fz-day small{color:#f0a49b;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fz-prog{flex-wrap:wrap;gap:2px 12px}
 .fz-day i{position:absolute;left:0;bottom:0;height:3px;background:#3a8f5a}
 .fz-day.active{border-color:#2f6fd6;box-shadow:inset 0 0 0 1px #2f6fd6}
 .fz-kat{position:absolute;top:11px;right:14px;max-width:62%;font-size:12px;font-style:normal;color:#8a98a8;text-align:right;line-height:1.3}

@@ -196,6 +196,61 @@ with sync_playwright() as pw:
     ok('filtr zapamiętany po odświeżeniu', F('f.filter.day') == 2, F('f.filter'))
     p.click('#fzDay button[data-day="0"]'); p.wait_for_timeout(200)
     ok('brak błędów JS', not errs, errs)
+    # ---- regresja: „Jeszcze nie” i liczniki (kliknięcia prawdziwych przycisków) ----
+    def fresh(pg, storage=None):
+        pg.goto(URL + '#genetyka'); pg.evaluate("localStorage.clear()")
+        if storage is not None: pg.evaluate("s => localStorage.setItem('fiszki-genetyka-v1', s)", storage)
+        pg.reload(); pg.wait_for_function('window.__fiszki && window.__fiszki.state', timeout=60000); pg.wait_for_timeout(300)
+    T = lambda pg, sel: pg.inner_text(sel).replace('\n', ' ')
+    r = b.new_context(viewport={'width': 1280, 'height': 860}); rp = r.new_page(); rerr = []
+    rp.on('pageerror', lambda e: rerr.append(str(e)))
+    fresh(rp)
+    f0 = T(rp, '#fzFront')
+    for i in range(3): rp.click('#fzNo'); rp.wait_for_timeout(500)
+    ok('Jeszcze nie ×3: przechodzi do następnej karty', T(rp, '#fzFront') != f0 and T(rp, '#fzCount').startswith('4 / 200'), T(rp, '#fzCount'))
+    ok('Jeszcze nie ×3: licznik talii bez powtórek (4 / 200, nie 4 / 203)', T(rp, '#fzCount') == '4 / 200', T(rp, '#fzCount'))
+    ok('Jeszcze nie ×3: „Tylko trudne (3)”', T(rp, '#fzHardN') == '(3)', T(rp, '#fzHardN'))
+    ok('Jeszcze nie ×3: „umiem: 0 / 200 · jeszcze nie: 3 / 200”', T(rp, '#fzKnown') == 'umiem: 0 / 200 · jeszcze nie: 3 / 200', T(rp, '#fzKnown'))
+    rp.click('#fzYes'); rp.wait_for_timeout(500)
+    ok('Umiem: licznik umiem 1 / 200', 'umiem: 1 / 200' in T(rp, '#fzKnown') and 'jeszcze nie: 3 / 200' in T(rp, '#fzKnown'), T(rp, '#fzKnown'))
+    # cofnięcie: wróć do karty oznaczonej Umiem i daj Jeszcze nie
+    rp.click('#fzPrev'); rp.wait_for_timeout(500)
+    rp.click('#fzNo'); rp.wait_for_timeout(500)
+    ok('Umiem → Jeszcze nie: liczniki się zmieniają', 'umiem: 0 / 200' in T(rp, '#fzKnown') and 'jeszcze nie: 4 / 200' in T(rp, '#fzKnown'), T(rp, '#fzKnown'))
+    # powtórki: licznik nie przekracza N
+    fresh(rp)
+    for i in range(3): rp.click('#fzNo'); rp.wait_for_timeout(500)
+    seen = []
+    for i in range(7): rp.click('#fzNext'); rp.wait_for_timeout(450); seen.append(T(rp, '#fzCount'))
+    ok('powtórki „Jeszcze nie” oznaczone i licznik ≤ 200', any('powtórka' in x for x in seen) and all(int(x.split(' / ')[0]) <= 200 and x.split(' / ')[1].startswith('200') for x in seen), seen)
+    # filtr dnia + kategorii
+    fresh(rp)
+    rp.click('#fzDay button[data-day="3"]'); rp.wait_for_timeout(300); rp.select_option('#fzKat', 'k6'); rp.wait_for_timeout(300)
+    n6 = sum(h['kat'] == 'k6' for h in H_)
+    for i in range(2): rp.click('#fzNo'); rp.wait_for_timeout(500)
+    ok('filtr kategorii: licznik talii / 28', T(rp, '#fzCount') == f'3 / {n6}', T(rp, '#fzCount'))
+    ok('filtr kategorii: jeszcze nie 2 / 28 w wyborze', f'jeszcze nie: 2 / {n6}' in T(rp, '#fzKnown') and T(rp, '#fzHardN') == '(2)', (T(rp, '#fzKnown'), T(rp, '#fzHardN')))
+    ok('filtr kategorii: Dzień 3 pokazuje „jeszcze nie 2”', 'jeszcze nie 2' in T(rp, '#fzDays .fz-day[data-day="3"]'), T(rp, '#fzDays .fz-day[data-day="3"]'))
+    rp.click('#fzYes'); rp.wait_for_timeout(500)
+    ok('filtr: dzień 3 „umiem 1 / 50”', 'umiem 1 / 50' in T(rp, '#fzDays .fz-day[data-day="3"]'), T(rp, '#fzDays .fz-day[data-day="3"]'))
+    # tryb Wpisz hasło: Jeszcze nie
+    rp.click('#fzView button[data-v="type"]'); rp.wait_for_timeout(300)
+    rp.click('#fzReveal'); rp.wait_for_timeout(300); rp.press('#fzInput', 'Enter'); rp.wait_for_timeout(500)
+    ok('Wpisz hasło + „Nie wiem”: jeszcze nie w wyborze', 'jeszcze nie: 3 /' in T(rp, '#fzKnown') or 'jeszcze nie: 1 /' in T(rp, '#fzKnown'), T(rp, '#fzKnown'))
+    # przeładowanie z zapisanym stanem
+    rp.reload(); rp.wait_for_function('window.__fiszki && window.__fiszki.state', timeout=60000); rp.wait_for_timeout(300)
+    before = T(rp, '#fzKnown'); rp.click('#fzView button[data-v="card"]'); rp.wait_for_timeout(300)
+    rp.click('#fzNo'); rp.wait_for_timeout(500)
+    ok('po przeładowaniu Jeszcze nie działa', rp.evaluate('__fiszki.state.hard.length') >= 3 and '/ 2' in T(rp, '#fzCount') and not any(int(T(rp, '#fzCount').split(' / ')[1].split()[0]) > 200 for _ in [0]), (before, T(rp, '#fzCount'), T(rp, '#fzKnown')))
+    # stary / uszkodzony zapis w localStorage
+    for label, raw in (('stary format bez pól filtrów', json.dumps({'known': [2], 'hard': [1, 3], 'pos': 0, 'again': [{'id': 1, 'at': 6}]})),
+                       ('uszkodzony zapis', '{nie json'),
+                       ('again w złym formacie', json.dumps({'known': [], 'hard': [1], 'again': [1, None, {'id': 999, 'at': 2}], 'day': 'x', 'kat': 'zzz'}))):
+        fresh(rp, raw)
+        c0 = T(rp, '#fzFront'); rp.click('#fzNo'); rp.wait_for_timeout(500)
+        ok(f'localStorage – {label}: Jeszcze nie działa', T(rp, '#fzFront') != c0 and rp.evaluate('__fiszki.current !== null') and not rerr, (T(rp, '#fzCount'), rerr))
+    ok('regresja Jeszcze nie: brak błędów JS', not rerr, rerr)
+    r.close()
     # mobile
     m = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
     mp = m.new_page(); merr = []; mp.on('pageerror', lambda e: merr.append(str(e)))
@@ -224,6 +279,29 @@ with sync_playwright() as pw:
     ok('mobile: lista z kategorią', mp.locator('#fzList .fz-lkat').count() == sum(1 for h in H_ if h['kat'] == 'k2'))
     mp.screenshot(path=OUT + '11_mobile_lista.png')
     mp.click('#fzView button[data-v="card"]'); mp.click('#fzDay button[data-day="0"]'); mp.wait_for_timeout(200)
+    # mobile: dotyk – „Jeszcze nie” i liczniki
+    mt = b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, device_scale_factor=2)
+    tp = mt.new_page(); terr = []; tp.on('pageerror', lambda e: terr.append(str(e)))
+    tp.goto(URL + '#genetyka'); tp.evaluate("localStorage.clear()"); tp.reload(); tp.wait_for_function('window.__fiszki && window.__fiszki.state', timeout=60000); tp.wait_for_timeout(300)
+    TT = lambda sel: tp.inner_text(sel).replace('\n', ' ')
+    for i in range(3): tp.tap('#fzNo'); tp.wait_for_timeout(500)
+    ok('mobile dotyk: Jeszcze nie ×3 – licznik 4 / 200', TT('#fzCount') == '4 / 200', TT('#fzCount'))
+    ok('mobile dotyk: jeszcze nie: 3 / 200', 'jeszcze nie: 3 / 200' in TT('#fzKnown') and TT('#fzHardN') == '(3)', TT('#fzKnown'))
+    tp.tap('#fzDay button[data-day="2"]'); tp.wait_for_timeout(300)
+    for i in range(2): tp.tap('#fzNo'); tp.wait_for_timeout(500)
+    ok('mobile dotyk: Dzień 2 – licznik 3 / 44, jeszcze nie 2 / 44', TT('#fzCount') == '3 / 44' and 'jeszcze nie: 2 / 44' in TT('#fzKnown'), (TT('#fzCount'), TT('#fzKnown')))
+    tp.tap('#fzKat'); tp.select_option('#fzKat', 'k3'); tp.wait_for_timeout(300)
+    hb = tp.evaluate("__fiszki.state.hard.length"); cb = TT('#fzFront')
+    tp.tap('#fzNo'); tp.wait_for_timeout(500)
+    ok('mobile dotyk: kategoria – Jeszcze nie działa', tp.evaluate("__fiszki.current && __fiszki.state.hard.includes(__fiszki.queue[0]) && __fiszki.pos") == 1 and TT("#fzFront") != cb and TT('#fzCount').startswith('2 / ') and 'Dzień 2 · Chromatyna' in TT('#fzKnown'), (TT('#fzCount'), TT('#fzKnown')))
+    tp.reload(); tp.wait_for_function('window.__fiszki && window.__fiszki.state', timeout=60000); tp.wait_for_timeout(300)
+    tp.tap('#fzDay button[data-day="0"]'); tp.wait_for_timeout(200); tp.select_option('#fzKat', ''); tp.wait_for_timeout(300)
+    c0 = TT('#fzFront'); tp.tap('#fzNo'); tp.wait_for_timeout(500)
+    ok('mobile dotyk: po przeładowaniu Jeszcze nie działa', TT('#fzFront') != c0 and TT('#fzCount').endswith('/ 200'), (TT('#fzCount'), TT('#fzKnown')))
+    tp.evaluate("localStorage.clear()"); tp.reload(); tp.wait_for_function('window.__fiszki && window.__fiszki.state', timeout=60000); tp.wait_for_timeout(300)
+    for i in range(3): tp.tap('#fzNo'); tp.wait_for_timeout(500)
+    tp.screenshot(path=OUT + '12_mobile_jeszcze_nie.png', full_page=True)
+    ok('mobile dotyk: brak błędów JS', not terr, terr)
     # prefers-reduced-motion
     r = b.new_context(viewport={'width': 1000, 'height': 800}, reduced_motion='reduce'); rp = r.new_page()
     rp.goto(URL + '#genetyka'); rp.wait_for_function('window.__fiszki && window.__fiszki.state', timeout=60000)
